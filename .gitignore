@@ -7,3 +7,6 @@ coverage/
 .env*
 !.env.example
 AUDIT.md
+AUDIT_2.md
+data/azure/
+data/*.csv

@@ -1,1645 +1,2202 @@
 [
- {
-  "risk": 0.1,
-  "status": "green",
-  "reasons": [
-   "Temperature gap 9% above normal"
-  ],
-  "readings": {
-   "air_temp": 298.2,
-   "process_temp": 309.1,
-   "rpm": 1569.0,
-   "torque": 35.2,
-   "tool_wear": 199.0
-  },
-  "type": "L",
-  "id": "M-001"
- },
- {
-  "risk": 2.4,
-  "status": "green",
-  "reasons": [
-   "Rotation speed 13% below normal"
-  ],
-  "readings": {
-   "air_temp": 300.3,
-   "process_temp": 309.3,
-   "rpm": 1345.0,
-   "torque": 53.5,
-   "tool_wear": 192.0
-  },
-  "type": "L",
-  "id": "M-002"
- },
- {
-  "risk": 0.1,
-  "status": "green",
-  "reasons": [
-   "Air temperature 0% below normal",
-   "Temperature gap 1% above normal"
-  ],
-  "readings": {
-   "air_temp": 298.8,
-   "process_temp": 308.9,
-   "rpm": 1466.0,
-   "torque": 44.1,
-   "tool_wear": 184.0
-  },
-  "type": "H",
-  "id": "M-003"
- },
- {
-  "risk": 0.0,
-  "status": "green",
-  "reasons": [
-   "Process temperature 1% below normal",
-   "Air temperature 1% below normal"
-  ],
-  "readings": {
-   "air_temp": 297.0,
-   "process_temp": 307.7,
-   "rpm": 1498.0,
-   "torque": 47.1,
-   "tool_wear": 199.0
-  },
-  "type": "M",
-  "id": "M-004"
- },
- {
-  "risk": 0.1,
-  "status": "green",
-  "reasons": [
-   "Air temperature 0% below normal"
-  ],
-  "readings": {
-   "air_temp": 299.7,
-   "process_temp": 310.3,
-   "rpm": 1495.0,
-   "torque": 43.1,
-   "tool_wear": 101.0
-  },
-  "type": "L",
-  "id": "M-005"
- },
- {
-  "risk": 50.0,
-  "status": "yellow",
-  "reasons": [
-   "Tool wear 92% above normal",
-   "Torque 47% above normal"
-  ],
-  "readings": {
-   "air_temp": 300.7,
-   "process_temp": 310.8,
-   "rpm": 1296.0,
-   "torque": 58.2,
-   "tool_wear": 204.0
-  },
-  "type": "H",
-  "id": "M-006"
- },
- {
-  "risk": 0.0,
-  "status": "green",
-  "reasons": [
-   "Rotation speed 11% below normal"
-  ],
-  "readings": {
-   "air_temp": 296.3,
-   "process_temp": 307.3,
-   "rpm": 1368.0,
-   "torque": 49.5,
-   "tool_wear": 10.0
-  },
-  "type": "M",
-  "id": "M-007"
- },
- {
-  "risk": 0.1,
-  "status": "green",
-  "reasons": [
-   "Process temperature 1% below normal"
-  ],
-  "readings": {
-   "air_temp": 297.1,
-   "process_temp": 307.9,
-   "rpm": 1662.0,
-   "torque": 26.9,
-   "tool_wear": 183.0
-  },
-  "type": "M",
-  "id": "M-008"
- },
- {
-  "risk": 0.0,
-  "status": "green",
-  "reasons": [
-   "Air temperature 1% above normal"
-  ],
-  "readings": {
-   "air_temp": 302.1,
-   "process_temp": 311.3,
-   "rpm": 1477.0,
-   "torque": 43.6,
-   "tool_wear": 196.0
-  },
-  "type": "L",
-  "id": "M-009"
- },
- {
-  "risk": 0.1,
-  "status": "green",
-  "reasons": [
-   "Air temperature 0% below normal"
-  ],
-  "readings": {
-   "air_temp": 299.3,
-   "process_temp": 309.1,
-   "rpm": 1388.0,
-   "torque": 45.5,
-   "tool_wear": 123.0
-  },
-  "type": "L",
-  "id": "M-010"
- },
- {
-  "risk": 0.4,
-  "status": "green",
-  "reasons": [
-   "Torque 35% above normal"
-  ],
-  "readings": {
-   "air_temp": 300.6,
-   "process_temp": 309.6,
-   "rpm": 1426.0,
-   "torque": 53.6,
-   "tool_wear": 66.0
-  },
-  "type": "L",
-  "id": "M-011"
- },
- {
-  "risk": 0.0,
-  "status": "green",
-  "reasons": [
-   "Process temperature 0% below normal"
-  ],
-  "readings": {
-   "air_temp": 297.4,
-   "process_temp": 308.6,
-   "rpm": 1657.0,
-   "torque": 33.1,
-   "tool_wear": 156.0
-  },
-  "type": "M",
-  "id": "M-012"
- },
- {
-  "risk": 0.1,
-  "status": "green",
-  "reasons": [
-   "Air temperature 0% below normal"
-  ],
-  "readings": {
-   "air_temp": 299.1,
-   "process_temp": 308.9,
-   "rpm": 1445.0,
-   "torque": 43.4,
-   "tool_wear": 197.0
-  },
-  "type": "L",
-  "id": "M-013"
- },
- {
-  "risk": 0.0,
-  "status": "green",
-  "reasons": [
-   "Temperature gap 4% above normal"
-  ],
-  "readings": {
-   "air_temp": 298.4,
-   "process_temp": 308.8,
-   "rpm": 1458.0,
-   "torque": 40.1,
-   "tool_wear": 111.0
-  },
-  "type": "L",
-  "id": "M-014"
- },
- {
-  "risk": 0.0,
-  "status": "green",
-  "reasons": [
-   "Torque 23% below normal"
-  ],
-  "readings": {
-   "air_temp": 300.7,
-   "process_temp": 309.5,
-   "rpm": 1667.0,
-   "torque": 30.5,
-   "tool_wear": 29.0
-  },
-  "type": "H",
-  "id": "M-015"
- },
- {
-  "risk": 0.0,
-  "status": "green",
-  "reasons": [
-   "Process temperature 1% below normal",
-   "Air temperature 1% below normal"
-  ],
-  "readings": {
-   "air_temp": 296.9,
-   "process_temp": 307.6,
-   "rpm": 1685.0,
-   "torque": 32.0,
-   "tool_wear": 10.0
-  },
-  "type": "M",
-  "id": "M-016"
- },
- {
-  "risk": 0.0,
-  "status": "green",
-  "reasons": [
-   "Temperature gap 6% below normal"
-  ],
-  "readings": {
-   "air_temp": 300.1,
-   "process_temp": 309.5,
-   "rpm": 1557.0,
-   "torque": 40.6,
-   "tool_wear": 59.0
-  },
-  "type": "L",
-  "id": "M-017"
- },
- {
-  "risk": 0.0,
-  "status": "green",
-  "reasons": [
-   "Process temperature 0% above normal"
-  ],
-  "readings": {
-   "air_temp": 300.9,
-   "process_temp": 310.7,
-   "rpm": 1740.0,
-   "torque": 25.3,
-   "tool_wear": 164.0
-  },
-  "type": "L",
-  "id": "M-018"
- },
- {
-  "risk": 0.0,
-  "status": "green",
-  "reasons": [
-   "Temperature gap 6% above normal"
-  ],
-  "readings": {
-   "air_temp": 295.6,
-   "process_temp": 306.2,
-   "rpm": 1428.0,
-   "torque": 44.5,
-   "tool_wear": 51.0
-  },
-  "type": "L",
-  "id": "M-019"
- },
- {
-  "risk": 64.2,
-  "status": "yellow",
-  "reasons": [
-   "Tool wear 95% above normal"
-  ],
-  "readings": {
-   "air_temp": 299.3,
-   "process_temp": 309.2,
-   "rpm": 2280.0,
-   "torque": 15.4,
-   "tool_wear": 207.0
-  },
-  "type": "L",
-  "id": "M-020"
- },
- {
-  "risk": 99.1,
-  "status": "red",
-  "reasons": [
-   "Tool wear 91% above normal",
-   "Rotation speed 11% below normal"
-  ],
-  "readings": {
-   "air_temp": 297.7,
-   "process_temp": 308.5,
-   "rpm": 1373.0,
-   "torque": 56.7,
-   "tool_wear": 203.0
-  },
-  "type": "L",
-  "id": "M-021"
- },
- {
-  "risk": 1.3,
-  "status": "green",
-  "reasons": [
-   "Tool wear 108% above normal"
-  ],
-  "readings": {
-   "air_temp": 300.5,
-   "process_temp": 309.3,
-   "rpm": 1528.0,
-   "torque": 37.0,
-   "tool_wear": 221.0
-  },
-  "type": "L",
-  "id": "M-022"
- },
- {
-  "risk": 0.1,
-  "status": "green",
-  "reasons": [
-   "Rotation speed 13% below normal",
-   "Air temperature 1% above normal"
-  ],
-  "readings": {
-   "air_temp": 303.7,
-   "process_temp": 312.7,
-   "rpm": 1335.0,
-   "torque": 51.1,
-   "tool_wear": 161.0
-  },
-  "type": "L",
-  "id": "M-023"
- },
- {
-  "risk": 0.0,
-  "status": "green",
-  "reasons": [
-   "Temperature gap 5% below normal"
-  ],
-  "readings": {
-   "air_temp": 298.2,
-   "process_temp": 307.7,
-   "rpm": 1459.0,
-   "torque": 44.5,
-   "tool_wear": 89.0
-  },
-  "type": "L",
-  "id": "M-024"
- },
- {
-  "risk": 76.8,
-  "status": "yellow",
-  "reasons": [
-   "Tool wear 96% above normal",
-   "Process temperature 0% above normal"
-  ],
-  "readings": {
-   "air_temp": 301.9,
-   "process_temp": 310.9,
-   "rpm": 1573.0,
-   "torque": 38.9,
-   "tool_wear": 209.0
-  },
-  "type": "M",
-  "id": "M-025"
- },
- {
-  "risk": 0.0,
-  "status": "green",
-  "reasons": [
-   "Air temperature 0% below normal"
-  ],
-  "readings": {
-   "air_temp": 298.8,
-   "process_temp": 308.6,
-   "rpm": 1631.0,
-   "torque": 32.4,
-   "tool_wear": 38.0
-  },
-  "type": "L",
-  "id": "M-026"
- },
- {
-  "risk": 0.0,
-  "status": "green",
-  "reasons": [
-   "Air temperature 1% above normal"
-  ],
-  "readings": {
-   "air_temp": 302.4,
-   "process_temp": 311.4,
-   "rpm": 1508.0,
-   "torque": 41.2,
-   "tool_wear": 60.0
-  },
-  "type": "M",
-  "id": "M-027"
- },
- {
-  "risk": 0.0,
-  "status": "green",
-  "reasons": [
-   "Rotation speed 12% below normal"
-  ],
-  "readings": {
-   "air_temp": 298.9,
-   "process_temp": 308.7,
-   "rpm": 1356.0,
-   "torque": 50.7,
-   "tool_wear": 185.0
-  },
-  "type": "L",
-  "id": "M-028"
- },
- {
-  "risk": 0.0,
-  "status": "green",
-  "reasons": [
-   "Temperature gap 5% above normal"
-  ],
-  "readings": {
-   "air_temp": 295.7,
-   "process_temp": 306.2,
-   "rpm": 1458.0,
-   "torque": 49.8,
-   "tool_wear": 151.0
-  },
-  "type": "H",
-  "id": "M-029"
- },
- {
-  "risk": 0.0,
-  "status": "green",
-  "reasons": [
-   "Process temperature 1% below normal"
-  ],
-  "readings": {
-   "air_temp": 297.3,
-   "process_temp": 308.2,
-   "rpm": 1754.0,
-   "torque": 29.4,
-   "tool_wear": 123.0
-  },
-  "type": "L",
-  "id": "M-030"
- },
- {
-  "risk": 0.1,
-  "status": "green",
-  "reasons": [
-   "Torque 39% above normal"
-  ],
-  "readings": {
-   "air_temp": 299.0,
-   "process_temp": 308.8,
-   "rpm": 1405.0,
-   "torque": 55.2,
-   "tool_wear": 103.0
-  },
-  "type": "L",
-  "id": "M-031"
- },
- {
-  "risk": 0.4,
-  "status": "green",
-  "reasons": [
-   "Torque 21% above normal",
-   "Air temperature 0% below normal"
-  ],
-  "readings": {
-   "air_temp": 298.6,
-   "process_temp": 310.1,
-   "rpm": 1444.0,
-   "torque": 48.1,
-   "tool_wear": 39.0
-  },
-  "type": "M",
-  "id": "M-032"
- },
- {
-  "risk": 0.5,
-  "status": "green",
-  "reasons": [
-   "Temperature gap 21% below normal",
-   "Process temperature 0% below normal"
-  ],
-  "readings": {
-   "air_temp": 302.0,
-   "process_temp": 309.9,
-   "rpm": 1388.0,
-   "torque": 51.4,
-   "tool_wear": 183.0
-  },
-  "type": "L",
-  "id": "M-033"
- },
- {
-  "risk": 0.1,
-  "status": "green",
-  "reasons": [
-   "Air temperature 0% below normal"
-  ],
-  "readings": {
-   "air_temp": 299.1,
-   "process_temp": 308.5,
-   "rpm": 1689.0,
-   "torque": 32.1,
-   "tool_wear": 192.0
-  },
-  "type": "L",
-  "id": "M-034"
- },
- {
-  "risk": 0.2,
-  "status": "green",
-  "reasons": [
-   "Torque 23% below normal",
-   "Power draw 19% below normal"
-  ],
-  "readings": {
-   "air_temp": 299.2,
-   "process_temp": 309.0,
-   "rpm": 1597.0,
-   "torque": 30.3,
-   "tool_wear": 115.0
-  },
-  "type": "M",
-  "id": "M-035"
- },
- {
-  "risk": 0.0,
-  "status": "green",
-  "reasons": [
-   "Torque 23% below normal"
-  ],
-  "readings": {
-   "air_temp": 298.1,
-   "process_temp": 308.7,
-   "rpm": 1691.0,
-   "torque": 30.3,
-   "tool_wear": 49.0
-  },
-  "type": "L",
-  "id": "M-036"
- },
- {
-  "risk": 0.1,
-  "status": "green",
-  "reasons": [
-   "Air temperature 0% above normal"
-  ],
-  "readings": {
-   "air_temp": 300.6,
-   "process_temp": 310.4,
-   "rpm": 1494.0,
-   "torque": 47.3,
-   "tool_wear": 118.0
-  },
-  "type": "L",
-  "id": "M-037"
- },
- {
-  "risk": 0.1,
-  "status": "green",
-  "reasons": [
-   "Air temperature 0% below normal",
-   "Temperature gap 6% below normal"
-  ],
-  "readings": {
-   "air_temp": 299.1,
-   "process_temp": 308.5,
-   "rpm": 1592.0,
-   "torque": 34.2,
-   "tool_wear": 153.0
-  },
-  "type": "M",
-  "id": "M-038"
- },
- {
-  "risk": 32.9,
-  "status": "yellow",
-  "reasons": [
-   "Tool wear 107% above normal",
-   "Process temperature 0% above normal"
-  ],
-  "readings": {
-   "air_temp": 302.0,
-   "process_temp": 310.9,
-   "rpm": 1455.0,
-   "torque": 43.2,
-   "tool_wear": 220.0
-  },
-  "type": "L",
-  "id": "M-039"
- },
- {
-  "risk": 0.0,
-  "status": "green",
-  "reasons": [
-   "Rotation speed 8% below normal"
-  ],
-  "readings": {
-   "air_temp": 298.1,
-   "process_temp": 308.6,
-   "rpm": 1425.0,
-   "torque": 41.9,
-   "tool_wear": 11.0
-  },
-  "type": "M",
-  "id": "M-040"
- },
- {
-  "risk": 0.0,
-  "status": "green",
-  "reasons": [
-   "Process temperature 1% below normal"
-  ],
-  "readings": {
-   "air_temp": 296.8,
-   "process_temp": 307.7,
-   "rpm": 1565.0,
-   "torque": 40.1,
-   "tool_wear": 89.0
-  },
-  "type": "L",
-  "id": "M-041"
- },
- {
-  "risk": 0.1,
-  "status": "green",
-  "reasons": [
-   "Air temperature 1% above normal",
-   "Rotation speed 8% below normal"
-  ],
-  "readings": {
-   "air_temp": 303.4,
-   "process_temp": 312.9,
-   "rpm": 1422.0,
-   "torque": 39.9,
-   "tool_wear": 63.0
-  },
-  "type": "M",
-  "id": "M-042"
- },
- {
-  "risk": 0.0,
-  "status": "green",
-  "reasons": [
-   "Air temperature 1% below normal"
-  ],
-  "readings": {
-   "air_temp": 298.4,
-   "process_temp": 309.5,
-   "rpm": 1519.0,
-   "torque": 35.4,
-   "tool_wear": 133.0
-  },
-  "type": "M",
-  "id": "M-043"
- },
- {
-  "risk": 44.6,
-  "status": "yellow",
-  "reasons": [
-   "Tool wear 96% above normal",
-   "Process temperature 1% below normal"
-  ],
-  "readings": {
-   "air_temp": 297.1,
-   "process_temp": 308.1,
-   "rpm": 1487.0,
-   "torque": 34.6,
-   "tool_wear": 208.0
-  },
-  "type": "L",
-  "id": "M-044"
- },
- {
-  "risk": 1.7,
-  "status": "green",
-  "reasons": [
-   "Tool wear 97% above normal"
-  ],
-  "readings": {
-   "air_temp": 302.4,
-   "process_temp": 311.1,
-   "rpm": 1721.0,
-   "torque": 30.1,
-   "tool_wear": 210.0
-  },
-  "type": "M",
-  "id": "M-045"
- },
- {
-  "risk": 0.2,
-  "status": "green",
-  "reasons": [
-   "Temperature gap 10% below normal"
-  ],
-  "readings": {
-   "air_temp": 300.5,
-   "process_temp": 309.5,
-   "rpm": 1691.0,
-   "torque": 27.6,
-   "tool_wear": 67.0
-  },
-  "type": "M",
-  "id": "M-046"
- },
- {
-  "risk": 0.4,
-  "status": "green",
-  "reasons": [
-   "Air temperature 0% below normal"
-  ],
-  "readings": {
-   "air_temp": 299.3,
-   "process_temp": 308.6,
-   "rpm": 1403.0,
-   "torque": 50.6,
-   "tool_wear": 189.0
-  },
-  "type": "L",
-  "id": "M-047"
- },
- {
-  "risk": 0.0,
-  "status": "green",
-  "reasons": [
-   "Process temperature 0% above normal"
-  ],
-  "readings": {
-   "air_temp": 300.7,
-   "process_temp": 310.8,
-   "rpm": 1619.0,
-   "torque": 34.9,
-   "tool_wear": 57.0
-  },
-  "type": "L",
-  "id": "M-048"
- },
- {
-  "risk": 0.1,
-  "status": "green",
-  "reasons": [
-   "Rotation speed 10% below normal"
-  ],
-  "readings": {
-   "air_temp": 300.7,
-   "process_temp": 309.6,
-   "rpm": 1388.0,
-   "torque": 51.1,
-   "tool_wear": 160.0
-  },
-  "type": "M",
-  "id": "M-049"
- },
- {
-  "risk": 0.4,
-  "status": "green",
-  "reasons": [
-   "Rotation speed 10% below normal",
-   "Torque 21% above normal"
-  ],
-  "readings": {
-   "air_temp": 300.3,
-   "process_temp": 311.4,
-   "rpm": 1386.0,
-   "torque": 48.1,
-   "tool_wear": 119.0
-  },
-  "type": "M",
-  "id": "M-050"
- },
- {
-  "risk": 0.6,
-  "status": "green",
-  "reasons": [
-   "Temperature gap 21% below normal",
-   "Process temperature 0% below normal"
-  ],
-  "readings": {
-   "air_temp": 302.0,
-   "process_temp": 309.9,
-   "rpm": 1447.0,
-   "torque": 42.8,
-   "tool_wear": 185.0
-  },
-  "type": "H",
-  "id": "M-051"
- },
- {
-  "risk": 0.6,
-  "status": "green",
-  "reasons": [
-   "Rotation speed 12% below normal",
-   "Process temperature 0% below normal"
-  ],
-  "readings": {
-   "air_temp": 298.8,
-   "process_temp": 309.8,
-   "rpm": 1363.0,
-   "torque": 44.0,
-   "tool_wear": 25.0
-  },
-  "type": "L",
-  "id": "M-052"
- },
- {
-  "risk": 36.9,
-  "status": "yellow",
-  "reasons": [
-   "Tool wear 106% above normal",
-   "Process temperature 1% above normal"
-  ],
-  "readings": {
-   "air_temp": 300.8,
-   "process_temp": 312.0,
-   "rpm": 1422.0,
-   "torque": 50.7,
-   "tool_wear": 219.0
-  },
-  "type": "M",
-  "id": "M-053"
- },
- {
-  "risk": 99.9,
-  "status": "red",
-  "reasons": [
-   "Rotation speed 13% below normal",
-   "Temperature gap 19% below normal"
-  ],
-  "readings": {
-   "air_temp": 301.8,
-   "process_temp": 309.9,
-   "rpm": 1334.0,
-   "torque": 61.0,
-   "tool_wear": 182.0
-  },
-  "type": "M",
-  "id": "M-054"
- },
- {
-  "risk": 0.0,
-  "status": "green",
-  "reasons": [
-   "Process temperature 0% above normal"
-  ],
-  "readings": {
-   "air_temp": 300.7,
-   "process_temp": 310.8,
-   "rpm": 1925.0,
-   "torque": 22.0,
-   "tool_wear": 74.0
-  },
-  "type": "L",
-  "id": "M-055"
- },
- {
-  "risk": 1.3,
-  "status": "green",
-  "reasons": [
-   "Process temperature 0% below normal",
-   "Temperature gap 4% below normal"
-  ],
-  "readings": {
-   "air_temp": 300.3,
-   "process_temp": 309.9,
-   "rpm": 1447.0,
-   "torque": 46.5,
-   "tool_wear": 28.0
-  },
-  "type": "M",
-  "id": "M-056"
- },
- {
-  "risk": 41.0,
-  "status": "yellow",
-  "reasons": [
-   "Tool wear 96% above normal"
-  ],
-  "readings": {
-   "air_temp": 301.5,
-   "process_temp": 310.6,
-   "rpm": 1453.0,
-   "torque": 44.0,
-   "tool_wear": 208.0
-  },
-  "type": "L",
-  "id": "M-057"
- },
- {
-  "risk": 0.0,
-  "status": "green",
-  "reasons": [
-   "Air temperature 0% above normal"
-  ],
-  "readings": {
-   "air_temp": 300.0,
-   "process_temp": 311.5,
-   "rpm": 1601.0,
-   "torque": 36.9,
-   "tool_wear": 35.0
-  },
-  "type": "L",
-  "id": "M-058"
- },
- {
-  "risk": 99.9,
-  "status": "red",
-  "reasons": [
-   "Temperature gap 15% below normal",
-   "Rotation speed 14% below normal"
-  ],
-  "readings": {
-   "air_temp": 302.1,
-   "process_temp": 310.6,
-   "rpm": 1326.0,
-   "torque": 59.1,
-   "tool_wear": 88.0
-  },
-  "type": "M",
-  "id": "M-059"
- },
- {
-  "risk": 0.1,
-  "status": "green",
-  "reasons": [
-   "Temperature gap 15% below normal",
-   "Process temperature 0% above normal"
-  ],
-  "readings": {
-   "air_temp": 302.0,
-   "process_temp": 310.5,
-   "rpm": 1823.0,
-   "torque": 25.1,
-   "tool_wear": 87.0
-  },
-  "type": "M",
-  "id": "M-060"
- },
- {
-  "risk": 0.0,
-  "status": "green",
-  "reasons": [
-   "Temperature gap 16% below normal",
-   "Air temperature 1% above normal"
-  ],
-  "readings": {
-   "air_temp": 301.9,
-   "process_temp": 310.3,
-   "rpm": 1653.0,
-   "torque": 32.4,
-   "tool_wear": 100.0
-  },
-  "type": "H",
-  "id": "M-061"
- },
- {
-  "risk": 0.1,
-  "status": "green",
-  "reasons": [
-   "Process temperature 0% above normal",
-   "Air temperature 0% above normal"
-  ],
-  "readings": {
-   "air_temp": 300.6,
-   "process_temp": 310.7,
-   "rpm": 1654.0,
-   "torque": 32.0,
-   "tool_wear": 180.0
-  },
-  "type": "M",
-  "id": "M-062"
- },
- {
-  "risk": 0.0,
-  "status": "green",
-  "reasons": [
-   "Air temperature 1% above normal"
-  ],
-  "readings": {
-   "air_temp": 302.3,
-   "process_temp": 311.7,
-   "rpm": 1482.0,
-   "torque": 39.0,
-   "tool_wear": 127.0
-  },
-  "type": "H",
-  "id": "M-063"
- },
- {
-  "risk": 0.0,
-  "status": "green",
-  "reasons": [
-   "Air temperature 0% below normal"
-  ],
-  "readings": {
-   "air_temp": 298.5,
-   "process_temp": 309.7,
-   "rpm": 1613.0,
-   "torque": 36.7,
-   "tool_wear": 0.0
-  },
-  "type": "L",
-  "id": "M-064"
- },
- {
-  "risk": 0.1,
-  "status": "green",
-  "reasons": [
-   "Process temperature 1% below normal"
-  ],
-  "readings": {
-   "air_temp": 297.0,
-   "process_temp": 307.6,
-   "rpm": 1680.0,
-   "torque": 35.8,
-   "tool_wear": 20.0
-  },
-  "type": "L",
-  "id": "M-065"
- },
- {
-  "risk": 0.1,
-  "status": "green",
-  "reasons": [
-   "Process temperature 0% below normal"
-  ],
-  "readings": {
-   "air_temp": 299.8,
-   "process_temp": 309.9,
-   "rpm": 1553.0,
-   "torque": 36.6,
-   "tool_wear": 157.0
-  },
-  "type": "L",
-  "id": "M-066"
- },
- {
-  "risk": 93.9,
-  "status": "red",
-  "reasons": [
-   "Torque 58% above normal",
-   "Tool wear 92% above normal"
-  ],
-  "readings": {
-   "air_temp": 297.4,
-   "process_temp": 308.8,
-   "rpm": 1325.0,
-   "torque": 62.4,
-   "tool_wear": 204.0
-  },
-  "type": "M",
-  "id": "M-067"
- },
- {
-  "risk": 0.0,
-  "status": "green",
-  "reasons": [
-   "Process temperature 0% below normal"
-  ],
-  "readings": {
-   "air_temp": 297.6,
-   "process_temp": 309.5,
-   "rpm": 1924.0,
-   "torque": 20.6,
-   "tool_wear": 37.0
-  },
-  "type": "L",
-  "id": "M-068"
- },
- {
-  "risk": 99.9,
-  "status": "red",
-  "reasons": [
-   "Torque 76% above normal",
-   "Power draw 64% above normal"
-  ],
-  "readings": {
-   "air_temp": 298.7,
-   "process_temp": 310.1,
-   "rpm": 1402.0,
-   "torque": 69.7,
-   "tool_wear": 64.0
-  },
-  "type": "M",
-  "id": "M-069"
- },
- {
-  "risk": 0.0,
-  "status": "green",
-  "reasons": [
-   "Air temperature 1% above normal"
-  ],
-  "readings": {
-   "air_temp": 302.3,
-   "process_temp": 311.5,
-   "rpm": 1530.0,
-   "torque": 42.3,
-   "tool_wear": 21.0
-  },
-  "type": "M",
-  "id": "M-070"
- },
- {
-  "risk": 0.1,
-  "status": "green",
-  "reasons": [
-   "Air temperature 1% above normal"
-  ],
-  "readings": {
-   "air_temp": 303.8,
-   "process_temp": 312.8,
-   "rpm": 1443.0,
-   "torque": 40.7,
-   "tool_wear": 145.0
-  },
-  "type": "L",
-  "id": "M-071"
- },
- {
-  "risk": 53.5,
-  "status": "yellow",
-  "reasons": [
-   "Tool wear 111% above normal",
-   "Process temperature 1% above normal"
-  ],
-  "readings": {
-   "air_temp": 300.6,
-   "process_temp": 311.9,
-   "rpm": 1425.0,
-   "torque": 44.9,
-   "tool_wear": 224.0
-  },
-  "type": "L",
-  "id": "M-072"
- },
- {
-  "risk": 0.0,
-  "status": "green",
-  "reasons": [
-   "Process temperature 1% below normal"
-  ],
-  "readings": {
-   "air_temp": 298.2,
-   "process_temp": 307.8,
-   "rpm": 1578.0,
-   "torque": 34.5,
-   "tool_wear": 127.0
-  },
-  "type": "M",
-  "id": "M-073"
- },
- {
-  "risk": 0.0,
-  "status": "green",
-  "reasons": [
-   "Process temperature 0% above normal",
-   "Temperature gap 5% below normal"
-  ],
-  "readings": {
-   "air_temp": 300.9,
-   "process_temp": 310.4,
-   "rpm": 1457.0,
-   "torque": 43.8,
-   "tool_wear": 69.0
-  },
-  "type": "H",
-  "id": "M-074"
- },
- {
-  "risk": 98.5,
-  "status": "red",
-  "reasons": [
-   "Power draw 43% below normal",
-   "Tool wear 102% above normal"
-  ],
-  "readings": {
-   "air_temp": 300.6,
-   "process_temp": 310.4,
-   "rpm": 2514.0,
-   "torque": 13.4,
-   "tool_wear": 215.0
-  },
-  "type": "L",
-  "id": "M-075"
- },
- {
-  "risk": 0.0,
-  "status": "green",
-  "reasons": [
-   "Air temperature 1% above normal"
-  ],
-  "readings": {
-   "air_temp": 302.9,
-   "process_temp": 312.2,
-   "rpm": 1571.0,
-   "torque": 40.6,
-   "tool_wear": 139.0
-  },
-  "type": "L",
-  "id": "M-076"
- },
- {
-  "risk": 34.0,
-  "status": "yellow",
-  "reasons": [
-   "Tool wear 109% above normal",
-   "Process temperature 1% below normal"
-  ],
-  "readings": {
-   "air_temp": 297.8,
-   "process_temp": 307.3,
-   "rpm": 1804.0,
-   "torque": 26.0,
-   "tool_wear": 222.0
-  },
-  "type": "M",
-  "id": "M-077"
- },
- {
-  "risk": 0.0,
-  "status": "green",
-  "reasons": [
-   "Process temperature 0% above normal",
-   "Air temperature 0% below normal"
-  ],
-  "readings": {
-   "air_temp": 298.9,
-   "process_temp": 310.6,
-   "rpm": 1679.0,
-   "torque": 35.8,
-   "tool_wear": 14.0
-  },
-  "type": "M",
-  "id": "M-078"
- },
- {
-  "risk": 0.1,
-  "status": "green",
-  "reasons": [
-   "Torque 60% below normal"
-  ],
-  "readings": {
-   "air_temp": 301.4,
-   "process_temp": 311.3,
-   "rpm": 2323.0,
-   "torque": 15.9,
-   "tool_wear": 50.0
-  },
-  "type": "L",
-  "id": "M-079"
- },
- {
-  "risk": 78.2,
-  "status": "yellow",
-  "reasons": [
-   "Torque 54% above normal",
-   "Rotation speed 14% below normal"
-  ],
-  "readings": {
-   "air_temp": 297.8,
-   "process_temp": 307.3,
-   "rpm": 1327.0,
-   "torque": 61.0,
-   "tool_wear": 186.0
-  },
-  "type": "L",
-  "id": "M-080"
- },
- {
-  "risk": 0.0,
-  "status": "green",
-  "reasons": [
-   "Torque 35% above normal"
-  ],
-  "readings": {
-   "air_temp": 301.2,
-   "process_temp": 312.4,
-   "rpm": 1480.0,
-   "torque": 53.5,
-   "tool_wear": 97.0
-  },
-  "type": "L",
-  "id": "M-081"
- },
- {
-  "risk": 0.0,
-  "status": "green",
-  "reasons": [
-   "Temperature gap 3% below normal"
-  ],
-  "readings": {
-   "air_temp": 301.4,
-   "process_temp": 311.1,
-   "rpm": 1462.0,
-   "torque": 37.1,
-   "tool_wear": 41.0
-  },
-  "type": "L",
-  "id": "M-082"
- },
- {
-  "risk": 40.1,
-  "status": "yellow",
-  "reasons": [
-   "Tool wear 94% above normal",
-   "Process temperature 1% below normal"
-  ],
-  "readings": {
-   "air_temp": 296.5,
-   "process_temp": 307.5,
-   "rpm": 1566.0,
-   "torque": 35.1,
-   "tool_wear": 206.0
-  },
-  "type": "L",
-  "id": "M-083"
- },
- {
-  "risk": 34.4,
-  "status": "yellow",
-  "reasons": [
-   "Tool wear 96% above normal"
-  ],
-  "readings": {
-   "air_temp": 300.5,
-   "process_temp": 310.0,
-   "rpm": 1451.0,
-   "torque": 48.6,
-   "tool_wear": 208.0
-  },
-  "type": "L",
-  "id": "M-084"
- },
- {
-  "risk": 71.5,
-  "status": "yellow",
-  "reasons": [
-   "Tool wear 114% above normal",
-   "Air temperature 1% above normal"
-  ],
-  "readings": {
-   "air_temp": 302.7,
-   "process_temp": 312.2,
-   "rpm": 1572.0,
-   "torque": 34.4,
-   "tool_wear": 228.0
-  },
-  "type": "L",
-  "id": "M-085"
- },
- {
-  "risk": 0.2,
-  "status": "green",
-  "reasons": [
-   "Process temperature 0% above normal"
-  ],
-  "readings": {
-   "air_temp": 301.8,
-   "process_temp": 310.9,
-   "rpm": 1521.0,
-   "torque": 39.3,
-   "tool_wear": 197.0
-  },
-  "type": "L",
-  "id": "M-086"
- },
- {
-  "risk": 0.2,
-  "status": "green",
-  "reasons": [
-   "Torque 38% above normal"
-  ],
-  "readings": {
-   "air_temp": 298.9,
-   "process_temp": 310.2,
-   "rpm": 1409.0,
-   "torque": 54.8,
-   "tool_wear": 140.0
-  },
-  "type": "L",
-  "id": "M-087"
- },
- {
-  "risk": 97.1,
-  "status": "red",
-  "reasons": [
-   "Tool wear 102% above normal",
-   "Rotation speed 11% below normal"
-  ],
-  "readings": {
-   "air_temp": 295.6,
-   "process_temp": 306.1,
-   "rpm": 1372.0,
-   "torque": 55.6,
-   "tool_wear": 215.0
-  },
-  "type": "L",
-  "id": "M-088"
- },
- {
-  "risk": 0.1,
-  "status": "green",
-  "reasons": [
-   "Process temperature 0% below normal",
-   "Temperature gap 6% below normal"
-  ],
-  "readings": {
-   "air_temp": 300.4,
-   "process_temp": 309.8,
-   "rpm": 1517.0,
-   "torque": 40.3,
-   "tool_wear": 149.0
-  },
-  "type": "M",
-  "id": "M-089"
- },
- {
-  "risk": 2.4,
-  "status": "green",
-  "reasons": [
-   "Tool wear 94% above normal",
-   "Air temperature 0% below normal"
-  ],
-  "readings": {
-   "air_temp": 298.8,
-   "process_temp": 308.9,
-   "rpm": 1461.0,
-   "torque": 47.9,
-   "tool_wear": 206.0
-  },
-  "type": "L",
-  "id": "M-090"
- },
- {
-  "risk": 99.9,
-  "status": "red",
-  "reasons": [
-   "Temperature gap 20% below normal",
-   "Rotation speed 12% below normal"
-  ],
-  "readings": {
-   "air_temp": 303.3,
-   "process_temp": 311.3,
-   "rpm": 1350.0,
-   "torque": 48.1,
-   "tool_wear": 32.0
-  },
-  "type": "L",
-  "id": "M-091"
- },
- {
-  "risk": 68.7,
-  "status": "yellow",
-  "reasons": [
-   "Tool wear 109% above normal",
-   "Process temperature 0% above normal"
-  ],
-  "readings": {
-   "air_temp": 302.0,
-   "process_temp": 310.9,
-   "rpm": 1679.0,
-   "torque": 29.0,
-   "tool_wear": 222.0
-  },
-  "type": "H",
-  "id": "M-092"
- },
- {
-  "risk": 0.0,
-  "status": "green",
-  "reasons": [
-   "Temperature gap 5% above normal"
-  ],
-  "readings": {
-   "air_temp": 298.4,
-   "process_temp": 308.9,
-   "rpm": 1628.0,
-   "torque": 34.9,
-   "tool_wear": 93.0
-  },
-  "type": "L",
-  "id": "M-093"
- },
- {
-  "risk": 0.0,
-  "status": "green",
-  "reasons": [
-   "Rotation speed 14% below normal",
-   "Process temperature 0% above normal"
-  ],
-  "readings": {
-   "air_temp": 298.6,
-   "process_temp": 310.2,
-   "rpm": 1328.0,
-   "torque": 50.5,
-   "tool_wear": 12.0
-  },
-  "type": "M",
-  "id": "M-094"
- },
- {
-  "risk": 99.6,
-  "status": "red",
-  "reasons": [
-   "Power draw 43% below normal",
-   "Torque 65% below normal"
-  ],
-  "readings": {
-   "air_temp": 301.7,
-   "process_temp": 310.5,
-   "rpm": 2465.0,
-   "torque": 13.7,
-   "tool_wear": 149.0
-  },
-  "type": "L",
-  "id": "M-095"
- },
- {
-  "risk": 0.1,
-  "status": "green",
-  "reasons": [
-   "Process temperature 0% below normal"
-  ],
-  "readings": {
-   "air_temp": 298.6,
-   "process_temp": 309.9,
-   "rpm": 1615.0,
-   "torque": 28.8,
-   "tool_wear": 199.0
-  },
-  "type": "L",
-  "id": "M-096"
- },
- {
-  "risk": 99.9,
-  "status": "red",
-  "reasons": [
-   "Power draw 60% below normal",
-   "Rotation speed 78% above normal"
-  ],
-  "readings": {
-   "air_temp": 298.9,
-   "process_temp": 310.2,
-   "rpm": 2737.0,
-   "torque": 8.8,
-   "tool_wear": 142.0
-  },
-  "type": "L",
-  "id": "M-097"
- },
- {
-  "risk": 0.0,
-  "status": "green",
-  "reasons": [
-   "Process temperature 1% below normal"
-  ],
-  "readings": {
-   "air_temp": 297.5,
-   "process_temp": 308.4,
-   "rpm": 1596.0,
-   "torque": 36.6,
-   "tool_wear": 80.0
-  },
-  "type": "M",
-  "id": "M-098"
- },
- {
-  "risk": 62.0,
-  "status": "yellow",
-  "reasons": [
-   "Tool wear 112% above normal",
-   "Torque 22% above normal"
-  ],
-  "readings": {
-   "air_temp": 300.5,
-   "process_temp": 310.2,
-   "rpm": 1386.0,
-   "torque": 48.2,
-   "tool_wear": 225.0
-  },
-  "type": "M",
-  "id": "M-099"
- },
- {
-  "risk": 0.0,
-  "status": "green",
-  "reasons": [
-   "Air temperature 1% above normal"
-  ],
-  "readings": {
-   "air_temp": 302.1,
-   "process_temp": 311.2,
-   "rpm": 1550.0,
-   "torque": 34.8,
-   "tool_wear": 177.0
-  },
-  "type": "L",
-  "id": "M-100"
- }
+  {
+    "id": "M-001",
+    "machineID": 1,
+    "risk": 0.0,
+    "status": "green",
+    "reasons": [
+      "Component 2 last replaced 1 day ago",
+      "Pressure 24h average is 100.1 (24h std 12.3)",
+      "Voltage 24h average is 167.5 (24h std 11.2)"
+    ],
+    "readings": {
+      "volt": 186.04,
+      "rotate": 452.28,
+      "pressure": 84.23,
+      "vibration": 37.01
+    },
+    "age": 18,
+    "model": "model3",
+    "snapshot_timestamp": "2015-09-18 03:00:00",
+    "actual_failure_next_24h": false,
+    "failed_component": null
+  },
+  {
+    "id": "M-002",
+    "machineID": 2,
+    "risk": 0.0,
+    "status": "green",
+    "reasons": [
+      "Pressure 24h average is 103.8 (24h std 11.5)",
+      "Voltage 24h average is 174.3 (24h std 15.2)",
+      "Vibration 24h average is 39.0 (24h std 5.5)"
+    ],
+    "readings": {
+      "volt": 155.91,
+      "rotate": 396.23,
+      "pressure": 114.73,
+      "vibration": 33.4
+    },
+    "age": 7,
+    "model": "model4",
+    "snapshot_timestamp": "2015-09-18 03:00:00",
+    "actual_failure_next_24h": false,
+    "failed_component": null
+  },
+  {
+    "id": "M-003",
+    "machineID": 3,
+    "risk": 0.0,
+    "status": "green",
+    "reasons": [
+      "Component 4 last replaced 14 days ago",
+      "Component 1 last replaced 14 days ago",
+      "Pressure 24h average is 98.7 (24h std 8.9)"
+    ],
+    "readings": {
+      "volt": 185.66,
+      "rotate": 449.83,
+      "pressure": 103.07,
+      "vibration": 42.23
+    },
+    "age": 8,
+    "model": "model3",
+    "snapshot_timestamp": "2015-09-18 03:00:00",
+    "actual_failure_next_24h": false,
+    "failed_component": null
+  },
+  {
+    "id": "M-004",
+    "machineID": 4,
+    "risk": 0.0,
+    "status": "green",
+    "reasons": [
+      "Component 4 last replaced 4 days ago",
+      "Component 3 last replaced 4 days ago",
+      "Pressure 24h average is 98.1 (24h std 13.6)"
+    ],
+    "readings": {
+      "volt": 166.71,
+      "rotate": 429.17,
+      "pressure": 84.51,
+      "vibration": 45.38
+    },
+    "age": 7,
+    "model": "model3",
+    "snapshot_timestamp": "2015-09-18 03:00:00",
+    "actual_failure_next_24h": false,
+    "failed_component": null
+  },
+  {
+    "id": "M-005",
+    "machineID": 5,
+    "risk": 0.0,
+    "status": "green",
+    "reasons": [
+      "Component 2 last replaced 12 days ago",
+      "Component 1 last replaced 12 days ago",
+      "Pressure 24h average is 97.8 (24h std 9.0)"
+    ],
+    "readings": {
+      "volt": 204.41,
+      "rotate": 485.56,
+      "pressure": 85.62,
+      "vibration": 40.99
+    },
+    "age": 2,
+    "model": "model3",
+    "snapshot_timestamp": "2015-09-18 03:00:00",
+    "actual_failure_next_24h": false,
+    "failed_component": null
+  },
+  {
+    "id": "M-006",
+    "machineID": 6,
+    "risk": 0.0,
+    "status": "green",
+    "reasons": [
+      "Pressure 24h average is 102.9 (24h std 9.7)",
+      "Voltage 24h average is 168.5 (24h std 13.8)",
+      "Vibration 24h average is 39.7 (24h std 4.6)"
+    ],
+    "readings": {
+      "volt": 165.65,
+      "rotate": 392.2,
+      "pressure": 108.18,
+      "vibration": 40.48
+    },
+    "age": 7,
+    "model": "model3",
+    "snapshot_timestamp": "2015-09-18 03:00:00",
+    "actual_failure_next_24h": false,
+    "failed_component": null
+  },
+  {
+    "id": "M-007",
+    "machineID": 7,
+    "risk": 0.0,
+    "status": "green",
+    "reasons": [
+      "Component 1 last replaced 12 days ago",
+      "1 error1 event in the last 24 hours",
+      "Voltage 24h average is 174.4 (24h std 18.8)"
+    ],
+    "readings": {
+      "volt": 190.85,
+      "rotate": 402.1,
+      "pressure": 93.25,
+      "vibration": 36.65
+    },
+    "age": 20,
+    "model": "model3",
+    "snapshot_timestamp": "2015-09-18 03:00:00",
+    "actual_failure_next_24h": false,
+    "failed_component": null
+  },
+  {
+    "id": "M-008",
+    "machineID": 8,
+    "risk": 0.0,
+    "status": "green",
+    "reasons": [
+      "Pressure 24h average is 97.8 (24h std 8.0)",
+      "Voltage 24h average is 166.9 (24h std 11.9)",
+      "Vibration 24h average is 40.0 (24h std 3.4)"
+    ],
+    "readings": {
+      "volt": 156.73,
+      "rotate": 463.85,
+      "pressure": 100.82,
+      "vibration": 43.2
+    },
+    "age": 16,
+    "model": "model3",
+    "snapshot_timestamp": "2015-09-18 03:00:00",
+    "actual_failure_next_24h": false,
+    "failed_component": null
+  },
+  {
+    "id": "M-009",
+    "machineID": 9,
+    "risk": 0.0,
+    "status": "green",
+    "reasons": [
+      "Component 4 last replaced 3 days ago",
+      "Component 1 last replaced 3 days ago",
+      "Pressure 24h average is 100.1 (24h std 8.5)"
+    ],
+    "readings": {
+      "volt": 193.14,
+      "rotate": 427.62,
+      "pressure": 92.4,
+      "vibration": 43.87
+    },
+    "age": 7,
+    "model": "model4",
+    "snapshot_timestamp": "2015-09-18 03:00:00",
+    "actual_failure_next_24h": false,
+    "failed_component": null
+  },
+  {
+    "id": "M-010",
+    "machineID": 10,
+    "risk": 0.0,
+    "status": "green",
+    "reasons": [
+      "Component 2 last replaced 2 days ago",
+      "Component 1 last replaced 2 days ago",
+      "Pressure 24h average is 103.1 (24h std 10.5)"
+    ],
+    "readings": {
+      "volt": 154.57,
+      "rotate": 450.6,
+      "pressure": 102.18,
+      "vibration": 37.15
+    },
+    "age": 10,
+    "model": "model3",
+    "snapshot_timestamp": "2015-09-18 03:00:00",
+    "actual_failure_next_24h": false,
+    "failed_component": null
+  },
+  {
+    "id": "M-011",
+    "machineID": 11,
+    "risk": 0.0,
+    "status": "green",
+    "reasons": [
+      "Component 2 last replaced 1 day ago",
+      "Pressure 24h average is 99.3 (24h std 10.5)",
+      "Voltage 24h average is 165.9 (24h std 16.3)"
+    ],
+    "readings": {
+      "volt": 175.12,
+      "rotate": 510.39,
+      "pressure": 96.51,
+      "vibration": 44.01
+    },
+    "age": 6,
+    "model": "model2",
+    "snapshot_timestamp": "2015-09-18 03:00:00",
+    "actual_failure_next_24h": false,
+    "failed_component": null
+  },
+  {
+    "id": "M-012",
+    "machineID": 12,
+    "risk": 0.0,
+    "status": "green",
+    "reasons": [
+      "Component 1 last replaced 14 days ago",
+      "Pressure 24h average is 99.2 (24h std 10.5)",
+      "Voltage 24h average is 171.3 (24h std 16.4)"
+    ],
+    "readings": {
+      "volt": 156.88,
+      "rotate": 523.41,
+      "pressure": 109.6,
+      "vibration": 60.12
+    },
+    "age": 9,
+    "model": "model3",
+    "snapshot_timestamp": "2015-09-18 03:00:00",
+    "actual_failure_next_24h": false,
+    "failed_component": null
+  },
+  {
+    "id": "M-013",
+    "machineID": 13,
+    "risk": 0.0,
+    "status": "green",
+    "reasons": [
+      "Component 2 last replaced 10 days ago",
+      "Pressure 24h average is 97.1 (24h std 10.7)",
+      "Voltage 24h average is 167.5 (24h std 14.4)"
+    ],
+    "readings": {
+      "volt": 173.23,
+      "rotate": 477.56,
+      "pressure": 85.85,
+      "vibration": 42.57
+    },
+    "age": 15,
+    "model": "model1",
+    "snapshot_timestamp": "2015-09-18 03:00:00",
+    "actual_failure_next_24h": false,
+    "failed_component": null
+  },
+  {
+    "id": "M-014",
+    "machineID": 14,
+    "risk": 0.0,
+    "status": "green",
+    "reasons": [
+      "Component 2 last replaced 5 days ago",
+      "Pressure 24h average is 100.5 (24h std 6.9)",
+      "Voltage 24h average is 170.6 (24h std 16.2)"
+    ],
+    "readings": {
+      "volt": 169.66,
+      "rotate": 451.49,
+      "pressure": 94.67,
+      "vibration": 30.06
+    },
+    "age": 1,
+    "model": "model3",
+    "snapshot_timestamp": "2015-09-18 03:00:00",
+    "actual_failure_next_24h": false,
+    "failed_component": null
+  },
+  {
+    "id": "M-015",
+    "machineID": 15,
+    "risk": 0.0,
+    "status": "green",
+    "reasons": [
+      "Component 1 last replaced 1 day ago",
+      "Pressure 24h average is 129.4 (24h std 10.4)",
+      "Voltage 24h average is 170.4 (24h std 13.3)"
+    ],
+    "readings": {
+      "volt": 145.99,
+      "rotate": 450.04,
+      "pressure": 145.09,
+      "vibration": 41.48
+    },
+    "age": 14,
+    "model": "model3",
+    "snapshot_timestamp": "2015-09-18 03:00:00",
+    "actual_failure_next_24h": false,
+    "failed_component": null
+  },
+  {
+    "id": "M-016",
+    "machineID": 16,
+    "risk": 0.0,
+    "status": "green",
+    "reasons": [
+      "Component 4 last replaced 4 days ago",
+      "Component 1 last replaced 4 days ago",
+      "Pressure 24h average is 97.7 (24h std 9.2)"
+    ],
+    "readings": {
+      "volt": 184.17,
+      "rotate": 355.69,
+      "pressure": 93.14,
+      "vibration": 31.43
+    },
+    "age": 3,
+    "model": "model1",
+    "snapshot_timestamp": "2015-09-18 03:00:00",
+    "actual_failure_next_24h": false,
+    "failed_component": null
+  },
+  {
+    "id": "M-017",
+    "machineID": 17,
+    "risk": 0.0,
+    "status": "green",
+    "reasons": [
+      "Component 2 last replaced 5 days ago",
+      "Voltage 24h average is 169.0 (24h std 12.0)",
+      "Pressure 24h average is 98.4 (24h std 11.9)"
+    ],
+    "readings": {
+      "volt": 171.01,
+      "rotate": 559.34,
+      "pressure": 101.84,
+      "vibration": 36.17
+    },
+    "age": 14,
+    "model": "model1",
+    "snapshot_timestamp": "2015-09-18 03:00:00",
+    "actual_failure_next_24h": false,
+    "failed_component": null
+  },
+  {
+    "id": "M-018",
+    "machineID": 18,
+    "risk": 0.0,
+    "status": "green",
+    "reasons": [
+      "Component 4 last replaced 6 days ago",
+      "Component 2 last replaced 6 days ago",
+      "Pressure 24h average is 100.4 (24h std 10.5)"
+    ],
+    "readings": {
+      "volt": 154.44,
+      "rotate": 412.97,
+      "pressure": 95.14,
+      "vibration": 41.37
+    },
+    "age": 15,
+    "model": "model3",
+    "snapshot_timestamp": "2015-09-18 03:00:00",
+    "actual_failure_next_24h": false,
+    "failed_component": null
+  },
+  {
+    "id": "M-019",
+    "machineID": 19,
+    "risk": 0.0,
+    "status": "green",
+    "reasons": [
+      "Component 4 last replaced 8 days ago",
+      "Pressure 24h average is 96.1 (24h std 10.0)",
+      "Voltage 24h average is 173.2 (24h std 15.0)"
+    ],
+    "readings": {
+      "volt": 175.34,
+      "rotate": 499.66,
+      "pressure": 104.56,
+      "vibration": 40.76
+    },
+    "age": 17,
+    "model": "model3",
+    "snapshot_timestamp": "2015-09-18 03:00:00",
+    "actual_failure_next_24h": false,
+    "failed_component": null
+  },
+  {
+    "id": "M-020",
+    "machineID": 20,
+    "risk": 0.0,
+    "status": "green",
+    "reasons": [
+      "Component 1 last replaced 2 days ago",
+      "Pressure 24h average is 96.4 (24h std 8.9)",
+      "Voltage 24h average is 168.2 (24h std 16.0)"
+    ],
+    "readings": {
+      "volt": 160.25,
+      "rotate": 440.92,
+      "pressure": 92.23,
+      "vibration": 41.31
+    },
+    "age": 16,
+    "model": "model2",
+    "snapshot_timestamp": "2015-09-18 03:00:00",
+    "actual_failure_next_24h": false,
+    "failed_component": null
+  },
+  {
+    "id": "M-021",
+    "machineID": 21,
+    "risk": 0.0,
+    "status": "green",
+    "reasons": [
+      "Component 3 last replaced 13 days ago",
+      "Voltage 24h average is 166.4 (24h std 18.5)",
+      "Pressure 24h average is 101.5 (24h std 11.8)"
+    ],
+    "readings": {
+      "volt": 125.86,
+      "rotate": 453.48,
+      "pressure": 97.2,
+      "vibration": 42.63
+    },
+    "age": 14,
+    "model": "model2",
+    "snapshot_timestamp": "2015-09-18 03:00:00",
+    "actual_failure_next_24h": false,
+    "failed_component": null
+  },
+  {
+    "id": "M-022",
+    "machineID": 22,
+    "risk": 0.0,
+    "status": "green",
+    "reasons": [
+      "Component 1 last replaced 14 days ago",
+      "Pressure 24h average is 100.4 (24h std 10.2)",
+      "Voltage 24h average is 172.8 (24h std 19.1)"
+    ],
+    "readings": {
+      "volt": 188.66,
+      "rotate": 276.01,
+      "pressure": 136.73,
+      "vibration": 40.46
+    },
+    "age": 14,
+    "model": "model1",
+    "snapshot_timestamp": "2015-09-18 03:00:00",
+    "actual_failure_next_24h": false,
+    "failed_component": null
+  },
+  {
+    "id": "M-023",
+    "machineID": 23,
+    "risk": 0.0,
+    "status": "green",
+    "reasons": [
+      "Pressure 24h average is 101.2 (24h std 9.9)",
+      "Voltage 24h average is 169.4 (24h std 15.3)",
+      "Vibration 24h average is 40.1 (24h std 5.8)"
+    ],
+    "readings": {
+      "volt": 165.91,
+      "rotate": 429.48,
+      "pressure": 103.32,
+      "vibration": 30.97
+    },
+    "age": 17,
+    "model": "model1",
+    "snapshot_timestamp": "2015-09-18 03:00:00",
+    "actual_failure_next_24h": false,
+    "failed_component": null
+  },
+  {
+    "id": "M-024",
+    "machineID": 24,
+    "risk": 0.0,
+    "status": "green",
+    "reasons": [
+      "Component 2 last replaced 4 days ago",
+      "Pressure 24h average is 96.5 (24h std 9.4)",
+      "Voltage 24h average is 165.1 (24h std 17.9)"
+    ],
+    "readings": {
+      "volt": 182.4,
+      "rotate": 521.69,
+      "pressure": 83.48,
+      "vibration": 38.4
+    },
+    "age": 20,
+    "model": "model1",
+    "snapshot_timestamp": "2015-09-18 03:00:00",
+    "actual_failure_next_24h": false,
+    "failed_component": null
+  },
+  {
+    "id": "M-025",
+    "machineID": 25,
+    "risk": 0.0,
+    "status": "green",
+    "reasons": [
+      "Component 3 last replaced 2 days ago",
+      "Component 1 last replaced 2 days ago",
+      "Pressure 24h average is 101.2 (24h std 8.1)"
+    ],
+    "readings": {
+      "volt": 172.06,
+      "rotate": 497.07,
+      "pressure": 100.84,
+      "vibration": 45.83
+    },
+    "age": 16,
+    "model": "model4",
+    "snapshot_timestamp": "2015-09-18 03:00:00",
+    "actual_failure_next_24h": false,
+    "failed_component": null
+  },
+  {
+    "id": "M-026",
+    "machineID": 26,
+    "risk": 65.6,
+    "status": "yellow",
+    "reasons": [
+      "1 error5 event in the last 24 hours",
+      "Pressure 24h average is 124.9 (24h std 8.5)",
+      "Component 2 last replaced 30 days ago"
+    ],
+    "readings": {
+      "volt": 192.37,
+      "rotate": 467.73,
+      "pressure": 134.74,
+      "vibration": 37.39
+    },
+    "age": 3,
+    "model": "model3",
+    "snapshot_timestamp": "2015-09-18 03:00:00",
+    "actual_failure_next_24h": false,
+    "failed_component": null
+  },
+  {
+    "id": "M-027",
+    "machineID": 27,
+    "risk": 0.0,
+    "status": "green",
+    "reasons": [
+      "Component 1 last replaced 11 days ago",
+      "Pressure 24h average is 98.7 (24h std 9.6)",
+      "Voltage 24h average is 178.4 (24h std 15.0)"
+    ],
+    "readings": {
+      "volt": 192.38,
+      "rotate": 355.78,
+      "pressure": 103.44,
+      "vibration": 42.92
+    },
+    "age": 9,
+    "model": "model3",
+    "snapshot_timestamp": "2015-09-18 03:00:00",
+    "actual_failure_next_24h": false,
+    "failed_component": null
+  },
+  {
+    "id": "M-028",
+    "machineID": 28,
+    "risk": 0.0,
+    "status": "green",
+    "reasons": [
+      "Component 4 last replaced 5 days ago",
+      "Pressure 24h average is 100.2 (24h std 12.1)",
+      "Rotation speed 24h average is 373.0 (24h std 52.8)"
+    ],
+    "readings": {
+      "volt": 156.61,
+      "rotate": 332.11,
+      "pressure": 113.19,
+      "vibration": 52.03
+    },
+    "age": 1,
+    "model": "model4",
+    "snapshot_timestamp": "2015-09-18 03:00:00",
+    "actual_failure_next_24h": false,
+    "failed_component": null
+  },
+  {
+    "id": "M-029",
+    "machineID": 29,
+    "risk": 0.0,
+    "status": "green",
+    "reasons": [
+      "Voltage 24h average is 171.1 (24h std 16.3)",
+      "Pressure 24h average is 100.0 (24h std 8.0)",
+      "Vibration 24h average is 39.7 (24h std 3.4)"
+    ],
+    "readings": {
+      "volt": 183.06,
+      "rotate": 383.96,
+      "pressure": 94.15,
+      "vibration": 43.51
+    },
+    "age": 3,
+    "model": "model4",
+    "snapshot_timestamp": "2015-09-18 03:00:00",
+    "actual_failure_next_24h": false,
+    "failed_component": null
+  },
+  {
+    "id": "M-030",
+    "machineID": 30,
+    "risk": 0.0,
+    "status": "green",
+    "reasons": [
+      "Component 4 last replaced 12 days ago",
+      "Component 2 last replaced 12 days ago",
+      "Voltage 24h average is 169.9 (24h std 12.1)"
+    ],
+    "readings": {
+      "volt": 176.92,
+      "rotate": 434.12,
+      "pressure": 105.63,
+      "vibration": 43.41
+    },
+    "age": 20,
+    "model": "model3",
+    "snapshot_timestamp": "2015-09-18 03:00:00",
+    "actual_failure_next_24h": false,
+    "failed_component": null
+  },
+  {
+    "id": "M-031",
+    "machineID": 31,
+    "risk": 0.0,
+    "status": "green",
+    "reasons": [
+      "Component 3 last replaced 14 days ago",
+      "Voltage 24h average is 170.9 (24h std 15.1)",
+      "Pressure 24h average is 100.2 (24h std 7.6)"
+    ],
+    "readings": {
+      "volt": 167.5,
+      "rotate": 487.4,
+      "pressure": 114.27,
+      "vibration": 39.29
+    },
+    "age": 11,
+    "model": "model1",
+    "snapshot_timestamp": "2015-09-18 03:00:00",
+    "actual_failure_next_24h": false,
+    "failed_component": null
+  },
+  {
+    "id": "M-032",
+    "machineID": 32,
+    "risk": 0.0,
+    "status": "green",
+    "reasons": [
+      "Component 3 last replaced 11 days ago",
+      "Component 2 last replaced 11 days ago",
+      "Pressure 24h average is 99.4 (24h std 9.6)"
+    ],
+    "readings": {
+      "volt": 186.22,
+      "rotate": 512.33,
+      "pressure": 111.7,
+      "vibration": 41.53
+    },
+    "age": 15,
+    "model": "model4",
+    "snapshot_timestamp": "2015-09-18 03:00:00",
+    "actual_failure_next_24h": false,
+    "failed_component": null
+  },
+  {
+    "id": "M-033",
+    "machineID": 33,
+    "risk": 0.0,
+    "status": "green",
+    "reasons": [
+      "Component 3 last replaced 5 days ago",
+      "Voltage 24h average is 173.3 (24h std 10.9)",
+      "Pressure 24h average is 101.5 (24h std 7.1)"
+    ],
+    "readings": {
+      "volt": 167.93,
+      "rotate": 453.12,
+      "pressure": 105.16,
+      "vibration": 37.24
+    },
+    "age": 14,
+    "model": "model3",
+    "snapshot_timestamp": "2015-09-18 03:00:00",
+    "actual_failure_next_24h": false,
+    "failed_component": null
+  },
+  {
+    "id": "M-034",
+    "machineID": 34,
+    "risk": 0.0,
+    "status": "green",
+    "reasons": [
+      "Component 3 last replaced 5 days ago",
+      "Pressure 24h average is 96.0 (24h std 12.6)",
+      "Voltage 24h average is 173.5 (24h std 18.0)"
+    ],
+    "readings": {
+      "volt": 170.08,
+      "rotate": 403.87,
+      "pressure": 98.0,
+      "vibration": 37.45
+    },
+    "age": 10,
+    "model": "model4",
+    "snapshot_timestamp": "2015-09-18 03:00:00",
+    "actual_failure_next_24h": false,
+    "failed_component": null
+  },
+  {
+    "id": "M-035",
+    "machineID": 35,
+    "risk": 100.0,
+    "status": "red",
+    "reasons": [
+      "1 error5 event in the last 24 hours",
+      "1 error1 event in the last 24 hours",
+      "Voltage 24h average is 192.0 (24h std 13.7)"
+    ],
+    "readings": {
+      "volt": 199.78,
+      "rotate": 417.29,
+      "pressure": 99.77,
+      "vibration": 46.1
+    },
+    "age": 17,
+    "model": "model1",
+    "snapshot_timestamp": "2015-09-18 03:00:00",
+    "actual_failure_next_24h": true,
+    "failed_component": "comp1"
+  },
+  {
+    "id": "M-036",
+    "machineID": 36,
+    "risk": 0.0,
+    "status": "green",
+    "reasons": [
+      "Component 3 last replaced 14 days ago",
+      "Component 2 last replaced 14 days ago",
+      "Voltage 24h average is 172.0 (24h std 17.1)"
+    ],
+    "readings": {
+      "volt": 168.18,
+      "rotate": 484.37,
+      "pressure": 116.18,
+      "vibration": 33.64
+    },
+    "age": 5,
+    "model": "model4",
+    "snapshot_timestamp": "2015-09-18 03:00:00",
+    "actual_failure_next_24h": false,
+    "failed_component": null
+  },
+  {
+    "id": "M-037",
+    "machineID": 37,
+    "risk": 0.0,
+    "status": "green",
+    "reasons": [
+      "Component 3 last replaced 2 days ago",
+      "Component 2 last replaced 2 days ago",
+      "Voltage 24h average is 188.4 (24h std 13.2)"
+    ],
+    "readings": {
+      "volt": 180.77,
+      "rotate": 384.64,
+      "pressure": 114.52,
+      "vibration": 35.96
+    },
+    "age": 16,
+    "model": "model1",
+    "snapshot_timestamp": "2015-09-18 03:00:00",
+    "actual_failure_next_24h": false,
+    "failed_component": null
+  },
+  {
+    "id": "M-038",
+    "machineID": 38,
+    "risk": 0.0,
+    "status": "green",
+    "reasons": [
+      "1 error1 event in the last 24 hours",
+      "Voltage 24h average is 168.0 (24h std 15.6)",
+      "Component 3 last replaced 4 days ago"
+    ],
+    "readings": {
+      "volt": 175.22,
+      "rotate": 396.12,
+      "pressure": 76.86,
+      "vibration": 43.32
+    },
+    "age": 15,
+    "model": "model4",
+    "snapshot_timestamp": "2015-09-18 03:00:00",
+    "actual_failure_next_24h": false,
+    "failed_component": null
+  },
+  {
+    "id": "M-039",
+    "machineID": 39,
+    "risk": 0.0,
+    "status": "green",
+    "reasons": [
+      "Component 4 last replaced 5 days ago",
+      "Component 2 last replaced 5 days ago",
+      "Vibration 24h average is 50.3 (24h std 5.0)"
+    ],
+    "readings": {
+      "volt": 165.6,
+      "rotate": 376.81,
+      "pressure": 107.41,
+      "vibration": 51.64
+    },
+    "age": 0,
+    "model": "model4",
+    "snapshot_timestamp": "2015-09-18 03:00:00",
+    "actual_failure_next_24h": false,
+    "failed_component": null
+  },
+  {
+    "id": "M-040",
+    "machineID": 40,
+    "risk": 0.0,
+    "status": "green",
+    "reasons": [
+      "Component 4 last replaced 2 days ago",
+      "Pressure 24h average is 124.5 (24h std 12.2)",
+      "Component 1 last replaced 2 days ago"
+    ],
+    "readings": {
+      "volt": 150.6,
+      "rotate": 502.31,
+      "pressure": 109.4,
+      "vibration": 29.48
+    },
+    "age": 4,
+    "model": "model2",
+    "snapshot_timestamp": "2015-09-18 03:00:00",
+    "actual_failure_next_24h": false,
+    "failed_component": null
+  },
+  {
+    "id": "M-041",
+    "machineID": 41,
+    "risk": 0.0,
+    "status": "green",
+    "reasons": [
+      "Component 3 last replaced 4 days ago",
+      "Component 1 last replaced 4 days ago",
+      "Pressure 24h average is 98.7 (24h std 10.0)"
+    ],
+    "readings": {
+      "volt": 159.56,
+      "rotate": 362.91,
+      "pressure": 80.78,
+      "vibration": 41.9
+    },
+    "age": 9,
+    "model": "model4",
+    "snapshot_timestamp": "2015-09-18 03:00:00",
+    "actual_failure_next_24h": false,
+    "failed_component": null
+  },
+  {
+    "id": "M-042",
+    "machineID": 42,
+    "risk": 100.0,
+    "status": "red",
+    "reasons": [
+      "1 error4 event in the last 24 hours",
+      "Pressure 24h average is 123.7 (24h std 9.9)",
+      "Pressure up 21% over the last 24 hours vs the previous week"
+    ],
+    "readings": {
+      "volt": 166.78,
+      "rotate": 385.26,
+      "pressure": 117.65,
+      "vibration": 44.45
+    },
+    "age": 7,
+    "model": "model1",
+    "snapshot_timestamp": "2015-09-18 03:00:00",
+    "actual_failure_next_24h": true,
+    "failed_component": "comp3"
+  },
+  {
+    "id": "M-043",
+    "machineID": 43,
+    "risk": 0.1,
+    "status": "green",
+    "reasons": [
+      "Voltage 24h average is 172.3 (24h std 11.6)",
+      "Pressure 24h average is 98.4 (24h std 11.2)",
+      "Rotation speed 24h average is 368.3 (24h std 58.5)"
+    ],
+    "readings": {
+      "volt": 169.37,
+      "rotate": 349.74,
+      "pressure": 106.51,
+      "vibration": 33.7
+    },
+    "age": 14,
+    "model": "model3",
+    "snapshot_timestamp": "2015-09-18 03:00:00",
+    "actual_failure_next_24h": false,
+    "failed_component": null
+  },
+  {
+    "id": "M-044",
+    "machineID": 44,
+    "risk": 0.0,
+    "status": "green",
+    "reasons": [
+      "Component 2 last replaced 6 days ago",
+      "Component 1 last replaced 6 days ago",
+      "Pressure 24h average is 96.1 (24h std 9.6)"
+    ],
+    "readings": {
+      "volt": 179.47,
+      "rotate": 431.16,
+      "pressure": 112.87,
+      "vibration": 49.93
+    },
+    "age": 7,
+    "model": "model4",
+    "snapshot_timestamp": "2015-09-18 03:00:00",
+    "actual_failure_next_24h": false,
+    "failed_component": null
+  },
+  {
+    "id": "M-045",
+    "machineID": 45,
+    "risk": 0.0,
+    "status": "green",
+    "reasons": [
+      "Component 1 last replaced 14 days ago",
+      "Pressure 24h average is 100.0 (24h std 10.0)",
+      "Voltage 24h average is 169.4 (24h std 14.3)"
+    ],
+    "readings": {
+      "volt": 131.83,
+      "rotate": 517.5,
+      "pressure": 115.35,
+      "vibration": 36.13
+    },
+    "age": 14,
+    "model": "model3",
+    "snapshot_timestamp": "2015-09-18 03:00:00",
+    "actual_failure_next_24h": false,
+    "failed_component": null
+  },
+  {
+    "id": "M-046",
+    "machineID": 46,
+    "risk": 0.0,
+    "status": "green",
+    "reasons": [
+      "Component 1 last replaced 13 days ago",
+      "Pressure 24h average is 99.3 (24h std 11.0)",
+      "Voltage 24h average is 168.0 (24h std 17.1)"
+    ],
+    "readings": {
+      "volt": 167.59,
+      "rotate": 430.29,
+      "pressure": 90.42,
+      "vibration": 38.79
+    },
+    "age": 10,
+    "model": "model4",
+    "snapshot_timestamp": "2015-09-18 03:00:00",
+    "actual_failure_next_24h": false,
+    "failed_component": null
+  },
+  {
+    "id": "M-047",
+    "machineID": 47,
+    "risk": 0.0,
+    "status": "green",
+    "reasons": [
+      "Component 4 last replaced 12 days ago",
+      "Pressure 24h average is 98.8 (24h std 9.6)",
+      "Voltage 24h average is 166.8 (24h std 14.4)"
+    ],
+    "readings": {
+      "volt": 159.54,
+      "rotate": 516.35,
+      "pressure": 86.79,
+      "vibration": 43.65
+    },
+    "age": 6,
+    "model": "model2",
+    "snapshot_timestamp": "2015-09-18 03:00:00",
+    "actual_failure_next_24h": false,
+    "failed_component": null
+  },
+  {
+    "id": "M-048",
+    "machineID": 48,
+    "risk": 0.0,
+    "status": "green",
+    "reasons": [
+      "Component 2 last replaced 10 days ago",
+      "Component 1 last replaced 10 days ago",
+      "Pressure 24h average is 97.9 (24h std 10.5)"
+    ],
+    "readings": {
+      "volt": 163.28,
+      "rotate": 461.3,
+      "pressure": 100.63,
+      "vibration": 36.95
+    },
+    "age": 10,
+    "model": "model4",
+    "snapshot_timestamp": "2015-09-18 03:00:00",
+    "actual_failure_next_24h": false,
+    "failed_component": null
+  },
+  {
+    "id": "M-049",
+    "machineID": 49,
+    "risk": 0.0,
+    "status": "green",
+    "reasons": [
+      "Component 3 last replaced 6 days ago",
+      "Component 2 last replaced 6 days ago",
+      "Voltage 24h average is 192.0 (24h std 17.4)"
+    ],
+    "readings": {
+      "volt": 221.11,
+      "rotate": 411.75,
+      "pressure": 103.76,
+      "vibration": 46.96
+    },
+    "age": 15,
+    "model": "model1",
+    "snapshot_timestamp": "2015-09-18 03:00:00",
+    "actual_failure_next_24h": false,
+    "failed_component": null
+  },
+  {
+    "id": "M-050",
+    "machineID": 50,
+    "risk": 0.0,
+    "status": "green",
+    "reasons": [
+      "Component 2 last replaced 6 days ago",
+      "Pressure 24h average is 100.0 (24h std 10.9)",
+      "Voltage 24h average is 167.0 (24h std 15.4)"
+    ],
+    "readings": {
+      "volt": 167.2,
+      "rotate": 546.28,
+      "pressure": 95.22,
+      "vibration": 35.52
+    },
+    "age": 4,
+    "model": "model4",
+    "snapshot_timestamp": "2015-09-18 03:00:00",
+    "actual_failure_next_24h": false,
+    "failed_component": null
+  },
+  {
+    "id": "M-051",
+    "machineID": 51,
+    "risk": 0.0,
+    "status": "green",
+    "reasons": [
+      "Voltage 24h average is 169.2 (24h std 14.3)",
+      "1 error1 event in the last 24 hours",
+      "Component 2 last replaced 5 days ago"
+    ],
+    "readings": {
+      "volt": 163.12,
+      "rotate": 397.09,
+      "pressure": 84.1,
+      "vibration": 35.52
+    },
+    "age": 19,
+    "model": "model4",
+    "snapshot_timestamp": "2015-09-18 03:00:00",
+    "actual_failure_next_24h": false,
+    "failed_component": null
+  },
+  {
+    "id": "M-052",
+    "machineID": 52,
+    "risk": 0.0,
+    "status": "green",
+    "reasons": [
+      "Component 3 last replaced 2 days ago",
+      "Pressure 24h average is 100.0 (24h std 8.1)",
+      "Voltage 24h average is 170.9 (24h std 16.0)"
+    ],
+    "readings": {
+      "volt": 182.38,
+      "rotate": 400.61,
+      "pressure": 99.49,
+      "vibration": 36.13
+    },
+    "age": 14,
+    "model": "model3",
+    "snapshot_timestamp": "2015-09-18 03:00:00",
+    "actual_failure_next_24h": false,
+    "failed_component": null
+  },
+  {
+    "id": "M-053",
+    "machineID": 53,
+    "risk": 0.0,
+    "status": "green",
+    "reasons": [
+      "Voltage 24h average is 167.5 (24h std 15.2)",
+      "Pressure 24h average is 101.7 (24h std 9.5)",
+      "Vibration 24h average is 41.4 (24h std 4.7)"
+    ],
+    "readings": {
+      "volt": 171.6,
+      "rotate": 469.03,
+      "pressure": 122.86,
+      "vibration": 46.26
+    },
+    "age": 5,
+    "model": "model3",
+    "snapshot_timestamp": "2015-09-18 03:00:00",
+    "actual_failure_next_24h": false,
+    "failed_component": null
+  },
+  {
+    "id": "M-054",
+    "machineID": 54,
+    "risk": 0.0,
+    "status": "green",
+    "reasons": [
+      "Component 3 last replaced 6 days ago",
+      "1 error4 event in the last 24 hours",
+      "Pressure 24h average is 97.8 (24h std 10.0)"
+    ],
+    "readings": {
+      "volt": 167.74,
+      "rotate": 406.65,
+      "pressure": 106.61,
+      "vibration": 38.14
+    },
+    "age": 10,
+    "model": "model2",
+    "snapshot_timestamp": "2015-09-18 03:00:00",
+    "actual_failure_next_24h": false,
+    "failed_component": null
+  },
+  {
+    "id": "M-055",
+    "machineID": 55,
+    "risk": 0.0,
+    "status": "green",
+    "reasons": [
+      "Voltage 24h average is 171.4 (24h std 18.0)",
+      "Pressure 24h average is 100.5 (24h std 9.7)",
+      "Vibration 24h average is 41.2 (24h std 5.0)"
+    ],
+    "readings": {
+      "volt": 164.65,
+      "rotate": 381.01,
+      "pressure": 82.04,
+      "vibration": 38.59
+    },
+    "age": 17,
+    "model": "model3",
+    "snapshot_timestamp": "2015-09-18 03:00:00",
+    "actual_failure_next_24h": false,
+    "failed_component": null
+  },
+  {
+    "id": "M-056",
+    "machineID": 56,
+    "risk": 0.0,
+    "status": "green",
+    "reasons": [
+      "Component 1 last replaced 7 days ago",
+      "Pressure 24h average is 98.5 (24h std 8.0)",
+      "Voltage 24h average is 165.8 (24h std 13.3)"
+    ],
+    "readings": {
+      "volt": 155.79,
+      "rotate": 466.99,
+      "pressure": 85.19,
+      "vibration": 35.93
+    },
+    "age": 10,
+    "model": "model1",
+    "snapshot_timestamp": "2015-09-18 03:00:00",
+    "actual_failure_next_24h": false,
+    "failed_component": null
+  },
+  {
+    "id": "M-057",
+    "machineID": 57,
+    "risk": 0.0,
+    "status": "green",
+    "reasons": [
+      "Component 1 last replaced 13 days ago",
+      "Pressure 24h average is 99.2 (24h std 9.3)",
+      "Voltage 24h average is 173.7 (24h std 15.1)"
+    ],
+    "readings": {
+      "volt": 158.42,
+      "rotate": 443.81,
+      "pressure": 103.55,
+      "vibration": 39.58
+    },
+    "age": 10,
+    "model": "model4",
+    "snapshot_timestamp": "2015-09-18 03:00:00",
+    "actual_failure_next_24h": false,
+    "failed_component": null
+  },
+  {
+    "id": "M-058",
+    "machineID": 58,
+    "risk": 0.0,
+    "status": "green",
+    "reasons": [
+      "Component 4 last replaced 5 days ago",
+      "Pressure 24h average is 99.3 (24h std 9.8)",
+      "Voltage 24h average is 175.8 (24h std 13.1)"
+    ],
+    "readings": {
+      "volt": 172.67,
+      "rotate": 397.96,
+      "pressure": 103.6,
+      "vibration": 48.27
+    },
+    "age": 5,
+    "model": "model1",
+    "snapshot_timestamp": "2015-09-18 03:00:00",
+    "actual_failure_next_24h": false,
+    "failed_component": null
+  },
+  {
+    "id": "M-059",
+    "machineID": 59,
+    "risk": 0.0,
+    "status": "green",
+    "reasons": [
+      "Component 2 last replaced 1 day ago",
+      "Voltage 24h average is 168.8 (24h std 13.9)",
+      "Pressure 24h average is 102.5 (24h std 8.2)"
+    ],
+    "readings": {
+      "volt": 177.15,
+      "rotate": 470.46,
+      "pressure": 105.03,
+      "vibration": 43.98
+    },
+    "age": 17,
+    "model": "model3",
+    "snapshot_timestamp": "2015-09-18 03:00:00",
+    "actual_failure_next_24h": false,
+    "failed_component": null
+  },
+  {
+    "id": "M-060",
+    "machineID": 60,
+    "risk": 0.0,
+    "status": "green",
+    "reasons": [
+      "Component 4 last replaced 6 days ago",
+      "Component 2 last replaced 6 days ago",
+      "Pressure 24h average is 98.3 (24h std 10.1)"
+    ],
+    "readings": {
+      "volt": 180.62,
+      "rotate": 315.08,
+      "pressure": 101.13,
+      "vibration": 30.98
+    },
+    "age": 3,
+    "model": "model4",
+    "snapshot_timestamp": "2015-09-18 03:00:00",
+    "actual_failure_next_24h": false,
+    "failed_component": null
+  },
+  {
+    "id": "M-061",
+    "machineID": 61,
+    "risk": 0.0,
+    "status": "green",
+    "reasons": [
+      "Pressure 24h average is 100.5 (24h std 10.2)",
+      "Voltage 24h average is 166.6 (24h std 10.8)",
+      "Vibration 24h average is 40.7 (24h std 3.5)"
+    ],
+    "readings": {
+      "volt": 166.45,
+      "rotate": 518.02,
+      "pressure": 87.96,
+      "vibration": 38.2
+    },
+    "age": 2,
+    "model": "model4",
+    "snapshot_timestamp": "2015-09-18 03:00:00",
+    "actual_failure_next_24h": false,
+    "failed_component": null
+  },
+  {
+    "id": "M-062",
+    "machineID": 62,
+    "risk": 0.0,
+    "status": "green",
+    "reasons": [
+      "Component 4 last replaced 8 days ago",
+      "Component 2 last replaced 8 days ago",
+      "Pressure 24h average is 98.8 (24h std 9.2)"
+    ],
+    "readings": {
+      "volt": 165.2,
+      "rotate": 519.36,
+      "pressure": 99.78,
+      "vibration": 51.87
+    },
+    "age": 20,
+    "model": "model4",
+    "snapshot_timestamp": "2015-09-18 03:00:00",
+    "actual_failure_next_24h": false,
+    "failed_component": null
+  },
+  {
+    "id": "M-063",
+    "machineID": 63,
+    "risk": 0.0,
+    "status": "green",
+    "reasons": [
+      "Component 1 last replaced 8 days ago",
+      "Pressure 24h average is 101.2 (24h std 10.1)",
+      "Voltage 24h average is 168.2 (24h std 14.1)"
+    ],
+    "readings": {
+      "volt": 191.4,
+      "rotate": 441.73,
+      "pressure": 96.02,
+      "vibration": 33.04
+    },
+    "age": 14,
+    "model": "model4",
+    "snapshot_timestamp": "2015-09-18 03:00:00",
+    "actual_failure_next_24h": false,
+    "failed_component": null
+  },
+  {
+    "id": "M-064",
+    "machineID": 64,
+    "risk": 0.0,
+    "status": "green",
+    "reasons": [
+      "Component 4 last replaced 1 day ago",
+      "Component 1 last replaced 1 day ago",
+      "Pressure 24h average is 104.4 (24h std 8.8)"
+    ],
+    "readings": {
+      "volt": 201.64,
+      "rotate": 486.24,
+      "pressure": 114.91,
+      "vibration": 37.8
+    },
+    "age": 20,
+    "model": "model3",
+    "snapshot_timestamp": "2015-09-18 03:00:00",
+    "actual_failure_next_24h": false,
+    "failed_component": null
+  },
+  {
+    "id": "M-065",
+    "machineID": 65,
+    "risk": 0.0,
+    "status": "green",
+    "reasons": [
+      "Component 4 last replaced 5 days ago",
+      "Pressure 24h average is 99.3 (24h std 8.2)",
+      "Voltage 24h average is 173.5 (24h std 10.1)"
+    ],
+    "readings": {
+      "volt": 183.24,
+      "rotate": 442.0,
+      "pressure": 102.08,
+      "vibration": 34.71
+    },
+    "age": 15,
+    "model": "model3",
+    "snapshot_timestamp": "2015-09-18 03:00:00",
+    "actual_failure_next_24h": false,
+    "failed_component": null
+  },
+  {
+    "id": "M-066",
+    "machineID": 66,
+    "risk": 0.0,
+    "status": "green",
+    "reasons": [
+      "Component 4 last replaced 2 days ago",
+      "Pressure 24h average is 101.8 (24h std 10.3)",
+      "Voltage 24h average is 172.4 (24h std 14.2)"
+    ],
+    "readings": {
+      "volt": 190.94,
+      "rotate": 514.39,
+      "pressure": 104.26,
+      "vibration": 35.53
+    },
+    "age": 6,
+    "model": "model4",
+    "snapshot_timestamp": "2015-09-18 03:00:00",
+    "actual_failure_next_24h": false,
+    "failed_component": null
+  },
+  {
+    "id": "M-067",
+    "machineID": 67,
+    "risk": 0.0,
+    "status": "green",
+    "reasons": [
+      "Component 2 last replaced 5 days ago",
+      "Voltage 24h average is 168.6 (24h std 13.8)",
+      "Pressure 24h average is 101.2 (24h std 10.7)"
+    ],
+    "readings": {
+      "volt": 161.34,
+      "rotate": 538.09,
+      "pressure": 90.46,
+      "vibration": 38.95
+    },
+    "age": 14,
+    "model": "model4",
+    "snapshot_timestamp": "2015-09-18 03:00:00",
+    "actual_failure_next_24h": false,
+    "failed_component": null
+  },
+  {
+    "id": "M-068",
+    "machineID": 68,
+    "risk": 0.0,
+    "status": "green",
+    "reasons": [
+      "Component 4 last replaced 4 days ago",
+      "Component 2 last replaced 4 days ago",
+      "Voltage 24h average is 171.1 (24h std 14.4)"
+    ],
+    "readings": {
+      "volt": 175.92,
+      "rotate": 448.37,
+      "pressure": 99.08,
+      "vibration": 44.53
+    },
+    "age": 10,
+    "model": "model3",
+    "snapshot_timestamp": "2015-09-18 03:00:00",
+    "actual_failure_next_24h": false,
+    "failed_component": null
+  },
+  {
+    "id": "M-069",
+    "machineID": 69,
+    "risk": 0.0,
+    "status": "green",
+    "reasons": [
+      "Pressure 24h average is 96.0 (24h std 10.6)",
+      "Voltage 24h average is 175.1 (24h std 12.0)",
+      "Vibration 24h average is 41.1 (24h std 5.2)"
+    ],
+    "readings": {
+      "volt": 189.36,
+      "rotate": 474.09,
+      "pressure": 83.47,
+      "vibration": 43.56
+    },
+    "age": 19,
+    "model": "model2",
+    "snapshot_timestamp": "2015-09-18 03:00:00",
+    "actual_failure_next_24h": false,
+    "failed_component": null
+  },
+  {
+    "id": "M-070",
+    "machineID": 70,
+    "risk": 0.0,
+    "status": "green",
+    "reasons": [
+      "Component 3 last replaced 8 days ago",
+      "Component 2 last replaced 8 days ago",
+      "Pressure 24h average is 102.1 (24h std 9.7)"
+    ],
+    "readings": {
+      "volt": 168.64,
+      "rotate": 504.09,
+      "pressure": 116.35,
+      "vibration": 53.05
+    },
+    "age": 9,
+    "model": "model3",
+    "snapshot_timestamp": "2015-09-18 03:00:00",
+    "actual_failure_next_24h": false,
+    "failed_component": null
+  },
+  {
+    "id": "M-071",
+    "machineID": 71,
+    "risk": 0.1,
+    "status": "green",
+    "reasons": [
+      "1 error5 event in the last 24 hours",
+      "Vibration 24h average is 42.0 (24h std 4.7)",
+      "Component 1 last replaced 10 days ago"
+    ],
+    "readings": {
+      "volt": 193.38,
+      "rotate": 471.86,
+      "pressure": 103.05,
+      "vibration": 50.34
+    },
+    "age": 18,
+    "model": "model2",
+    "snapshot_timestamp": "2015-09-18 03:00:00",
+    "actual_failure_next_24h": false,
+    "failed_component": null
+  },
+  {
+    "id": "M-072",
+    "machineID": 72,
+    "risk": 0.0,
+    "status": "green",
+    "reasons": [
+      "Component 1 last replaced 13 days ago",
+      "Pressure 24h average is 99.6 (24h std 8.7)",
+      "Voltage 24h average is 173.7 (24h std 20.2)"
+    ],
+    "readings": {
+      "volt": 213.88,
+      "rotate": 437.89,
+      "pressure": 92.25,
+      "vibration": 32.91
+    },
+    "age": 2,
+    "model": "model4",
+    "snapshot_timestamp": "2015-09-18 03:00:00",
+    "actual_failure_next_24h": false,
+    "failed_component": null
+  },
+  {
+    "id": "M-073",
+    "machineID": 73,
+    "risk": 0.0,
+    "status": "green",
+    "reasons": [
+      "Component 4 last replaced 4 days ago",
+      "Pressure 24h average is 103.6 (24h std 11.0)",
+      "Voltage 24h average is 173.9 (24h std 16.9)"
+    ],
+    "readings": {
+      "volt": 172.72,
+      "rotate": 459.82,
+      "pressure": 114.8,
+      "vibration": 39.6
+    },
+    "age": 20,
+    "model": "model2",
+    "snapshot_timestamp": "2015-09-18 03:00:00",
+    "actual_failure_next_24h": false,
+    "failed_component": null
+  },
+  {
+    "id": "M-074",
+    "machineID": 74,
+    "risk": 0.0,
+    "status": "green",
+    "reasons": [
+      "Component 1 last replaced 13 days ago",
+      "Pressure 24h average is 100.7 (24h std 11.0)",
+      "Voltage 24h average is 169.2 (24h std 13.5)"
+    ],
+    "readings": {
+      "volt": 171.25,
+      "rotate": 371.08,
+      "pressure": 98.48,
+      "vibration": 39.55
+    },
+    "age": 4,
+    "model": "model4",
+    "snapshot_timestamp": "2015-09-18 03:00:00",
+    "actual_failure_next_24h": false,
+    "failed_component": null
+  },
+  {
+    "id": "M-075",
+    "machineID": 75,
+    "risk": 0.0,
+    "status": "green",
+    "reasons": [
+      "Component 4 last replaced 14 days ago",
+      "Voltage 24h average is 173.8 (24h std 16.9)",
+      "Pressure 24h average is 99.7 (24h std 11.4)"
+    ],
+    "readings": {
+      "volt": 175.13,
+      "rotate": 501.24,
+      "pressure": 110.25,
+      "vibration": 48.9
+    },
+    "age": 19,
+    "model": "model3",
+    "snapshot_timestamp": "2015-09-18 03:00:00",
+    "actual_failure_next_24h": false,
+    "failed_component": null
+  },
+  {
+    "id": "M-076",
+    "machineID": 76,
+    "risk": 0.0,
+    "status": "green",
+    "reasons": [
+      "Component 4 last replaced 3 days ago",
+      "Component 2 last replaced 3 days ago",
+      "Pressure 24h average is 102.1 (24h std 13.6)"
+    ],
+    "readings": {
+      "volt": 184.77,
+      "rotate": 514.45,
+      "pressure": 110.14,
+      "vibration": 40.28
+    },
+    "age": 10,
+    "model": "model2",
+    "snapshot_timestamp": "2015-09-18 03:00:00",
+    "actual_failure_next_24h": false,
+    "failed_component": null
+  },
+  {
+    "id": "M-077",
+    "machineID": 77,
+    "risk": 0.0,
+    "status": "green",
+    "reasons": [
+      "Pressure 24h average is 97.4 (24h std 10.6)",
+      "Voltage 24h average is 170.6 (24h std 18.3)",
+      "Vibration 24h average is 39.6 (24h std 3.4)"
+    ],
+    "readings": {
+      "volt": 181.6,
+      "rotate": 423.35,
+      "pressure": 85.57,
+      "vibration": 39.42
+    },
+    "age": 12,
+    "model": "model4",
+    "snapshot_timestamp": "2015-09-18 03:00:00",
+    "actual_failure_next_24h": false,
+    "failed_component": null
+  },
+  {
+    "id": "M-078",
+    "machineID": 78,
+    "risk": 0.0,
+    "status": "green",
+    "reasons": [
+      "Pressure 24h average is 100.6 (24h std 9.6)",
+      "Voltage 24h average is 173.8 (24h std 11.1)",
+      "Vibration 24h average is 42.1 (24h std 5.5)"
+    ],
+    "readings": {
+      "volt": 179.63,
+      "rotate": 407.02,
+      "pressure": 93.89,
+      "vibration": 35.96
+    },
+    "age": 19,
+    "model": "model4",
+    "snapshot_timestamp": "2015-09-18 03:00:00",
+    "actual_failure_next_24h": false,
+    "failed_component": null
+  },
+  {
+    "id": "M-079",
+    "machineID": 79,
+    "risk": 0.0,
+    "status": "green",
+    "reasons": [
+      "Component 2 last replaced 4 days ago",
+      "Pressure 24h average is 97.5 (24h std 11.8)",
+      "Voltage 24h average is 168.3 (24h std 16.3)"
+    ],
+    "readings": {
+      "volt": 178.63,
+      "rotate": 473.16,
+      "pressure": 86.7,
+      "vibration": 32.76
+    },
+    "age": 14,
+    "model": "model3",
+    "snapshot_timestamp": "2015-09-18 03:00:00",
+    "actual_failure_next_24h": false,
+    "failed_component": null
+  },
+  {
+    "id": "M-080",
+    "machineID": 80,
+    "risk": 0.0,
+    "status": "green",
+    "reasons": [
+      "Component 2 last replaced 8 days ago",
+      "Voltage 24h average is 166.6 (24h std 15.4)",
+      "Pressure 24h average is 98.9 (24h std 10.0)"
+    ],
+    "readings": {
+      "volt": 164.92,
+      "rotate": 438.11,
+      "pressure": 102.04,
+      "vibration": 32.42
+    },
+    "age": 6,
+    "model": "model3",
+    "snapshot_timestamp": "2015-09-18 03:00:00",
+    "actual_failure_next_24h": false,
+    "failed_component": null
+  },
+  {
+    "id": "M-081",
+    "machineID": 81,
+    "risk": 0.0,
+    "status": "green",
+    "reasons": [
+      "Component 1 last replaced 4 days ago",
+      "Pressure 24h average is 99.6 (24h std 8.1)",
+      "Voltage 24h average is 164.3 (24h std 17.5)"
+    ],
+    "readings": {
+      "volt": 184.59,
+      "rotate": 416.96,
+      "pressure": 89.17,
+      "vibration": 37.92
+    },
+    "age": 1,
+    "model": "model4",
+    "snapshot_timestamp": "2015-09-18 03:00:00",
+    "actual_failure_next_24h": false,
+    "failed_component": null
+  },
+  {
+    "id": "M-082",
+    "machineID": 82,
+    "risk": 0.0,
+    "status": "green",
+    "reasons": [
+      "Component 4 last replaced 8 days ago",
+      "Component 1 last replaced 8 days ago",
+      "Pressure 24h average is 98.1 (24h std 12.7)"
+    ],
+    "readings": {
+      "volt": 159.22,
+      "rotate": 442.69,
+      "pressure": 103.11,
+      "vibration": 44.48
+    },
+    "age": 11,
+    "model": "model3",
+    "snapshot_timestamp": "2015-09-18 03:00:00",
+    "actual_failure_next_24h": false,
+    "failed_component": null
+  },
+  {
+    "id": "M-083",
+    "machineID": 83,
+    "risk": 0.0,
+    "status": "green",
+    "reasons": [
+      "Component 2 last replaced 5 days ago",
+      "Pressure 24h average is 101.6 (24h std 11.2)",
+      "Voltage 24h average is 167.9 (24h std 17.3)"
+    ],
+    "readings": {
+      "volt": 177.96,
+      "rotate": 467.11,
+      "pressure": 112.04,
+      "vibration": 49.92
+    },
+    "age": 18,
+    "model": "model4",
+    "snapshot_timestamp": "2015-09-18 03:00:00",
+    "actual_failure_next_24h": false,
+    "failed_component": null
+  },
+  {
+    "id": "M-084",
+    "machineID": 84,
+    "risk": 0.0,
+    "status": "green",
+    "reasons": [
+      "Component 2 last replaced 1 day ago",
+      "Voltage 24h average is 171.2 (24h std 15.0)",
+      "Pressure 24h average is 101.6 (24h std 8.5)"
+    ],
+    "readings": {
+      "volt": 151.15,
+      "rotate": 462.67,
+      "pressure": 99.36,
+      "vibration": 40.12
+    },
+    "age": 9,
+    "model": "model3",
+    "snapshot_timestamp": "2015-09-18 03:00:00",
+    "actual_failure_next_24h": false,
+    "failed_component": null
+  },
+  {
+    "id": "M-085",
+    "machineID": 85,
+    "risk": 0.0,
+    "status": "green",
+    "reasons": [
+      "Component 4 last replaced 6 days ago",
+      "Component 3 last replaced 6 days ago",
+      "Pressure 24h average is 119.2 (24h std 12.1)"
+    ],
+    "readings": {
+      "volt": 159.89,
+      "rotate": 377.82,
+      "pressure": 114.01,
+      "vibration": 39.11
+    },
+    "age": 16,
+    "model": "model1",
+    "snapshot_timestamp": "2015-09-18 03:00:00",
+    "actual_failure_next_24h": false,
+    "failed_component": null
+  },
+  {
+    "id": "M-086",
+    "machineID": 86,
+    "risk": 0.0,
+    "status": "green",
+    "reasons": [
+      "Component 1 last replaced 13 days ago",
+      "Pressure 24h average is 102.3 (24h std 9.2)",
+      "Voltage 24h average is 173.2 (24h std 18.7)"
+    ],
+    "readings": {
+      "volt": 175.52,
+      "rotate": 432.97,
+      "pressure": 109.89,
+      "vibration": 41.31
+    },
+    "age": 2,
+    "model": "model3",
+    "snapshot_timestamp": "2015-09-18 03:00:00",
+    "actual_failure_next_24h": false,
+    "failed_component": null
+  },
+  {
+    "id": "M-087",
+    "machineID": 87,
+    "risk": 0.0,
+    "status": "green",
+    "reasons": [
+      "Component 2 last replaced 9 days ago",
+      "Pressure 24h average is 100.5 (24h std 8.0)",
+      "Voltage 24h average is 173.4 (24h std 13.7)"
+    ],
+    "readings": {
+      "volt": 170.2,
+      "rotate": 421.99,
+      "pressure": 102.42,
+      "vibration": 49.24
+    },
+    "age": 12,
+    "model": "model2",
+    "snapshot_timestamp": "2015-09-18 03:00:00",
+    "actual_failure_next_24h": false,
+    "failed_component": null
+  },
+  {
+    "id": "M-088",
+    "machineID": 88,
+    "risk": 0.0,
+    "status": "green",
+    "reasons": [
+      "Component 1 last replaced 2 days ago",
+      "Pressure 24h average is 100.0 (24h std 10.2)",
+      "Voltage 24h average is 170.1 (24h std 16.3)"
+    ],
+    "readings": {
+      "volt": 178.98,
+      "rotate": 415.67,
+      "pressure": 87.18,
+      "vibration": 41.75
+    },
+    "age": 14,
+    "model": "model4",
+    "snapshot_timestamp": "2015-09-18 03:00:00",
+    "actual_failure_next_24h": false,
+    "failed_component": null
+  },
+  {
+    "id": "M-089",
+    "machineID": 89,
+    "risk": 0.0,
+    "status": "green",
+    "reasons": [
+      "Component 2 last replaced 13 days ago",
+      "Pressure 24h average is 97.6 (24h std 9.7)",
+      "Voltage 24h average is 174.0 (24h std 17.6)"
+    ],
+    "readings": {
+      "volt": 171.8,
+      "rotate": 494.42,
+      "pressure": 96.84,
+      "vibration": 42.51
+    },
+    "age": 17,
+    "model": "model3",
+    "snapshot_timestamp": "2015-09-18 03:00:00",
+    "actual_failure_next_24h": false,
+    "failed_component": null
+  },
+  {
+    "id": "M-090",
+    "machineID": 90,
+    "risk": 0.0,
+    "status": "green",
+    "reasons": [
+      "Component 4 last replaced 1 day ago",
+      "Pressure 24h average is 98.4 (24h std 7.8)",
+      "Voltage 24h average is 169.4 (24h std 16.8)"
+    ],
+    "readings": {
+      "volt": 177.25,
+      "rotate": 455.27,
+      "pressure": 98.29,
+      "vibration": 41.58
+    },
+    "age": 2,
+    "model": "model2",
+    "snapshot_timestamp": "2015-09-18 03:00:00",
+    "actual_failure_next_24h": false,
+    "failed_component": null
+  },
+  {
+    "id": "M-091",
+    "machineID": 91,
+    "risk": 0.0,
+    "status": "green",
+    "reasons": [
+      "Component 1 last replaced 4 days ago",
+      "Pressure 24h average is 101.0 (24h std 11.0)",
+      "Voltage 24h average is 167.5 (24h std 13.4)"
+    ],
+    "readings": {
+      "volt": 164.78,
+      "rotate": 496.42,
+      "pressure": 91.74,
+      "vibration": 39.65
+    },
+    "age": 17,
+    "model": "model4",
+    "snapshot_timestamp": "2015-09-18 03:00:00",
+    "actual_failure_next_24h": false,
+    "failed_component": null
+  },
+  {
+    "id": "M-092",
+    "machineID": 92,
+    "risk": 0.0,
+    "status": "green",
+    "reasons": [
+      "Component 1 last replaced 1 day ago",
+      "Pressure 24h average is 100.3 (24h std 11.3)",
+      "Voltage 24h average is 173.7 (24h std 10.3)"
+    ],
+    "readings": {
+      "volt": 187.83,
+      "rotate": 388.93,
+      "pressure": 102.43,
+      "vibration": 45.35
+    },
+    "age": 2,
+    "model": "model1",
+    "snapshot_timestamp": "2015-09-18 03:00:00",
+    "actual_failure_next_24h": false,
+    "failed_component": null
+  },
+  {
+    "id": "M-093",
+    "machineID": 93,
+    "risk": 0.0,
+    "status": "green",
+    "reasons": [
+      "Component 2 last replaced 5 days ago",
+      "Pressure 24h average is 96.8 (24h std 11.4)",
+      "Voltage 24h average is 168.9 (24h std 17.8)"
+    ],
+    "readings": {
+      "volt": 138.48,
+      "rotate": 479.39,
+      "pressure": 89.96,
+      "vibration": 45.23
+    },
+    "age": 18,
+    "model": "model3",
+    "snapshot_timestamp": "2015-09-18 03:00:00",
+    "actual_failure_next_24h": false,
+    "failed_component": null
+  },
+  {
+    "id": "M-094",
+    "machineID": 94,
+    "risk": 0.0,
+    "status": "green",
+    "reasons": [
+      "Component 4 last replaced 13 days ago",
+      "Voltage 24h average is 172.2 (24h std 15.4)",
+      "1 error1 event in the last 24 hours"
+    ],
+    "readings": {
+      "volt": 176.72,
+      "rotate": 491.43,
+      "pressure": 88.26,
+      "vibration": 41.18
+    },
+    "age": 18,
+    "model": "model2",
+    "snapshot_timestamp": "2015-09-18 03:00:00",
+    "actual_failure_next_24h": false,
+    "failed_component": null
+  },
+  {
+    "id": "M-095",
+    "machineID": 95,
+    "risk": 0.0,
+    "status": "green",
+    "reasons": [
+      "Component 3 last replaced 1 day ago",
+      "Component 1 last replaced 1 day ago",
+      "Pressure 24h average is 104.0 (24h std 13.4)"
+    ],
+    "readings": {
+      "volt": 141.11,
+      "rotate": 480.83,
+      "pressure": 105.81,
+      "vibration": 33.28
+    },
+    "age": 18,
+    "model": "model2",
+    "snapshot_timestamp": "2015-09-18 03:00:00",
+    "actual_failure_next_24h": false,
+    "failed_component": null
+  },
+  {
+    "id": "M-096",
+    "machineID": 96,
+    "risk": 0.0,
+    "status": "green",
+    "reasons": [
+      "Component 3 last replaced 3 days ago",
+      "Voltage 24h average is 166.1 (24h std 16.7)",
+      "Pressure 24h average is 100.5 (24h std 7.5)"
+    ],
+    "readings": {
+      "volt": 173.11,
+      "rotate": 482.65,
+      "pressure": 109.91,
+      "vibration": 37.78
+    },
+    "age": 10,
+    "model": "model2",
+    "snapshot_timestamp": "2015-09-18 03:00:00",
+    "actual_failure_next_24h": false,
+    "failed_component": null
+  },
+  {
+    "id": "M-097",
+    "machineID": 97,
+    "risk": 0.0,
+    "status": "green",
+    "reasons": [
+      "Component 3 last replaced 12 days ago",
+      "Component 2 last replaced 12 days ago",
+      "Pressure 24h average is 100.2 (24h std 11.9)"
+    ],
+    "readings": {
+      "volt": 182.88,
+      "rotate": 519.71,
+      "pressure": 120.37,
+      "vibration": 39.39
+    },
+    "age": 14,
+    "model": "model2",
+    "snapshot_timestamp": "2015-09-18 03:00:00",
+    "actual_failure_next_24h": false,
+    "failed_component": null
+  },
+  {
+    "id": "M-098",
+    "machineID": 98,
+    "risk": 0.0,
+    "status": "green",
+    "reasons": [
+      "Component 4 last replaced 6 days ago",
+      "Component 2 last replaced 6 days ago",
+      "Pressure 24h average is 100.0 (24h std 10.6)"
+    ],
+    "readings": {
+      "volt": 156.56,
+      "rotate": 477.36,
+      "pressure": 83.29,
+      "vibration": 38.15
+    },
+    "age": 20,
+    "model": "model2",
+    "snapshot_timestamp": "2015-09-18 03:00:00",
+    "actual_failure_next_24h": false,
+    "failed_component": null
+  },
+  {
+    "id": "M-099",
+    "machineID": 99,
+    "risk": 0.0,
+    "status": "green",
+    "reasons": [
+      "Component 3 last replaced 3 days ago",
+      "Component 1 last replaced 3 days ago",
+      "Pressure 24h average is 101.4 (24h std 9.0)"
+    ],
+    "readings": {
+      "volt": 190.52,
+      "rotate": 557.26,
+      "pressure": 104.55,
+      "vibration": 43.6
+    },
+    "age": 14,
+    "model": "model1",
+    "snapshot_timestamp": "2015-09-18 03:00:00",
+    "actual_failure_next_24h": false,
+    "failed_component": null
+  },
+  {
+    "id": "M-100",
+    "machineID": 100,
+    "risk": 0.0,
+    "status": "green",
+    "reasons": [
+      "Component 1 last replaced 8 days ago",
+      "Pressure 24h average is 98.6 (24h std 7.5)",
+      "Voltage 24h average is 174.2 (24h std 16.3)"
+    ],
+    "readings": {
+      "volt": 148.64,
+      "rotate": 459.77,
+      "pressure": 96.22,
+      "vibration": 43.0
+    },
+    "age": 5,
+    "model": "model4",
+    "snapshot_timestamp": "2015-09-18 03:00:00",
+    "actual_failure_next_24h": false,
+    "failed_component": null
+  }
 ]

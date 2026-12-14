@@ -27,6 +27,31 @@ export interface MetricsData {
   model: string;
 }
 
+export interface FeatureImportanceItem {
+  feature: string;
+  importance_pct: number;
+}
+
+export interface ModelCardData {
+  confusion_matrix: {
+    tp: number;
+    fp: number;
+    fn: number;
+    tn: number;
+  };
+  support: {
+    failures: number;
+    non_failures: number;
+  };
+  feature_importance: FeatureImportanceItem[];
+  reproduced_metrics: {
+    precision: number;
+    recall: number;
+    f1: number;
+  };
+  reproduction_matches_metrics_json: boolean;
+}
+
 export interface BaselineData {
   means_healthy: SensorReadings;
   threshold: number;

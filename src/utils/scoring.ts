@@ -26,10 +26,54 @@ const OVERSTRAIN_LIMITS: Record<MachineType, number> = {
   H: 13000,
 };
 
+export const READING_BOUNDS = {
+  air_temp: { min: 250, max: 400 },
+  process_temp: { min: 250, max: 400 },
+  rpm: { min: 1, max: 10000 },
+  torque: { min: 0, max: 200 },
+  tool_wear: { min: 0, max: 500 },
+} as const;
+
 export function evaluateNewReading(
   input: NewReadingInput,
   baseline: BaselineData
 ): NewReadingEvaluation {
+  if (
+    !Number.isFinite(input.air_temp) ||
+    !Number.isFinite(input.process_temp) ||
+    !Number.isFinite(input.rpm) ||
+    !Number.isFinite(input.torque) ||
+    !Number.isFinite(input.tool_wear)
+  ) {
+    throw new Error('All 5 sensor readings must be valid finite numbers.');
+  }
+  if (
+    input.air_temp < READING_BOUNDS.air_temp.min ||
+    input.air_temp > READING_BOUNDS.air_temp.max ||
+    input.process_temp < READING_BOUNDS.process_temp.min ||
+    input.process_temp > READING_BOUNDS.process_temp.max
+  ) {
+    throw new Error('Temperatures must be between 250 and 400 K.');
+  }
+  if (
+    input.rpm < READING_BOUNDS.rpm.min ||
+    input.rpm > READING_BOUNDS.rpm.max
+  ) {
+    throw new Error('Rotation speed must be between 1 and 10,000 rpm.');
+  }
+  if (
+    input.torque < READING_BOUNDS.torque.min ||
+    input.torque > READING_BOUNDS.torque.max
+  ) {
+    throw new Error('Torque must be between 0 and 200 Nm.');
+  }
+  if (
+    input.tool_wear < READING_BOUNDS.tool_wear.min ||
+    input.tool_wear > READING_BOUNDS.tool_wear.max
+  ) {
+    throw new Error('Tool wear must be between 0 and 500 min.');
+  }
+
   const tempGap = Number((input.process_temp - input.air_temp).toFixed(2));
   const powerWatts = Number(
     (input.torque * input.rpm * ((2 * Math.PI) / 60)).toFixed(1)

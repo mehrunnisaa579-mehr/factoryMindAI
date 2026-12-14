@@ -70,6 +70,7 @@ const SAMPLE_QUESTIONS = [
   'Bearing vibration and loud grinding noise at startup',
   'موٹر بہت گرم ہو رہی ہے اور بند ہو جاتی ہے',
   'How do I calibrate an industrial espresso boiler?',
+  'موٹر کے بیرنگ میں آواز اور کمپن آ رہی ہے',
 ];
 
 export const AiTechnicianChat: React.FC<AiTechnicianChatProps> = ({
@@ -304,8 +305,7 @@ export const AiTechnicianChat: React.FC<AiTechnicianChatProps> = ({
         matchedHistory,
         citedPages: retrievedPages.map((p) => p.page),
         isFallback: true,
-        errorBanner:
-          'Live AI connection was busy or unavailable. Showing grounded manual pages and repair history below — you can retry anytime.',
+        errorBanner: t.chat.fallbackBanner,
         queryLanguage: langHint,
       };
 
@@ -410,16 +410,22 @@ export const AiTechnicianChat: React.FC<AiTechnicianChatProps> = ({
             <div className="w-full space-y-2.5 pt-1">
               <p className="text-xs font-medium text-[#7A6652]">{t.chat.sampleQuestionsLabel}</p>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                {SAMPLE_QUESTIONS.map((sample) => (
-                  <button
-                    key={sample}
-                    type="button"
-                    onClick={() => runChatQuery(sample)}
-                    className="min-h-[44px] rounded-[8px] border border-[#E8DFD0] bg-[#FFFDF8] px-3.5 py-2.5 text-left text-xs font-medium text-[#3E2F23] hover:border-[#B08968] hover:bg-[#F5ECE0]/50 transition-colors"
-                  >
-                    {sample}
-                  </button>
-                ))}
+                {SAMPLE_QUESTIONS.map((sample, idx) => {
+                  const isUrduSample = /[\u0600-\u06FF]/.test(sample);
+                  return (
+                    <button
+                      key={sample}
+                      type="button"
+                      dir={isUrduSample ? 'rtl' : 'ltr'}
+                      onClick={() => runChatQuery(sample)}
+                      className={`min-h-[44px] rounded-[8px] border border-[#E8DFD0] bg-[#FFFDF8] px-3.5 py-2.5 text-xs font-medium text-[#3E2F23] hover:border-[#B08968] hover:bg-[#F5ECE0]/50 transition-colors ${
+                        isUrduSample ? 'font-urdu text-right' : 'text-left'
+                      } ${idx === SAMPLE_QUESTIONS.length - 1 && SAMPLE_QUESTIONS.length % 2 === 1 ? 'sm:col-span-2' : ''}`}
+                    >
+                      {sample}
+                    </button>
+                  );
+                })}
               </div>
             </div>
           </div>
@@ -538,18 +544,28 @@ export const AiTechnicianChat: React.FC<AiTechnicianChatProps> = ({
                   </div>
 
                   {/* Page Reference Buttons */}
-                  {msg.retrievedPages && msg.retrievedPages.length > 0 && (
+                  {msg.retrievedPages && msg.retrievedPages.length > 0 ? (
                     <div className="space-y-2.5 pt-1">
-                      <p className="text-xs font-medium text-[#7A6652]">
-                        {t.chat.retrievedManualTitle}
+                      <p className={`text-xs font-medium text-[#7A6652] ${uiLang === 'ur' ? 'font-urdu' : ''}`}>
+                        {msg.retrievedPages.length === 1
+                          ? t.chat.groundedInSinglePage
+                          : t.chat.groundedInPages.replace(
+                              '{count}',
+                              String(msg.retrievedPages.length)
+                            )}
                       </p>
                       <div className="flex flex-wrap gap-2">
                         {msg.retrievedPages.map((page) => {
                           const active = expandedPageNum === page.page;
+                          const oneLineExcerpt =
+                            page.snippet.length > 110
+                              ? `${page.snippet.slice(0, 110).trim()}...`
+                              : page.snippet;
                           return (
                             <button
                               key={page.page}
                               type="button"
+                              title={oneLineExcerpt}
                               onClick={() => togglePagePreview(msg.id, page.page)}
                               className={`min-h-[32px] inline-flex items-center gap-1.5 rounded-full border px-3.5 py-1 text-xs font-medium transition-colors ${
                                 active
@@ -574,12 +590,16 @@ export const AiTechnicianChat: React.FC<AiTechnicianChatProps> = ({
                               Matched: {expandedPageObj.matchedKeywords.slice(0, 5).join(', ')}
                             </span>
                           </div>
-                          <p className="leading-relaxed whitespace-pre-line">
+                          <p className="leading-relaxed truncate" title={expandedPageObj.snippet}>
                             {expandedPageObj.snippet}
                           </p>
                         </div>
                       )}
                     </div>
+                  ) : (
+                    <p className={`text-xs font-medium text-[#7A6652] pt-1 ${uiLang === 'ur' ? 'font-urdu' : ''}`}>
+                      {t.chat.noManualMatchNotice}
+                    </p>
                   )}
 
                   {/* Similar Past Repair Card */}

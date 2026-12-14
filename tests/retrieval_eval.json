@@ -1,0 +1,163 @@
+[
+  {
+    "id": "EN-1",
+    "language": "english",
+    "topic": "overheating",
+    "question": "Motor overheats while running and casing is very hot",
+    "expected_pages": [20, 10],
+    "out_of_scope": false
+  },
+  {
+    "id": "EN-2",
+    "language": "english",
+    "topic": "bearing noise & vibration",
+    "question": "Motor vibrates with scraping noise and defective bearings",
+    "expected_pages": [20, 14],
+    "out_of_scope": false
+  },
+  {
+    "id": "EN-3",
+    "language": "english",
+    "topic": "lubrication",
+    "question": "What grease type and lubrication interval should be used for regreasable bearings?",
+    "expected_pages": [15, 17, 14, 16],
+    "out_of_scope": false
+  },
+  {
+    "id": "EN-4",
+    "language": "english",
+    "topic": "insulation resistance",
+    "question": "How to check winding insulation resistance and oven dry a damp motor?",
+    "expected_pages": [7],
+    "out_of_scope": false
+  },
+  {
+    "id": "EN-5",
+    "language": "english",
+    "topic": "starting problems",
+    "question": "Motor fails to start and overload trips or fuses blow",
+    "expected_pages": [19],
+    "out_of_scope": false
+  },
+  {
+    "id": "EN-6",
+    "language": "english",
+    "topic": "lockout & safety",
+    "question": "Safety rules before opening the terminal box or working on energized motor",
+    "expected_pages": [7, 10, 14],
+    "out_of_scope": false
+  },
+  {
+    "id": "EN-7",
+    "language": "english",
+    "topic": "cooling",
+    "question": "Checking cooling airflow and clearing dirt from ventilation openings",
+    "expected_pages": [10, 20, 14],
+    "out_of_scope": false
+  },
+  {
+    "id": "RU-1",
+    "language": "roman_urdu",
+    "topic": "overheating",
+    "question": "motor chalte chalte bohat garam ho rahi hai",
+    "expected_pages": [20, 10],
+    "out_of_scope": false
+  },
+  {
+    "id": "RU-2",
+    "language": "roman_urdu",
+    "topic": "bearing noise & vibration",
+    "question": "motor mein bohat vibration aur bearing se awaaz aa rahi hai",
+    "expected_pages": [20, 14],
+    "out_of_scope": false
+  },
+  {
+    "id": "RU-3",
+    "language": "roman_urdu",
+    "topic": "lubrication",
+    "question": "bearing mein konsi grease dalni chahiye aur kitni dair baad",
+    "expected_pages": [17, 15, 14, 16],
+    "out_of_scope": false
+  },
+  {
+    "id": "RU-4",
+    "language": "roman_urdu",
+    "topic": "insulation resistance",
+    "question": "winding mein nami aa gayi hai megger insulation kaise check karein",
+    "expected_pages": [7],
+    "out_of_scope": false
+  },
+  {
+    "id": "RU-5",
+    "language": "roman_urdu",
+    "topic": "starting problems",
+    "question": "motor start nahi ho rahi aur fuse ya overload trip ho jata hai",
+    "expected_pages": [19],
+    "out_of_scope": false
+  },
+  {
+    "id": "RU-6",
+    "language": "roman_urdu",
+    "topic": "lockout & safety",
+    "question": "kaam shuru karne se pehle bijli band aur lockout ki kya hidayat hain",
+    "expected_pages": [7, 10, 14],
+    "out_of_scope": false
+  },
+  {
+    "id": "RU-7",
+    "language": "roman_urdu",
+    "topic": "cooling",
+    "question": "motor ka pankha aur hawa ka rasta band lag raha hai",
+    "expected_pages": [10, 20, 14],
+    "out_of_scope": false
+  },
+  {
+    "id": "UR-1",
+    "language": "urdu_script",
+    "topic": "overheating & cooling",
+    "question": "موٹر چلتے ہوئے بہت گرم ہو رہی ہے اور ہوا کا راستہ بند ہے",
+    "expected_pages": [20, 10],
+    "out_of_scope": false
+  },
+  {
+    "id": "UR-2",
+    "language": "urdu_script",
+    "topic": "bearing noise & vibration",
+    "question": "موٹر کے بیرنگ سے آواز آ رہی ہے اور کمپن زیادہ ہے",
+    "expected_pages": [20, 14],
+    "out_of_scope": false
+  },
+  {
+    "id": "UR-3",
+    "language": "urdu_script",
+    "topic": "starting problems",
+    "question": "موٹر اسٹارٹ نہیں ہو رہی اور بار بار بند ہو جاتی ہے",
+    "expected_pages": [19],
+    "out_of_scope": false
+  },
+  {
+    "id": "OOS-1",
+    "language": "english",
+    "topic": "out-of-scope hydraulic pump",
+    "question": "Hydraulic pump pressure is dropping below 120 bar on the manifold",
+    "expected_pages": [],
+    "out_of_scope": true
+  },
+  {
+    "id": "OOS-2",
+    "language": "english",
+    "topic": "out-of-scope espresso machine",
+    "question": "How do I calibrate an industrial espresso machine boiler?",
+    "expected_pages": [],
+    "out_of_scope": true
+  },
+  {
+    "id": "OOS-3",
+    "language": "english",
+    "topic": "out-of-scope welding",
+    "question": "What amperage and shielding gas should I use for TIG welding stainless steel?",
+    "expected_pages": [],
+    "out_of_scope": true
+  }
+]
+

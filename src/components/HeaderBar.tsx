@@ -8,7 +8,6 @@ interface HeaderBarProps {
   uiLang: UILanguage;
   onToggleLanguage: (lang: UILanguage) => void;
   t: UIStrings;
-  sectionTitle: string;
 }
 
 export const HeaderBar: React.FC<HeaderBarProps> = ({

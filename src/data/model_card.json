@@ -1,0 +1,152 @@
+{
+  "confusion_matrix": {
+    "tp": 1794,
+    "fp": 18,
+    "fn": 8,
+    "tn": 95280
+  },
+  "support": {
+    "failures": 1802,
+    "non_failures": 95298
+  },
+  "feature_importance": [
+    {
+      "feature": "error3_24h",
+      "importance_pct": 16.1
+    },
+    {
+      "feature": "error1_24h",
+      "importance_pct": 15.33
+    },
+    {
+      "feature": "error5_24h",
+      "importance_pct": 13.57
+    },
+    {
+      "feature": "error4_24h",
+      "importance_pct": 10.27
+    },
+    {
+      "feature": "pressure_mean_24h",
+      "importance_pct": 7.44
+    },
+    {
+      "feature": "error2_24h",
+      "importance_pct": 7.19
+    },
+    {
+      "feature": "vibration_pct_chg",
+      "importance_pct": 5.22
+    },
+    {
+      "feature": "vibration_mean_24h",
+      "importance_pct": 4.88
+    },
+    {
+      "feature": "days_since_comp4",
+      "importance_pct": 3.3
+    },
+    {
+      "feature": "days_since_comp3",
+      "importance_pct": 3.23
+    },
+    {
+      "feature": "days_since_comp2",
+      "importance_pct": 3.18
+    },
+    {
+      "feature": "volt_mean_24h",
+      "importance_pct": 3.11
+    },
+    {
+      "feature": "days_since_comp1",
+      "importance_pct": 2.06
+    },
+    {
+      "feature": "age",
+      "importance_pct": 1.91
+    },
+    {
+      "feature": "rotate_mean_24h",
+      "importance_pct": 1.2
+    },
+    {
+      "feature": "volt_pct_chg",
+      "importance_pct": 0.92
+    },
+    {
+      "feature": "pressure_pct_chg",
+      "importance_pct": 0.54
+    },
+    {
+      "feature": "rotate_pct_chg",
+      "importance_pct": 0.26
+    },
+    {
+      "feature": "model_code",
+      "importance_pct": 0.18
+    },
+    {
+      "feature": "vibration_std_24h",
+      "importance_pct": 0.04
+    },
+    {
+      "feature": "pressure",
+      "importance_pct": 0.02
+    },
+    {
+      "feature": "volt",
+      "importance_pct": 0.02
+    },
+    {
+      "feature": "rotate_std_24h",
+      "importance_pct": 0.02
+    },
+    {
+      "feature": "pressure_std_24h",
+      "importance_pct": 0.01
+    },
+    {
+      "feature": "volt_std_24h",
+      "importance_pct": 0.01
+    },
+    {
+      "feature": "vibration",
+      "importance_pct": 0.01
+    },
+    {
+      "feature": "rotate",
+      "importance_pct": 0.0
+    }
+  ],
+  "reproduced_metrics": {
+    "precision": 0.990066,
+    "recall": 0.99556,
+    "f1": 0.992806,
+    "pr_auc": 0.999384
+  },
+  "baseline_comparison": {
+    "name": "Vibration 24h mean top 10% (Train 90th pct)",
+    "cutoff": 41.6279,
+    "precision": 0.056449,
+    "recall": 0.313541,
+    "f1": 0.095674,
+    "pr_auc": 0.082632,
+    "confusion_matrix": {
+      "tp": 565,
+      "fp": 9444,
+      "fn": 1237,
+      "tn": 85854
+    }
+  },
+  "split_dates": {
+    "train_start": "2015-01-09 06:00:00",
+    "train_end": "2015-06-30 21:00:00",
+    "val_start": "2015-07-01 00:00:00",
+    "val_end": "2015-08-31 21:00:00",
+    "test_start": "2015-09-01 00:00:00",
+    "test_end": "2015-12-31 06:00:00",
+    "snapshot_timestamp": "2015-09-18 03:00:00"
+  },
+  "reproduction_matches_metrics_json": true
+}

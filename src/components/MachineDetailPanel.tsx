@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useRef } from 'react';
 import { ClipboardList, MessageSquare, X } from 'lucide-react';
 import type {
   BaselineData,
@@ -6,7 +6,7 @@ import type {
   Machine,
   UILanguage,
 } from '../types/factory';
-import type { UIStrings } from '../utils/translations';
+import { translateMachineReason, type UIStrings } from '../utils/translations';
 
 interface MachineDetailPanelProps {
   machine: Machine | null;
@@ -31,6 +31,44 @@ export const MachineDetailPanel: React.FC<MachineDetailPanelProps> = ({
   uiLang,
   t,
 }) => {
+  const closeButtonRef = useRef<HTMLButtonElement | null>(null);
+  const previousFocusRef = useRef<HTMLElement | null>(null);
+  const wasOpenRef = useRef(false);
+  const onCloseRef = useRef(onClose);
+  onCloseRef.current = onClose;
+
+  useEffect(() => {
+    if (machine && !wasOpenRef.current) {
+      previousFocusRef.current =
+        document.activeElement instanceof HTMLElement ? document.activeElement : null;
+      wasOpenRef.current = true;
+      requestAnimationFrame(() => {
+        closeButtonRef.current?.focus();
+      });
+    } else if (!machine && wasOpenRef.current) {
+      wasOpenRef.current = false;
+      const prev = previousFocusRef.current;
+      previousFocusRef.current = null;
+      if (prev && prev.isConnected) {
+        requestAnimationFrame(() => {
+          prev.focus();
+        });
+      }
+    }
+  }, [machine]);
+
+  useEffect(() => {
+    if (!machine) return;
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        onCloseRef.current();
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [machine]);
+
   if (!machine) return null;
 
   const machineHistory = history.filter(
@@ -60,34 +98,41 @@ export const MachineDetailPanel: React.FC<MachineDetailPanelProps> = ({
 
   const sensorRows = [
     {
-      label: 'Air Temperature',
+      label: t.dashboard.sensorAirTemp,
       value: `${machine.readings.air_temp.toFixed(1)} K`,
       baseline: `${baseline.means_healthy.air_temp.toFixed(1)} K`,
     },
     {
-      label: 'Process Temperature',
+      label: t.dashboard.sensorProcessTemp,
       value: `${machine.readings.process_temp.toFixed(1)} K`,
       baseline: `${baseline.means_healthy.process_temp.toFixed(1)} K`,
     },
     {
-      label: 'Rotation Speed',
+      label: t.dashboard.sensorRpm,
       value: `${Math.round(machine.readings.rpm)} rpm`,
       baseline: `${Math.round(baseline.means_healthy.rpm)} rpm`,
     },
     {
-      label: 'Torque',
+      label: t.dashboard.sensorTorque,
       value: `${machine.readings.torque.toFixed(1)} Nm`,
       baseline: `${baseline.means_healthy.torque.toFixed(1)} Nm`,
     },
     {
-      label: 'Tool Wear',
+      label: t.dashboard.sensorToolWear,
       value: `${Math.round(machine.readings.tool_wear)} min`,
       baseline: `${Math.round(baseline.means_healthy.tool_wear)} min`,
     },
   ];
 
   return (
-    <div className="fixed inset-0 z-50 flex justify-end bg-[#3E2F23]/25 backdrop-blur-xs no-print">
+    <div
+      className="fixed inset-0 z-50 flex justify-end bg-[#3E2F23]/25 backdrop-blur-xs no-print"
+      onClick={(event) => {
+        if (event.target === event.currentTarget) {
+          onClose();
+        }
+      }}
+    >
       <div
         className="w-full max-w-xl bg-[#FAF6EE] h-full overflow-y-auto border-l border-[#E8DFD0] flex flex-col"
         role="dialog"
@@ -116,6 +161,7 @@ export const MachineDetailPanel: React.FC<MachineDetailPanelProps> = ({
             </p>
           </div>
           <button
+            ref={closeButtonRef}
             type="button"
             onClick={onClose}
             className="min-h-[40px] min-w-[40px] flex items-center justify-center rounded-[8px] text-[#7A6652] hover:bg-[#F0E8DA] hover:text-[#3E2F23]"
@@ -136,9 +182,9 @@ export const MachineDetailPanel: React.FC<MachineDetailPanelProps> = ({
                 {machine.risk.toFixed(1)}%
               </p>
             </div>
-            <div className="text-right text-xs text-[#7A6652]">
-              <div>Alert Threshold: {(baseline.threshold * 100).toFixed(0)}%</div>
-              <div className="mt-1">Temp Gap: {(machine.readings.process_temp - machine.readings.air_temp).toFixed(1)} K</div>
+            <div className={`text-right text-xs text-[#7A6652] ${uiLang === 'ur' ? 'font-urdu' : ''}`}>
+              <div>{t.dashboard.alertThresholdLabel}: {(baseline.threshold * 100).toFixed(0)}%</div>
+              <div className="mt-1">{t.dashboard.tempGapLabel}: {(machine.readings.process_temp - machine.readings.air_temp).toFixed(1)} K</div>
             </div>
           </div>
 
@@ -176,10 +222,10 @@ export const MachineDetailPanel: React.FC<MachineDetailPanelProps> = ({
               {machine.reasons.map((reason, idx) => (
                 <li
                   key={idx}
-                  className="text-sm text-[#3E2F23] leading-relaxed flex items-start gap-2.5"
+                  className={`text-sm text-[#3E2F23] leading-relaxed flex items-start gap-2.5 ${uiLang === 'ur' ? 'font-urdu' : ''}`}
                 >
                   <span className={`mt-2 h-2 w-2 rounded-full shrink-0 ${dotColor}`} />
-                  <span>{reason}</span>
+                  <span>{translateMachineReason(reason, uiLang)}</span>
                 </li>
               ))}
             </ul>
@@ -192,17 +238,17 @@ export const MachineDetailPanel: React.FC<MachineDetailPanelProps> = ({
             </h3>
             <div className="overflow-hidden rounded-[12px] border border-[#E8DFD0] bg-[#FFFDF8] shadow-[0_1px_3px_rgba(90,60,30,0.06)]">
               <table className="w-full text-sm">
-                <thead className="bg-[#F5EFE4] text-xs text-[#7A6652]">
+                <thead className={`bg-[#F5EFE4] text-xs text-[#7A6652] ${uiLang === 'ur' ? 'font-urdu' : ''}`}>
                   <tr>
-                    <th className="py-3 px-4 text-left font-medium">Sensor</th>
-                    <th className="py-3 px-4 text-right font-medium">Current</th>
-                    <th className="py-3 px-4 text-right font-medium">Healthy Avg</th>
+                    <th className="py-3 px-4 text-left font-medium">{t.dashboard.sensorCol}</th>
+                    <th className="py-3 px-4 text-right font-medium">{t.dashboard.currentCol}</th>
+                    <th className="py-3 px-4 text-right font-medium">{t.dashboard.healthyAvgCol}</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-[#F0E8DA]">
                   {sensorRows.map((row) => (
                     <tr key={row.label}>
-                      <td className="py-3 px-4 text-[#3E2F23] font-medium">{row.label}</td>
+                      <td className={`py-3 px-4 text-[#3E2F23] font-medium ${uiLang === 'ur' ? 'font-urdu' : ''}`}>{row.label}</td>
                       <td className="py-3 px-4 text-right font-mono-tabular font-semibold text-[#3E2F23]">
                         {row.value}
                       </td>
@@ -242,12 +288,12 @@ export const MachineDetailPanel: React.FC<MachineDetailPanelProps> = ({
                         {rec.error_code} · {rec.date}
                       </span>
                       <span className="font-mono-tabular">
-                        {rec.downtime_hours}h downtime · {rec.technician}
+                        {rec.downtime_hours} {t.dashboard.downtimeUnit} · {rec.technician}
                       </span>
                     </div>
                     <p className="text-sm font-medium text-[#3E2F23]">{rec.symptom}</p>
                     <p className="text-xs text-[#7A6652]">
-                      Replaced: <span className="font-medium text-[#3E2F23]">{rec.component_replaced}</span>
+                      {t.dashboard.replacedLabel}: <span className="font-medium text-[#3E2F23]">{rec.component_replaced}</span>
                     </p>
                     <p className="text-xs text-[#7A6652] leading-relaxed">{rec.fix_notes}</p>
                   </div>

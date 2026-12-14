@@ -1,8 +1,24 @@
 {
- "threshold": 0.8000000000000002,
- "precision": 0.8625,
- "recall": 0.8117647058823529,
- "f1": 0.8363636363636363,
- "test_rows": 2500,
- "model": "XGBoost on AI4I 2020"
+  "threshold": 0.89,
+  "yellow_threshold": 0.356,
+  "precision": 0.990066,
+  "recall": 0.99556,
+  "f1": 0.992806,
+  "pr_auc": 0.999384,
+  "test_rows": 97100,
+  "test_positives": 1802,
+  "train_rows": 138200,
+  "train_positives": 2734,
+  "val_rows": 49600,
+  "val_positives": 936,
+  "split_dates": {
+    "train_start": "2015-01-09 06:00:00",
+    "train_end": "2015-06-30 21:00:00",
+    "val_start": "2015-07-01 00:00:00",
+    "val_end": "2015-08-31 21:00:00",
+    "test_start": "2015-09-01 00:00:00",
+    "test_end": "2015-12-31 06:00:00",
+    "snapshot_timestamp": "2015-09-18 03:00:00"
+  },
+  "model": "XGBoost on Azure PdM (3h temporal)"
 }

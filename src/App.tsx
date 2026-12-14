@@ -1,9 +1,10 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import machinesRaw from './data/machines.json';
 import metricsRaw from './data/metrics.json';
 import baselineRaw from './data/baseline.json';
 import manualRaw from './data/manual.json';
 import historyRaw from './data/history.json';
+import modelCardRaw from './data/model_card.json';
 
 import type {
   AlertItem,
@@ -13,6 +14,7 @@ import type {
   Machine,
   ManualPage,
   MetricsData,
+  ModelCardData,
   NavSection,
   UILanguage,
   WorkOrder,
@@ -21,6 +23,10 @@ import type {
 import { SAMPLE_TECHNICIANS } from './types/factory';
 import { UI_TRANSLATIONS } from './utils/translations';
 import { buildFallbackWorkOrder } from './utils/fallbackResponses';
+import {
+  createAutoFallbackWorkOrder,
+  getNextWorkOrderId,
+} from './utils/workOrderAutomation';
 import type { NewReadingEvaluation } from './utils/scoring';
 
 import { Sidebar } from './components/Sidebar';
@@ -43,6 +49,7 @@ const metricsData = metricsRaw as MetricsData;
 const baselineData = baselineRaw as BaselineData;
 const manualData = manualRaw as ManualPage[];
 const historyData = historyRaw as HistoryRecord[];
+const modelCardData = modelCardRaw as ModelCardData;
 
 function loadStoredWorkOrders(): WorkOrder[] {
   try {
@@ -99,6 +106,11 @@ export default function App() {
   const [alerts, setAlerts] = useState<AlertItem[]>(() =>
     buildInitialAlerts(initialMachines)
   );
+  const workOrdersRef = useRef<WorkOrder[]>(workOrders);
+  workOrdersRef.current = workOrders;
+  const alertsRef = useRef<AlertItem[]>(alerts);
+  alertsRef.current = alerts;
+  const processedAutoWoAlertIdsRef = useRef<Set<string>>(new Set());
   const [supervisorPhone, setSupervisorPhone] = useState<string>(() => {
     try {
       return localStorage.getItem(STORAGE_PHONE) || '923000000000';
@@ -171,13 +183,75 @@ export default function App() {
     [machines, detailMachineId]
   );
 
-  const getNextWorkOrderId = () => {
-    const maxNum = workOrders.reduce((max, wo) => {
-      const m = wo.work_order_id.match(/WO-(\d+)/i);
-      const val = m ? Number(m[1]) : 0;
-      return Math.max(max, val);
-    }, 0);
-    return `WO-${String(maxNum + 1).padStart(4, '0')}`;
+  const buildGeminiWorkOrderPayload = async (params: {
+    machine?: Machine;
+    machineId: string;
+    risk: number;
+    status: string;
+    reasons: string[];
+    diagnosis?: string;
+    nextId: string;
+  }): Promise<WorkOrder> => {
+    const res = await fetch('/api/work-order', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      signal: AbortSignal.timeout(12000),
+      body: JSON.stringify({
+        machineId: params.machineId,
+        risk: params.risk,
+        status: params.status,
+        reasons: params.reasons,
+        diagnosis: params.diagnosis,
+        nextWorkOrderId: params.nextId,
+      }),
+    });
+
+    const data = (await res.json()) as { workOrder?: Partial<WorkOrder> };
+    if (!res.ok || !data.workOrder) {
+      throw new Error('Fallback work order');
+    }
+
+    const rawWo = data.workOrder;
+    const validTech = SAMPLE_TECHNICIANS.includes(
+      rawWo.assigned_technician as (typeof SAMPLE_TECHNICIANS)[number]
+    )
+      ? (rawWo.assigned_technician as string)
+      : SAMPLE_TECHNICIANS[0];
+
+    const validPriority =
+      rawWo.priority === 'High' ||
+      rawWo.priority === 'Medium' ||
+      rawWo.priority === 'Low'
+        ? rawWo.priority
+        : params.status === 'red' || params.risk >= 80
+          ? 'High'
+          : 'Medium';
+
+    return {
+      work_order_id: params.nextId,
+      machine_id: rawWo.machine_id || params.machineId,
+      problem:
+        rawWo.problem ||
+        params.reasons.join('; ') ||
+        'Inspection required',
+      priority: validPriority,
+      steps:
+        Array.isArray(rawWo.steps) && rawWo.steps.length > 0
+          ? rawWo.steps
+          : buildFallbackWorkOrder({
+              machine: params.machine,
+              machineId: params.machineId,
+              diagnosis: params.diagnosis,
+              nextId: params.nextId,
+            }).steps,
+      assigned_technician: validTech,
+      estimated_downtime_hours:
+        typeof rawWo.estimated_downtime_hours === 'number'
+          ? rawWo.estimated_downtime_hours
+          : 2,
+      date: rawWo.date || new Date().toISOString().slice(0, 10),
+      status: 'Open',
+    };
   };
 
   const generateAndSaveWorkOrder = async (params: {
@@ -190,69 +264,13 @@ export default function App() {
   }) => {
     if (creatingWo) return;
     setCreatingWo(true);
-    const nextId = getNextWorkOrderId();
+    const nextId = getNextWorkOrderId(workOrdersRef.current);
 
     try {
-      const res = await fetch('/api/work-order', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        signal: AbortSignal.timeout(12000),
-        body: JSON.stringify({
-          machineId: params.machineId,
-          risk: params.risk,
-          status: params.status,
-          reasons: params.reasons,
-          diagnosis: params.diagnosis,
-          nextWorkOrderId: nextId,
-        }),
+      const created = await buildGeminiWorkOrderPayload({
+        ...params,
+        nextId,
       });
-
-      const data = (await res.json()) as { workOrder?: Partial<WorkOrder> };
-      if (!res.ok || !data.workOrder) {
-        throw new Error('Fallback work order');
-      }
-
-      const rawWo = data.workOrder;
-      const validTech = SAMPLE_TECHNICIANS.includes(
-        rawWo.assigned_technician as (typeof SAMPLE_TECHNICIANS)[number]
-      )
-        ? (rawWo.assigned_technician as string)
-        : SAMPLE_TECHNICIANS[0];
-
-      const validPriority =
-        rawWo.priority === 'High' ||
-        rawWo.priority === 'Medium' ||
-        rawWo.priority === 'Low'
-          ? rawWo.priority
-          : params.status === 'red' || params.risk >= 80
-            ? 'High'
-            : 'Medium';
-
-      const created: WorkOrder = {
-        work_order_id: rawWo.work_order_id || nextId,
-        machine_id: rawWo.machine_id || params.machineId,
-        problem:
-          rawWo.problem ||
-          params.reasons.join('; ') ||
-          'Inspection required',
-        priority: validPriority,
-        steps:
-          Array.isArray(rawWo.steps) && rawWo.steps.length > 0
-            ? rawWo.steps
-            : buildFallbackWorkOrder({
-                machine: params.machine,
-                machineId: params.machineId,
-                diagnosis: params.diagnosis,
-                nextId,
-              }).steps,
-        assigned_technician: validTech,
-        estimated_downtime_hours:
-          typeof rawWo.estimated_downtime_hours === 'number'
-            ? rawWo.estimated_downtime_hours
-            : 2,
-        date: rawWo.date || new Date().toISOString().slice(0, 10),
-        status: 'Open',
-      };
 
       setWorkOrders((prev) => [created, ...prev]);
       setActiveWorkOrderId(created.work_order_id);
@@ -290,6 +308,52 @@ export default function App() {
     }
   };
 
+  const autoCreateWorkOrderForAlert = (
+    alert: AlertItem,
+    machine?: Machine
+  ): AlertItem => {
+    const auto = createAutoFallbackWorkOrder({
+      alert,
+      machine,
+      existingWorkOrders: workOrdersRef.current,
+      existingAlerts: alertsRef.current,
+      processedAlertIds: processedAutoWoAlertIdsRef.current,
+    });
+    if (!auto) {
+      return alert;
+    }
+
+    const { workOrder: fallbackWo, linkedAlert } = auto;
+    const nextWorkOrders = [fallbackWo, ...workOrdersRef.current];
+    workOrdersRef.current = nextWorkOrders;
+    setWorkOrders(nextWorkOrders);
+    setActiveWorkOrderId((prev) => prev ?? fallbackWo.work_order_id);
+    setToastMessage(`Work order ${fallbackWo.work_order_id} created automatically`);
+
+    void buildGeminiWorkOrderPayload({
+      machine,
+      machineId: alert.machine_id,
+      risk: alert.risk,
+      status: 'red',
+      reasons: alert.reasons,
+      nextId: fallbackWo.work_order_id,
+    })
+      .then((upgraded) => {
+        setWorkOrders((prev) =>
+          prev.map((w) =>
+            w.work_order_id === fallbackWo.work_order_id
+              ? { ...upgraded, status: w.status }
+              : w
+          )
+        );
+      })
+      .catch(() => {
+        // Keep the offline fallback work order silently
+      });
+
+    return linkedAlert;
+  };
+
   const handleSimulateRedMachine = () => {
     const candidates = machines
       .filter((m) => m.status !== 'red')
@@ -302,17 +366,15 @@ export default function App() {
       ...target.reasons.slice(0, 1),
     ];
 
+    const simulatedMachine: Machine = {
+      ...target,
+      status: 'red',
+      risk: 94.8,
+      reasons: updatedReasons,
+    };
+
     setMachines((prev) =>
-      prev.map((m) =>
-        m.id === target.id
-          ? {
-              ...m,
-              status: 'red',
-              risk: 94.8,
-              reasons: updatedReasons,
-            }
-          : m
-      )
+      prev.map((m) => (m.id === target.id ? simulatedMachine : m))
     );
 
     const newAlert: AlertItem = {
@@ -327,13 +389,16 @@ export default function App() {
       simulated: true,
     };
 
-    setAlerts((prev) => [newAlert, ...prev]);
-    setToastMessage(`Simulated ${target.id} turning Critical (Red) at 94.8% risk`);
+    const linkedAlert = autoCreateWorkOrderForAlert(newAlert, simulatedMachine);
+    const nextAlerts = [linkedAlert, ...alertsRef.current];
+    alertsRef.current = nextAlerts;
+    setAlerts(nextAlerts);
   };
 
   const handleCreateAlertFromTest = (
     machineId: string,
-    evaluation: NewReadingEvaluation
+    evaluation: NewReadingEvaluation,
+    virtualMachine?: Machine
   ) => {
     const newAlert: AlertItem = {
       id: `alert-test-${Date.now()}`,
@@ -346,17 +411,19 @@ export default function App() {
       }),
       simulated: true,
     };
-    setAlerts((prev) => [newAlert, ...prev]);
-    setToastMessage(`Logged supervisor alert for ${machineId}`);
-  };
 
-  const sectionTitles: Record<NavSection, string> = {
-    dashboard: t.nav.dashboard,
-    chat: t.nav.chat,
-    'work-orders': t.nav.workOrders,
-    alerts: t.nav.alerts,
-    accuracy: t.nav.accuracy,
-    'test-reading': t.nav.testReading,
+    if (evaluation.status === 'red') {
+      const linkedAlert = autoCreateWorkOrderForAlert(newAlert, virtualMachine);
+      const nextAlerts = [linkedAlert, ...alertsRef.current];
+      alertsRef.current = nextAlerts;
+      setAlerts(nextAlerts);
+      return;
+    }
+
+    const nextAlerts = [newAlert, ...alertsRef.current];
+    alertsRef.current = nextAlerts;
+    setAlerts(nextAlerts);
+    setToastMessage(`Logged supervisor alert for ${machineId}`);
   };
 
   return (
@@ -366,7 +433,6 @@ export default function App() {
         uiLang={uiLang}
         onToggleLanguage={setUiLang}
         t={t}
-        sectionTitle={sectionTitles[activeSection]}
       />
 
       <div className="flex-1 flex min-w-0">
@@ -507,7 +573,12 @@ export default function App() {
           )}
 
           {activeSection === 'accuracy' && (
-            <AccuracyView metrics={metricsData} uiLang={uiLang} t={t} />
+            <AccuracyView
+              metrics={metricsData}
+              modelCard={modelCardData}
+              uiLang={uiLang}
+              t={t}
+            />
           )}
 
           {activeSection === 'test-reading' && (
@@ -522,7 +593,9 @@ export default function App() {
                   reasons: evaluation.reasons,
                 })
               }
-              onCreateAlertFromTest={handleCreateAlertFromTest}
+              onCreateAlertFromTest={(machine, evaluation) =>
+                handleCreateAlertFromTest(machine.id, evaluation, machine)
+              }
               creatingWo={creatingWo}
               uiLang={uiLang}
               t={t}

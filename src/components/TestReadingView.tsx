@@ -6,9 +6,10 @@ import type {
   MachineType,
   UILanguage,
 } from '../types/factory';
-import type { UIStrings } from '../utils/translations';
+import { translateMachineReason, type UIStrings } from '../utils/translations';
 import {
   evaluateNewReading,
+  READING_BOUNDS,
   type NewReadingEvaluation,
 } from '../utils/scoring';
 
@@ -19,7 +20,7 @@ interface TestReadingViewProps {
     evaluation: NewReadingEvaluation
   ) => void;
   onCreateAlertFromTest: (
-    machineId: string,
+    machine: Machine,
     evaluation: NewReadingEvaluation
   ) => void;
   creatingWo: boolean;
@@ -83,6 +84,17 @@ export const TestReadingView: React.FC<TestReadingViewProps> = ({
     setFormError(null);
     setAlertLogged(false);
 
+    if (
+      airTemp.trim() === '' ||
+      processTemp.trim() === '' ||
+      rpm.trim() === '' ||
+      torque.trim() === '' ||
+      toolWear.trim() === ''
+    ) {
+      setFormError(t.testReading.emptyFieldError);
+      return;
+    }
+
     const parsed = {
       type,
       air_temp: Number(airTemp),
@@ -93,20 +105,55 @@ export const TestReadingView: React.FC<TestReadingViewProps> = ({
     };
 
     if (
-      Object.values(parsed).some(
-        (v) => typeof v === 'number' && (Number.isNaN(v) || !Number.isFinite(v))
-      )
+      !Number.isFinite(parsed.air_temp) ||
+      !Number.isFinite(parsed.process_temp) ||
+      !Number.isFinite(parsed.rpm) ||
+      !Number.isFinite(parsed.torque) ||
+      !Number.isFinite(parsed.tool_wear)
     ) {
-      setFormError('Please enter valid numeric values for all 5 sensor readings.');
+      setFormError(t.testReading.invalidNumberError);
       return;
     }
 
-    if (parsed.rpm < 0 || parsed.torque < 0 || parsed.tool_wear < 0) {
-      setFormError('RPM, Torque, and Tool Wear cannot be negative.');
+    if (
+      parsed.air_temp < READING_BOUNDS.air_temp.min ||
+      parsed.air_temp > READING_BOUNDS.air_temp.max ||
+      parsed.process_temp < READING_BOUNDS.process_temp.min ||
+      parsed.process_temp > READING_BOUNDS.process_temp.max
+    ) {
+      setFormError(t.testReading.tempRangeError);
       return;
     }
 
-    setResult(evaluateNewReading(parsed, baseline));
+    if (
+      parsed.rpm < READING_BOUNDS.rpm.min ||
+      parsed.rpm > READING_BOUNDS.rpm.max
+    ) {
+      setFormError(t.testReading.rpmRangeError);
+      return;
+    }
+
+    if (
+      parsed.torque < READING_BOUNDS.torque.min ||
+      parsed.torque > READING_BOUNDS.torque.max
+    ) {
+      setFormError(t.testReading.torqueRangeError);
+      return;
+    }
+
+    if (
+      parsed.tool_wear < READING_BOUNDS.tool_wear.min ||
+      parsed.tool_wear > READING_BOUNDS.tool_wear.max
+    ) {
+      setFormError(t.testReading.toolWearRangeError);
+      return;
+    }
+
+    try {
+      setResult(evaluateNewReading(parsed, baseline));
+    } catch {
+      setFormError(t.testReading.invalidNumberError);
+    }
   };
 
   const buildVirtualMachine = (): Machine => ({
@@ -155,20 +202,23 @@ export const TestReadingView: React.FC<TestReadingViewProps> = ({
           <p className={`mt-1 text-sm text-[#7A6652] ${uiLang === 'ur' ? 'font-urdu' : ''}`}>
             {t.testReading.subtitle}
           </p>
+          <p className={`mt-1 text-xs text-[#7A6652] ${uiLang === 'ur' ? 'font-urdu' : ''}`}>
+            {t.testReading.honestCaption}
+          </p>
         </div>
 
         <div className="flex items-center gap-2.5 shrink-0">
           <button
             type="button"
             onClick={() => loadPreset('faulty')}
-            className="min-h-[40px] rounded-[8px] border border-[#9C7E5E] bg-[#FAF6EE] px-3.5 py-2 text-xs font-medium text-[#3E2F23] hover:bg-[#F0E8DA] transition-colors"
+            className={`min-h-[40px] rounded-[8px] border border-[#9C7E5E] bg-[#FAF6EE] px-3.5 py-2 text-xs font-medium text-[#3E2F23] hover:bg-[#F0E8DA] transition-colors ${uiLang === 'ur' ? 'font-urdu' : ''}`}
           >
             {t.testReading.loadFaultyPreset}
           </button>
           <button
             type="button"
             onClick={() => loadPreset('healthy')}
-            className="min-h-[40px] rounded-[8px] border border-[#9C7E5E] bg-[#FAF6EE] px-3.5 py-2 text-xs font-medium text-[#3E2F23] hover:bg-[#F0E8DA] transition-colors"
+            className={`min-h-[40px] rounded-[8px] border border-[#9C7E5E] bg-[#FAF6EE] px-3.5 py-2 text-xs font-medium text-[#3E2F23] hover:bg-[#F0E8DA] transition-colors ${uiLang === 'ur' ? 'font-urdu' : ''}`}
           >
             {t.testReading.loadHealthyPreset}
           </button>
@@ -179,9 +229,10 @@ export const TestReadingView: React.FC<TestReadingViewProps> = ({
         {/* Input Form */}
         <form
           onSubmit={handleSubmit}
+          noValidate
           className="lg:col-span-6 rounded-[12px] border border-[#E8DFD0] bg-[#FFFDF8] p-6 shadow-[0_1px_3px_rgba(90,60,30,0.06)] space-y-5"
         >
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div className={`grid grid-cols-1 sm:grid-cols-2 gap-4 ${uiLang === 'ur' ? 'font-urdu' : ''}`}>
             <label className="block text-xs font-medium text-[#7A6652]">
               {t.testReading.machineType}
               <select
@@ -189,9 +240,9 @@ export const TestReadingView: React.FC<TestReadingViewProps> = ({
                 onChange={(e) => setType(e.target.value as MachineType)}
                 className="mt-1.5 min-h-[42px] w-full rounded-[8px] border border-[#E2D6C3] bg-[#FFFDF8] px-3 text-sm font-medium text-[#3E2F23] focus:border-[#B08968] focus:outline-none"
               >
-                <option value="L">Type L (Low duty)</option>
-                <option value="M">Type M (Medium duty)</option>
-                <option value="H">Type H (Heavy duty)</option>
+                <option value="L">{t.testReading.typeLOption}</option>
+                <option value="M">{t.testReading.typeMOption}</option>
+                <option value="H">{t.testReading.typeHOption}</option>
               </select>
             </label>
 
@@ -257,14 +308,17 @@ export const TestReadingView: React.FC<TestReadingViewProps> = ({
           </div>
 
           {formError && (
-            <p className="rounded-[8px] bg-[#F8E3E0] px-3 py-2 text-xs font-medium text-[#8F3A33]" role="alert">
+            <p
+              className={`rounded-[8px] bg-[#F8E3E0] px-3 py-2 text-xs font-medium text-[#8F3A33] ${uiLang === 'ur' ? 'font-urdu' : ''}`}
+              role="alert"
+            >
               {formError}
             </p>
           )}
 
           <button
             type="submit"
-            className="min-h-[44px] w-full inline-flex items-center justify-center gap-2 rounded-[8px] bg-[#8B6B4A] px-4 py-2.5 text-sm font-medium text-[#FAF6EE] hover:bg-[#755A3D] transition-colors"
+            className={`min-h-[44px] w-full inline-flex items-center justify-center gap-2 rounded-[8px] bg-[#8B6B4A] px-4 py-2.5 text-sm font-medium text-[#FAF6EE] hover:bg-[#755A3D] transition-colors ${uiLang === 'ur' ? 'font-urdu' : ''}`}
           >
             <Play className="h-4 w-4" strokeWidth={1.75} />
             <span>{t.testReading.evaluateButton}</span>
@@ -276,7 +330,7 @@ export const TestReadingView: React.FC<TestReadingViewProps> = ({
           <div className="lg:col-span-6 rounded-[12px] border border-[#E8DFD0] bg-[#FFFDF8] p-6 shadow-[0_1px_3px_rgba(90,60,30,0.06)] space-y-5">
             <div className="flex items-baseline justify-between gap-4 border-b border-[#EFE8DA] pb-4">
               <div>
-                <p className="text-xs font-medium text-[#7A6652]">
+                <p className={`text-xs font-medium text-[#7A6652] ${uiLang === 'ur' ? 'font-urdu' : ''}`}>
                   {t.testReading.resultTitle}
                 </p>
                 <p className="mt-1 font-mono-tabular text-3xl font-semibold text-[#3E2F23]">
@@ -284,7 +338,7 @@ export const TestReadingView: React.FC<TestReadingViewProps> = ({
                 </p>
               </div>
               <div className="text-right">
-                <span className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold ${statusBadge}`}>
+                <span className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold ${statusBadge} ${uiLang === 'ur' ? 'font-urdu' : ''}`}>
                   {result.status === 'green' ? (
                     <CheckCircle2 className="h-3.5 w-3.5" strokeWidth={1.75} />
                   ) : (
@@ -292,26 +346,28 @@ export const TestReadingView: React.FC<TestReadingViewProps> = ({
                   )}
                   <span>{statusLabel}</span>
                 </span>
-                <p className="text-xs text-[#7A6652] mt-1.5">Type {type}</p>
+                <p className={`text-xs text-[#7A6652] mt-1.5 ${uiLang === 'ur' ? 'font-urdu' : ''}`}>
+                  {t.testReading.typeLabel} {type}
+                </p>
               </div>
             </div>
 
             {/* Computed Engineering Telemetry */}
-            <div className="grid grid-cols-3 gap-4 border-b border-[#EFE8DA] pb-4 text-xs">
+            <div className={`grid grid-cols-3 gap-4 border-b border-[#EFE8DA] pb-4 text-xs ${uiLang === 'ur' ? 'font-urdu' : ''}`}>
               <div>
-                <span className="text-[#7A6652]">Temp Gap</span>
+                <span className="text-[#7A6652]">{t.testReading.tempGapLabel}</span>
                 <p className="mt-0.5 font-mono-tabular text-sm font-semibold text-[#3E2F23]">
                   {result.tempGap.toFixed(1)} K
                 </p>
               </div>
               <div>
-                <span className="text-[#7A6652]">Power</span>
+                <span className="text-[#7A6652]">{t.testReading.powerLabel}</span>
                 <p className="mt-0.5 font-mono-tabular text-sm font-semibold text-[#3E2F23]">
                   {Math.round(result.powerWatts).toLocaleString()} W
                 </p>
               </div>
               <div>
-                <span className="text-[#7A6652]">Wear × Torque</span>
+                <span className="text-[#7A6652]">{t.testReading.wearTorqueLabel}</span>
                 <p className="mt-0.5 font-mono-tabular text-sm font-semibold text-[#3E2F23]">
                   {Math.round(result.overstrainProduct).toLocaleString()}
                 </p>
@@ -320,16 +376,16 @@ export const TestReadingView: React.FC<TestReadingViewProps> = ({
 
             {/* Plain-English Reasons */}
             <div className="space-y-2.5">
-              <h2 className="text-sm font-semibold text-[#3E2F23]">
-                Diagnostic Reasons
+              <h2 className={`text-sm font-semibold text-[#3E2F23] ${uiLang === 'ur' ? 'font-urdu' : ''}`}>
+                {t.testReading.diagnosticReasonsTitle}
               </h2>
               <ul className="space-y-2 text-sm text-[#3E2F23]">
                 {result.reasons.map((r, i) => (
-                  <li key={i} className="flex items-start gap-2.5">
+                  <li key={i} className={`flex items-start gap-2.5 ${uiLang === 'ur' ? 'font-urdu' : ''}`}>
                     <span
                       className={`mt-2 h-2 w-2 rounded-full shrink-0 ${statusDot}`}
                     />
-                    <span>{r}</span>
+                    <span>{translateMachineReason(r, uiLang)}</span>
                   </li>
                 ))}
               </ul>
@@ -343,7 +399,7 @@ export const TestReadingView: React.FC<TestReadingViewProps> = ({
                 onClick={() =>
                   onCreateWorkOrderFromTest(buildVirtualMachine(), result)
                 }
-                className="min-h-[42px] inline-flex items-center justify-center gap-2 rounded-[8px] bg-[#8B6B4A] px-4 py-2 text-xs font-medium text-[#FAF6EE] hover:bg-[#755A3D] disabled:opacity-60 transition-colors"
+                className={`min-h-[42px] inline-flex items-center justify-center gap-2 rounded-[8px] bg-[#8B6B4A] px-4 py-2 text-xs font-medium text-[#FAF6EE] hover:bg-[#755A3D] disabled:opacity-60 transition-colors ${uiLang === 'ur' ? 'font-urdu' : ''}`}
               >
                 <ClipboardList className="h-4 w-4" strokeWidth={1.75} />
                 <span>
@@ -355,16 +411,17 @@ export const TestReadingView: React.FC<TestReadingViewProps> = ({
 
               <button
                 type="button"
+                disabled={alertLogged}
                 onClick={() => {
-                  onCreateAlertFromTest('M-TEST', result);
+                  onCreateAlertFromTest(buildVirtualMachine(), result);
                   setAlertLogged(true);
                 }}
-                className="min-h-[42px] inline-flex items-center justify-center gap-2 rounded-[8px] border border-[#9C7E5E] bg-[#FAF6EE] px-4 py-2 text-xs font-medium text-[#3E2F23] hover:bg-[#F0E8DA] transition-colors"
+                className={`min-h-[42px] inline-flex items-center justify-center gap-2 rounded-[8px] border border-[#9C7E5E] bg-[#FAF6EE] px-4 py-2 text-xs font-medium text-[#3E2F23] hover:bg-[#F0E8DA] disabled:opacity-60 transition-colors ${uiLang === 'ur' ? 'font-urdu' : ''}`}
               >
                 <AlertTriangle className="h-4 w-4" strokeWidth={1.75} />
                 <span>
                   {alertLogged
-                    ? 'Logged in Alerts'
+                    ? t.testReading.loggedInAlerts
                     : t.testReading.createAlertFromTest}
                 </span>
               </button>

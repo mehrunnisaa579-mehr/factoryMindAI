@@ -5,7 +5,7 @@ import type {
   MachineStatus,
   UILanguage,
 } from '../types/factory';
-import type { UIStrings } from '../utils/translations';
+import { translateMachineReason, type UIStrings } from '../utils/translations';
 
 interface HealthDashboardProps {
   machines: Machine[];
@@ -274,8 +274,11 @@ export const HealthDashboard: React.FC<HealthDashboardProps> = ({
                   </span>
                 </div>
 
-                <p className="mt-2.5 w-full text-xs sm:text-sm text-[#7A6652] truncate">
-                  {machine.reasons[0] ?? 'Operating within normal baseline'}
+                <p className={`mt-2.5 w-full text-xs sm:text-sm text-[#7A6652] truncate ${uiLang === 'ur' ? 'font-urdu' : ''}`}>
+                  {translateMachineReason(
+                    machine.reasons[0] ?? 'Operating within normal baseline',
+                    uiLang
+                  )}
                 </p>
               </button>
             );

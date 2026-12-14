@@ -12,7 +12,7 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 const PORT = Number(process.env.PORT) || 3000;
-const MODEL_NAME = 'gemini-4-hydrogen';
+const MODEL_NAME = process.env.GEMINI_MODEL?.trim() || 'gemini-4-hydrogen';
 
 function getGeminiClient(): GoogleGenAI | null {
   const apiKey = process.env.GEMINI_API_KEY;
@@ -89,6 +89,64 @@ async function startServer() {
   const app = express();
   app.use(express.json({ limit: '1mb' }));
 
+  app.get('/api/health', async (req: Request, res: Response) => {
+    const ai = getGeminiClient();
+    const keyPresent = Boolean(ai);
+    const liveRequested = req.query.live === '1';
+
+    if (!liveRequested) {
+      res.json({ ok: true, keyPresent, model: MODEL_NAME });
+      return;
+    }
+
+    if (!ai) {
+      res.json({
+        ok: false,
+        keyPresent: false,
+        model: MODEL_NAME,
+        live: false,
+        error: 'GEMINI_API_KEY missing or placeholder',
+      });
+      return;
+    }
+
+    try {
+      const response = await withTimeout(
+        () =>
+          ai.models.generateContent({
+            model: MODEL_NAME,
+            contents: 'Reply with OK.',
+            config: {
+              thinkingConfig: { thinkingLevel: ThinkingLevel.LOW },
+            },
+          }),
+        9500
+      );
+      const reply = response.text?.trim() ?? '';
+      if (!reply) {
+        res.json({
+          ok: false,
+          keyPresent: true,
+          model: MODEL_NAME,
+          live: false,
+          error: 'Empty response from Gemini',
+        });
+        return;
+      }
+      res.json({ ok: true, keyPresent: true, model: MODEL_NAME, live: true });
+    } catch (err: unknown) {
+      const raw = err instanceof Error ? err.message : 'Gemini request failed';
+      const shortError = raw.replace(/\s+/g, ' ').slice(0, 180);
+      res.json({
+        ok: false,
+        keyPresent: true,
+        model: MODEL_NAME,
+        live: false,
+        error: shortError,
+      });
+    }
+  });
+
   app.post('/api/chat', async (req: Request, res: Response) => {
     const body = req.body as ChatRequestBody;
     const message = typeof body.message === 'string' ? body.message.trim() : '';
@@ -139,7 +197,7 @@ async function startServer() {
     const systemInstruction = `You are a senior maintenance engineer helping factory floor technicians in Pakistan (textile, cement, pharma, food).
 STRICT GROUNDING RULES:
 1. Answer ONLY from the provided Manual Pages and Past Repair History below. Do NOT guess or invent procedures, specifications, or facts not present in the provided manual pages.
-2. If the provided Manual Pages do not cover the technician's question (or if no manual pages were retrieved), state clearly in the technician's language that the loaded ABB Low Voltage Motors manual does not cover this question instead of guessing.
+2. If the provided Manual Pages do not cover the technician's question (or if no manual pages were retrieved), state clearly in the technician's language that the loaded ABB Low Voltage Motors manual does not cover this question and suggest asking a supervisor instead of guessing.
 3. ALWAYS cite the manual inline as "Manual, page N" for each technical fact or repair step taken from a page.
 4. Structure practical floor responses with:
    - Likely Cause
