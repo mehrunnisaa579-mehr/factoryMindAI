@@ -3,8 +3,13 @@ import machinesRaw from './data/machines.json';
 import metricsRaw from './data/metrics.json';
 import baselineRaw from './data/baseline.json';
 import manualRaw from './data/manual.json';
+import manualPumpRaw from './data/manual_pump.json';
 import historyRaw from './data/history.json';
 import modelCardRaw from './data/model_card.json';
+import timelineRaw from './data/timeline.json';
+import azureModelRaw from './data/azure_model.json';
+import metricsAi4iRaw from './data/metrics_ai4i.json';
+import modelCardAi4iRaw from './data/model_card_ai4i.json';
 
 import type {
   AlertItem,
@@ -12,10 +17,12 @@ import type {
   ChatMessage,
   HistoryRecord,
   Machine,
+  MachineStatus,
   ManualPage,
   MetricsData,
   ModelCardData,
   NavSection,
+  TimelineMap,
   UILanguage,
   WorkOrder,
   WorkOrderStatus,
@@ -27,7 +34,8 @@ import {
   createAutoFallbackWorkOrder,
   getNextWorkOrderId,
 } from './utils/workOrderAutomation';
-import type { NewReadingEvaluation } from './utils/scoring';
+import { mergeManuals } from './utils/retrieval';
+import type { AzureModelData } from './utils/azureModel';
 
 import { Sidebar } from './components/Sidebar';
 import { HeaderBar } from './components/HeaderBar';
@@ -47,9 +55,16 @@ const STORAGE_LANG = 'factorymind_ui_lang_v1';
 const initialMachines = machinesRaw as Machine[];
 const metricsData = metricsRaw as MetricsData;
 const baselineData = baselineRaw as BaselineData;
-const manualData = manualRaw as ManualPage[];
+const manualData = mergeManuals(
+  manualRaw as ManualPage[],
+  manualPumpRaw as ManualPage[]
+);
 const historyData = historyRaw as HistoryRecord[];
 const modelCardData = modelCardRaw as ModelCardData;
+const timelineData = timelineRaw as TimelineMap;
+const azureModelData = azureModelRaw as AzureModelData;
+const ai4iMetricsData = metricsAi4iRaw as MetricsData;
+const ai4iModelCardData = modelCardAi4iRaw as ModelCardData;
 
 function loadStoredWorkOrders(): WorkOrder[] {
   try {
@@ -93,8 +108,17 @@ export default function App() {
   });
 
   const [machines, setMachines] = useState<Machine[]>(initialMachines);
+  const machinesRef = useRef<Machine[]>(machines);
+  machinesRef.current = machines;
+  const [isReplaying, setIsReplaying] = useState(false);
+  const [replayStep, setReplayStep] = useState(0);
   const [detailMachineId, setDetailMachineId] = useState<string | null>(null);
-  const [chatMachineId, setChatMachineId] = useState<string>('M-054');
+  const [chatMachineId, setChatMachineId] = useState<string>(
+    () =>
+      initialMachines
+        .slice()
+        .sort((a, b) => b.risk - a.risk)[0]?.id ?? 'M-001'
+  );
   const [chatMessages, setChatMessages] = useState<ChatMessage[]>([]);
 
   const [workOrders, setWorkOrders] = useState<WorkOrder[]>(loadStoredWorkOrders);
@@ -395,9 +419,124 @@ export default function App() {
     setAlerts(nextAlerts);
   };
 
+  const maxTimelineSteps = useMemo(
+    () =>
+      Math.max(
+        0,
+        ...Object.values(timelineData).map((pts) => pts?.length ?? 0)
+      ),
+    []
+  );
+
+  const snapshotTimestamp =
+    machines[0]?.snapshot_timestamp ??
+    metricsData.split_dates?.snapshot_timestamp ??
+    '';
+
+  const applyReplayHour = (step: number) => {
+    const redThresholdPct = (metricsData.threshold ?? 0.89) * 100;
+    const yellowThresholdPct =
+      (metricsData.yellow_threshold ?? (metricsData.threshold ?? 0.89) * 0.4) *
+      100;
+    const newlyRedAlerts: Array<{ alert: AlertItem; machine: Machine }> = [];
+
+    const updated = machinesRef.current.map((m) => {
+      const point = timelineData[m.id]?.[step];
+      if (!point) return m;
+      const nextStatus: MachineStatus =
+        point.risk >= redThresholdPct
+          ? 'red'
+          : point.risk >= yellowThresholdPct
+            ? 'yellow'
+            : 'green';
+
+      const nextReasons =
+        nextStatus === 'red' && m.status !== 'red'
+          ? [
+              `Replay threshold crossed at ${point.datetime} (risk ${point.risk.toFixed(1)}%)`,
+              ...m.reasons
+                .filter((r) => !r.startsWith('Replay threshold'))
+                .slice(0, 1),
+            ]
+          : m.reasons;
+
+      const updatedMachine: Machine = {
+        ...m,
+        risk: Number(point.risk.toFixed(1)),
+        status: nextStatus,
+        snapshot_timestamp: point.datetime,
+        readings: {
+          ...m.readings,
+          volt: point.volt,
+          rotate: point.rotate,
+          pressure: point.pressure,
+          vibration: point.vibration,
+        },
+        reasons: nextReasons,
+      };
+
+      if (m.status !== 'red' && nextStatus === 'red') {
+        newlyRedAlerts.push({
+          alert: {
+            id: `alert-replay-${m.id}`,
+            machine_id: m.id,
+            risk: Number(point.risk.toFixed(1)),
+            reasons: nextReasons,
+            time: point.datetime.slice(11, 16) || point.datetime,
+            simulated: true,
+          },
+          machine: updatedMachine,
+        });
+      }
+      return updatedMachine;
+    });
+
+    machinesRef.current = updated;
+    setMachines(updated);
+
+    if (newlyRedAlerts.length > 0) {
+      const linkedItems = newlyRedAlerts.map(({ alert, machine }) =>
+        autoCreateWorkOrderForAlert(alert, machine)
+      );
+      const existingIds = new Set(alertsRef.current.map((a) => a.id));
+      const dedupedNew = linkedItems.filter((a) => !existingIds.has(a.id));
+      const updatedExisting = alertsRef.current.map((existing) => {
+        const replacement = linkedItems.find((a) => a.id === existing.id);
+        return replacement ?? existing;
+      });
+      const nextAlerts = [...dedupedNew, ...updatedExisting];
+      alertsRef.current = nextAlerts;
+      setAlerts(nextAlerts);
+    }
+  };
+
+  useEffect(() => {
+    if (!isReplaying || maxTimelineSteps === 0) return;
+    applyReplayHour(replayStep);
+    if (replayStep >= maxTimelineSteps - 1) {
+      setIsReplaying(false);
+      setToastMessage('72-hour replay completed.');
+      return;
+    }
+    const timer = window.setTimeout(() => {
+      setReplayStep((s) => s + 1);
+    }, 1000);
+    return () => window.clearTimeout(timer);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [isReplaying, replayStep, maxTimelineSteps]);
+
+  const handleToggleReplay = () => {
+    if (isReplaying) {
+      setIsReplaying(false);
+      return;
+    }
+    setReplayStep(0);
+    setIsReplaying(true);
+  };
+
   const handleCreateAlertFromTest = (
     machineId: string,
-    evaluation: NewReadingEvaluation,
+    evaluation: { risk: number; status: MachineStatus; reasons: string[] },
     virtualMachine?: Machine
   ) => {
     const newAlert: AlertItem = {
@@ -471,6 +610,9 @@ export default function App() {
               selectedMachineId={detailMachineId}
               onSelectMachine={(m) => setDetailMachineId(m.id)}
               onGoToAlerts={() => setActiveSection('alerts')}
+              snapshotTimestamp={snapshotTimestamp}
+              isReplaying={isReplaying}
+              onToggleReplay={handleToggleReplay}
               uiLang={uiLang}
               t={t}
             />
@@ -574,8 +716,10 @@ export default function App() {
 
           {activeSection === 'accuracy' && (
             <AccuracyView
-              metrics={metricsData}
-              modelCard={modelCardData}
+              azureMetrics={metricsData}
+              azureModelCard={modelCardData}
+              ai4iMetrics={ai4iMetricsData}
+              ai4iModelCard={ai4iModelCardData}
               uiLang={uiLang}
               t={t}
             />
@@ -584,6 +728,7 @@ export default function App() {
           {activeSection === 'test-reading' && (
             <TestReadingView
               baseline={baselineData}
+              azureModel={azureModelData}
               onCreateWorkOrderFromTest={(machine, evaluation) =>
                 generateAndSaveWorkOrder({
                   machine,
@@ -613,7 +758,9 @@ export default function App() {
       <MachineDetailPanel
         machine={detailMachine}
         onClose={() => setDetailMachineId(null)}
-        baseline={baselineData}
+        fleetMedians={azureModelData.fleet_medians}
+        threshold={(metricsData.threshold ?? 0.89) * 100}
+        timeline={detailMachine ? timelineData[detailMachine.id] ?? [] : []}
         history={historyData}
         onAskAi={(machineId) => {
           setChatMachineId(machineId);

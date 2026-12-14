@@ -1,6 +1,13 @@
 export type MachineType = 'L' | 'M' | 'H';
 export type MachineStatus = 'red' | 'yellow' | 'green';
 
+export interface AzureSensorReadings {
+  volt: number;
+  rotate: number;
+  pressure: number;
+  vibration: number;
+}
+
 export interface SensorReadings {
   air_temp: number;
   process_temp: number;
@@ -11,25 +18,75 @@ export interface SensorReadings {
 
 export interface Machine {
   id: string;
+  machineID?: number;
   risk: number;
   status: MachineStatus;
   reasons: string[];
-  readings: SensorReadings;
-  type: MachineType;
+  readings: AzureSensorReadings;
+  age: number;
+  model: string;
+  snapshot_timestamp: string;
+  actual_failure_next_24h: boolean;
+  failed_component: string | null;
+  type?: MachineType;
+}
+
+export interface TimelinePoint {
+  datetime: string;
+  risk: number;
+  volt: number;
+  rotate: number;
+  pressure: number;
+  vibration: number;
+}
+
+export type TimelineMap = Record<string, TimelinePoint[]>;
+
+export interface SplitDates {
+  train_start: string;
+  train_end: string;
+  val_start: string;
+  val_end: string;
+  test_start: string;
+  test_end: string;
+  snapshot_timestamp: string;
 }
 
 export interface MetricsData {
   threshold: number;
+  yellow_threshold?: number;
   precision: number;
   recall: number;
   f1: number;
+  pr_auc?: number;
   test_rows: number;
+  test_positives?: number;
+  train_rows?: number;
+  train_positives?: number;
+  val_rows?: number;
+  val_positives?: number;
+  split_dates?: SplitDates;
   model: string;
 }
 
 export interface FeatureImportanceItem {
   feature: string;
   importance_pct: number;
+}
+
+export interface BaselineComparison {
+  name: string;
+  cutoff: number;
+  precision: number;
+  recall: number;
+  f1: number;
+  pr_auc: number;
+  confusion_matrix: {
+    tp: number;
+    fp: number;
+    fn: number;
+    tn: number;
+  };
 }
 
 export interface ModelCardData {
@@ -48,7 +105,10 @@ export interface ModelCardData {
     precision: number;
     recall: number;
     f1: number;
+    pr_auc?: number;
   };
+  baseline_comparison?: BaselineComparison;
+  split_dates?: SplitDates;
   reproduction_matches_metrics_json: boolean;
 }
 
@@ -57,9 +117,13 @@ export interface BaselineData {
   threshold: number;
 }
 
+export type ManualKind = 'abb' | 'pump';
+
 export interface ManualPage {
   page: number;
   text: string;
+  manual?: ManualKind;
+  manualLabel?: string;
 }
 
 export interface HistoryRecord {
@@ -67,9 +131,10 @@ export interface HistoryRecord {
   date: string;
   error_code: string;
   symptom: string;
-  component_replaced: string;
-  technician: string;
-  downtime_hours: number;
+  symptom_roman_urdu?: string;
+  component_replaced: string | null;
+  technician?: string;
+  downtime_hours?: number;
   fix_notes: string;
 }
 
@@ -113,6 +178,9 @@ export interface RetrievedPage {
   score: number;
   matchedKeywords: string[];
   snippet: string;
+  manual: ManualKind;
+  manualLabel: string;
+  citation: string;
 }
 
 export type QueryLanguage = 'english' | 'roman_urdu' | 'urdu_script';
@@ -135,6 +203,7 @@ export interface ChatMessage {
   matchedHistory?: HistoryRecord[];
   citedPages?: number[];
   isFallback?: boolean;
+  provider?: 'gemini' | 'groq' | 'offline';
   errorBanner?: string;
   queryLanguage?: QueryLanguage;
 }

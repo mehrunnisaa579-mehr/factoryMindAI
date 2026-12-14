@@ -6,9 +6,16 @@ import type { AlertItem, BaselineData, HistoryRecord, Machine, ManualPage, WorkO
 import {
   detectQueryLanguage,
   extractCitedPages,
+  mergeManuals,
   searchHistory,
   searchManual,
 } from './retrieval';
+import {
+  buildDefaultAzureValues,
+  evaluateAzureReading,
+  predictAzureProbability,
+  type AzureModelData,
+} from './azureModel';
 import { evaluateNewReading } from './scoring';
 import { buildFallbackChatReply } from './fallbackResponses';
 import { translateMachineReason } from './translations';
@@ -20,6 +27,16 @@ import {
 const manual = JSON.parse(
   fs.readFileSync(path.resolve('src/data/manual.json'), 'utf8')
 ) as ManualPage[];
+const manualPump = JSON.parse(
+  fs.readFileSync(path.resolve('src/data/manual_pump.json'), 'utf8')
+) as ManualPage[];
+const mergedManuals = mergeManuals(manual, manualPump);
+const azureModel = JSON.parse(
+  fs.readFileSync(path.resolve('src/data/azure_model.json'), 'utf8')
+) as AzureModelData;
+const parityCases = JSON.parse(
+  fs.readFileSync(path.resolve('src/data/parity_cases.json'), 'utf8')
+) as Array<{ features: Record<string, number>; python_prob: number }>;
 const history = JSON.parse(
   fs.readFileSync(path.resolve('src/data/history.json'), 'utf8')
 ) as HistoryRecord[];
@@ -237,7 +254,12 @@ test('auto work order creation links alert and prevents duplicate creation for t
     risk: 94.8,
     status: 'red',
     reasons: sampleAlert.reasons,
-    readings: { air_temp: 301, process_temp: 310, rpm: 1320, torque: 55, tool_wear: 210 },
+    age: 10,
+    model: 'model3',
+    snapshot_timestamp: '2015-09-18 03:00:00',
+    actual_failure_next_24h: true,
+    failed_component: 'comp2',
+    readings: { volt: 170, rotate: 440, pressure: 100, vibration: 41 },
   };
 
   const first = createAutoFallbackWorkOrder({
@@ -291,5 +313,52 @@ test('translateMachineReason translates sensor delta patterns to Urdu and preser
   assert.equal(
     translateMachineReason('Temperature gap 9% above normal', 'en'),
     'Temperature gap 9% above normal'
+  );
+});
+
+test('predictAzureProbability matches all 200 Python XGBoost parity cases within 1e-4', () => {
+  assert.equal(parityCases.length, 200);
+  let maxDiff = 0;
+  for (let i = 0; i < parityCases.length; i++) {
+    const c = parityCases[i];
+    const tsProb = predictAzureProbability(c.features, azureModel);
+    const diff = Math.abs(tsProb - c.python_prob);
+    if (diff > maxDiff) maxDiff = diff;
+    assert.ok(
+      diff < 1e-4,
+      `Parity mismatch at index ${i}: ts=${tsProb}, py=${c.python_prob}, diff=${diff}`
+    );
+  }
+  assert.ok(maxDiff < 1e-4);
+});
+
+test('evaluateAzureReading validates plausible bounds and scores fleet readings', () => {
+  const defaults = buildDefaultAzureValues(azureModel);
+  assert.throws(() =>
+    evaluateAzureReading(
+      {
+        ...defaults,
+        pressure: 15, // out of bounds [20, 300]
+      },
+      azureModel
+    )
+  );
+
+  const healthy = evaluateAzureReading(defaults, azureModel);
+  assert.equal(healthy.status, 'green');
+  assert.ok(healthy.risk >= 0 && healthy.risk <= 100);
+  assert.ok(healthy.reasons.length >= 1);
+});
+
+test('mergeManuals retrieves Pump manual citations and extractCitedPages handles them', () => {
+  const results = searchManual('pump mechanical seal leaking liquid', mergedManuals, 3);
+  assert.ok(results.length >= 1);
+  assert.ok(
+    results.some((r) => r.manual === 'pump' && r.citation.startsWith('Pump manual, p.')),
+    `Expected pump citation, got ${JSON.stringify(results.map((r) => r.citation))}`
+  );
+  assert.deepEqual(
+    extractCitedPages('Check vent holes (ABB motor manual, p.20) and seal (Pump manual, p.32).'),
+    [20, 32]
   );
 });

@@ -32,10 +32,12 @@ interface SpeechRecognitionAlternativeLike {
 }
 
 interface SpeechRecognitionResultLike {
+  isFinal?: boolean;
   0: SpeechRecognitionAlternativeLike;
 }
 
 interface SpeechRecognitionEventLike {
+  resultIndex?: number;
   results: ArrayLike<SpeechRecognitionResultLike>;
 }
 
@@ -88,15 +90,24 @@ export const AiTechnicianChat: React.FC<AiTechnicianChatProps> = ({
   t,
 }) => {
   const [input, setInput] = useState('');
-  const [voiceLang, setVoiceLang] = useState<'ur-PK' | 'en-US'>('ur-PK');
+  const [voiceLang, setVoiceLang] = useState<'ur-PK' | 'en-US'>(() =>
+    uiLang === 'ur' ? 'ur-PK' : 'en-US'
+  );
   const [isListening, setIsListening] = useState(false);
+  const [interimTranscript, setInterimTranscript] = useState('');
   const [speechNotice, setSpeechNotice] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState(false);
   const [speakingMessageId, setSpeakingMessageId] = useState<string | null>(null);
-  const [expandedPagesByMsg, setExpandedPagesByMsg] = useState<Record<string, number | null>>({});
+  const [expandedPagesByMsg, setExpandedPagesByMsg] = useState<
+    Record<string, string | null>
+  >({});
 
   const recognitionRef = useRef<SpeechRecognitionLike | null>(null);
   const messagesEndRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    setVoiceLang(uiLang === 'ur' ? 'ur-PK' : 'en-US');
+  }, [uiLang]);
 
   useEffect(() => {
     messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
@@ -122,6 +133,7 @@ export const AiTechnicianChat: React.FC<AiTechnicianChatProps> = ({
     if (isListening && recognitionRef.current) {
       recognitionRef.current.stop();
       setIsListening(false);
+      setInterimTranscript('');
       return;
     }
 
@@ -139,30 +151,49 @@ export const AiTechnicianChat: React.FC<AiTechnicianChatProps> = ({
     try {
       const recognition = new SpeechRec();
       recognition.lang = voiceLang;
-      recognition.interimResults = false;
+      recognition.interimResults = true;
       recognition.maxAlternatives = 1;
 
       recognition.onresult = (event) => {
-        const transcript = event.results?.[0]?.[0]?.transcript ?? '';
-        if (transcript) {
-          setInput((prev) => (prev ? `${prev} ${transcript}` : transcript));
+        let finalText = '';
+        let interimText = '';
+        const startIdx = event.resultIndex ?? 0;
+        for (let i = startIdx; i < event.results.length; i++) {
+          const res = event.results[i];
+          const transcript = res?.[0]?.transcript ?? '';
+          if (!transcript) continue;
+          if (res.isFinal !== false) {
+            finalText += `${transcript} `;
+          } else {
+            interimText += `${transcript} `;
+          }
+        }
+        const cleanInterim = interimText.trim();
+        const cleanFinal = finalText.trim();
+        setInterimTranscript(cleanInterim);
+        if (cleanFinal) {
+          setInput((prev) => (prev ? `${prev} ${cleanFinal}` : cleanFinal));
         }
       };
 
       recognition.onerror = () => {
         setIsListening(false);
+        setInterimTranscript('');
         setSpeechNotice(t.chat.speechUnsupported);
       };
 
       recognition.onend = () => {
         setIsListening(false);
+        setInterimTranscript('');
       };
 
       recognitionRef.current = recognition;
+      setInterimTranscript('');
       setIsListening(true);
       recognition.start();
     } catch {
       setIsListening(false);
+      setInterimTranscript('');
       setSpeechNotice(t.chat.speechUnsupported);
     }
   };
@@ -245,6 +276,9 @@ export const AiTechnicianChat: React.FC<AiTechnicianChatProps> = ({
           machineContext: machineObj,
           retrievedPages: retrievedPages.map((p) => ({
             page: p.page,
+            manual: p.manual,
+            manualLabel: p.manualLabel,
+            citation: p.citation,
             text: p.text,
           })),
           matchedHistory,
@@ -253,6 +287,7 @@ export const AiTechnicianChat: React.FC<AiTechnicianChatProps> = ({
 
       const data = (await response.json()) as {
         reply?: string;
+        provider?: 'gemini' | 'groq';
         error?: string;
       };
 
@@ -277,6 +312,7 @@ export const AiTechnicianChat: React.FC<AiTechnicianChatProps> = ({
             ? citedPages
             : retrievedPages.map((p) => p.page),
         isFallback: false,
+        provider: data.provider,
         queryLanguage: langHint,
       };
 
@@ -324,10 +360,10 @@ export const AiTechnicianChat: React.FC<AiTechnicianChatProps> = ({
     runChatQuery(input);
   };
 
-  const togglePagePreview = (msgId: string, pageNum: number) => {
+  const togglePagePreview = (msgId: string, pageKey: string) => {
     setExpandedPagesByMsg((prev) => ({
       ...prev,
-      [msgId]: prev[msgId] === pageNum ? null : pageNum,
+      [msgId]: prev[msgId] === pageKey ? null : pageKey,
     }));
   };
 
@@ -404,7 +440,7 @@ export const AiTechnicianChat: React.FC<AiTechnicianChatProps> = ({
                 {t.chat.emptyPromptTitle}
               </h2>
               <p className="text-sm text-[#7A6652]">
-                Supports English, Roman Urdu, and Urdu script with cited ABB manual pages and repair history.
+                Supports English, Roman Urdu, and Urdu script with cited motor and pump manual pages and repair history.
               </p>
             </div>
             <div className="w-full space-y-2.5 pt-1">
@@ -455,15 +491,16 @@ export const AiTechnicianChat: React.FC<AiTechnicianChatProps> = ({
             const prevUserMsg = [...messages.slice(0, idx)]
               .reverse()
               .find((m) => m.role === 'user');
-            const expandedPageNum = expandedPagesByMsg[msg.id] ?? null;
+            const expandedPageKey = expandedPagesByMsg[msg.id] ?? null;
             const expandedPageObj = msg.retrievedPages?.find(
-              (p) => p.page === expandedPageNum
+              (p) => `${p.manual}-${p.page}` === expandedPageKey
             );
             const targetMachineId =
               msg.machineId ||
               msg.matchedHistory?.[0]?.machine_id ||
               selectedMachineId ||
-              'M-054';
+              machines[0]?.id ||
+              'M-001';
 
             return (
               <div key={msg.id} className="flex justify-start">
@@ -514,6 +551,12 @@ export const AiTechnicianChat: React.FC<AiTechnicianChatProps> = ({
                     </div>
                   </div>
 
+                  {!msg.isFallback && msg.provider === 'groq' && (
+                    <div className="rounded-[8px] border border-[#E2CCB3] bg-[#F6EDE0] px-3 py-1.5 text-xs text-[#6B4E34]">
+                      {t.chat.answeredByGroq}
+                    </div>
+                  )}
+
                   {msg.isFallback && msg.errorBanner && (
                     <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 rounded-[12px] border border-[#E5C07B] bg-[#FAF0D7] px-3.5 py-2.5 text-xs text-[#8A6A1F]">
                       <span className="flex items-center gap-2">
@@ -556,17 +599,18 @@ export const AiTechnicianChat: React.FC<AiTechnicianChatProps> = ({
                       </p>
                       <div className="flex flex-wrap gap-2">
                         {msg.retrievedPages.map((page) => {
-                          const active = expandedPageNum === page.page;
+                          const pageKey = `${page.manual}-${page.page}`;
+                          const active = expandedPageKey === pageKey;
                           const oneLineExcerpt =
                             page.snippet.length > 110
                               ? `${page.snippet.slice(0, 110).trim()}...`
                               : page.snippet;
                           return (
                             <button
-                              key={page.page}
+                              key={pageKey}
                               type="button"
                               title={oneLineExcerpt}
-                              onClick={() => togglePagePreview(msg.id, page.page)}
+                              onClick={() => togglePagePreview(msg.id, pageKey)}
                               className={`min-h-[32px] inline-flex items-center gap-1.5 rounded-full border px-3.5 py-1 text-xs font-medium transition-colors ${
                                 active
                                   ? 'border-[#B08968] bg-[#B08968] text-[#FFFDF8]'
@@ -574,7 +618,9 @@ export const AiTechnicianChat: React.FC<AiTechnicianChatProps> = ({
                               }`}
                             >
                               <BookOpen className="h-3.5 w-3.5" strokeWidth={1.75} />
-                              <span className="font-mono-tabular">Manual p.{page.page}</span>
+                              <span className="font-mono-tabular">
+                                {page.citation || `${page.manualLabel}, p.${page.page}`}
+                              </span>
                             </button>
                           );
                         })}
@@ -584,7 +630,7 @@ export const AiTechnicianChat: React.FC<AiTechnicianChatProps> = ({
                         <div className="rounded-[12px] border border-[#E8DFD0] bg-[#FAF6EE] p-4 text-xs text-[#3E2F23] space-y-1.5">
                           <div className="flex items-center justify-between text-[#7A6652]">
                             <span className="font-mono-tabular font-semibold text-[#3E2F23]">
-                              ABB Low Voltage Motors — Page {expandedPageObj.page}
+                              {expandedPageObj.manualLabel} — Page {expandedPageObj.page}
                             </span>
                             <span>
                               Matched: {expandedPageObj.matchedKeywords.slice(0, 5).join(', ')}
@@ -620,10 +666,20 @@ export const AiTechnicianChat: React.FC<AiTechnicianChatProps> = ({
                           className="text-xs text-[#3E2F23] space-y-0.5 pt-1"
                         >
                           <div className="font-medium text-[#3E2F23]">
-                            Machine <span className="font-mono-tabular">{h.machine_id}</span> had a matching issue ({h.error_code}) — <span className="font-semibold">{h.component_replaced}</span> was replaced.
+                            <span className="font-mono-tabular">{h.machine_id}</span> logged{' '}
+                            <span className="font-mono-tabular">{h.error_code}</span> on{' '}
+                            <span className="font-mono-tabular">{h.date}</span>
+                            {h.component_replaced ? (
+                              <>
+                                ; <span className="font-semibold">{h.component_replaced}</span> was replaced.
+                              </>
+                            ) : (
+                              ` (${h.symptom}).`
+                            )}
                           </div>
                           <div className="text-[#7A6652]">
-                            {h.symptom} · {h.date} · {h.downtime_hours}h downtime
+                            {h.symptom}
+                            {h.downtime_hours !== undefined ? ` · ${h.downtime_hours}h downtime` : ''}
                           </div>
                         </div>
                       ))}
@@ -644,6 +700,22 @@ export const AiTechnicianChat: React.FC<AiTechnicianChatProps> = ({
         )}
         <div ref={messagesEndRef} />
       </div>
+
+      {/* Live Listening / Interim Voice Transcript */}
+      {isListening && (
+        <div
+          role="status"
+          className="flex flex-wrap items-center gap-2 rounded-[12px] border border-[#E2CCB3] bg-[#F6EDE0] px-4 py-2.5 text-xs text-[#3E2F23]"
+        >
+          <span className="h-2.5 w-2.5 rounded-full bg-[#B08968] animate-pulse shrink-0" />
+          <span className="font-semibold">{t.chat.listeningState}</span>
+          {interimTranscript && (
+            <span className="text-[#7A6652]">
+              {t.chat.interimLabel}: &ldquo;{interimTranscript}&rdquo;
+            </span>
+          )}
+        </div>
+      )}
 
       {/* Input Form */}
       <form

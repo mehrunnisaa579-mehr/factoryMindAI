@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from 'react';
-import { AlertTriangle, ArrowUpDown, Search } from 'lucide-react';
+import { AlertTriangle, ArrowUpDown, Play, Search, Square } from 'lucide-react';
 import type {
   Machine,
   MachineStatus,
@@ -12,6 +12,9 @@ interface HealthDashboardProps {
   selectedMachineId: string | null;
   onSelectMachine: (machine: Machine) => void;
   onGoToAlerts: () => void;
+  snapshotTimestamp: string;
+  isReplaying: boolean;
+  onToggleReplay: () => void;
   uiLang: UILanguage;
   t: UIStrings;
 }
@@ -24,6 +27,9 @@ export const HealthDashboard: React.FC<HealthDashboardProps> = ({
   selectedMachineId,
   onSelectMachine,
   onGoToAlerts,
+  snapshotTimestamp,
+  isReplaying,
+  onToggleReplay,
   uiLang,
   t,
 }) => {
@@ -75,14 +81,44 @@ export const HealthDashboard: React.FC<HealthDashboardProps> = ({
 
   return (
     <div className="space-y-6">
-      {/* Page Title */}
-      <div>
-        <h1 className={`font-display text-xl font-semibold text-[#3E2F23] tracking-tight ${uiLang === 'ur' ? 'font-urdu' : ''}`}>
-          {t.dashboard.title}
-        </h1>
-        <p className={`mt-1 text-sm text-[#7A6652] ${uiLang === 'ur' ? 'font-urdu' : ''}`}>
-          {t.dashboard.subtitle}
-        </p>
+      {/* Page Title & Snapshot / Replay */}
+      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div>
+          <h1 className={`font-display text-xl font-semibold text-[#3E2F23] tracking-tight ${uiLang === 'ur' ? 'font-urdu' : ''}`}>
+            {t.dashboard.title}
+          </h1>
+          <p className={`mt-1 text-sm text-[#7A6652] ${uiLang === 'ur' ? 'font-urdu' : ''}`}>
+            {t.dashboard.subtitle}
+          </p>
+          <p className={`mt-1 text-xs text-[#7A6652] ${uiLang === 'ur' ? 'font-urdu' : ''}`}>
+            {isReplaying ? t.dashboard.replayingLabel : t.dashboard.backtestSnapshotLabel}:{' '}
+            <span className="font-mono-tabular font-medium text-[#3E2F23]">
+              {snapshotTimestamp}
+            </span>
+          </p>
+        </div>
+
+        <button
+          type="button"
+          onClick={onToggleReplay}
+          className={`min-h-[40px] inline-flex items-center justify-center gap-2 rounded-[8px] px-4 py-2 text-xs font-medium transition-colors shrink-0 ${
+            isReplaying
+              ? 'bg-[#8B6B4A] text-[#FAF6EE] hover:bg-[#755A3D]'
+              : 'border border-[#9C7E5E] bg-[#FAF6EE] text-[#3E2F23] hover:bg-[#F0E8DA]'
+          } ${uiLang === 'ur' ? 'font-urdu' : ''}`}
+        >
+          {isReplaying ? (
+            <>
+              <Square className="h-3.5 w-3.5" strokeWidth={1.75} />
+              <span>{t.dashboard.stopReplayButton}</span>
+            </>
+          ) : (
+            <>
+              <Play className="h-3.5 w-3.5" strokeWidth={1.75} />
+              <span>{t.dashboard.replayButton}</span>
+            </>
+          )}
+        </button>
       </div>
 
       {/* Red Machine Alert Banner */}

@@ -1,9 +1,9 @@
 import React, { useEffect, useRef } from 'react';
 import { ClipboardList, MessageSquare, X } from 'lucide-react';
 import type {
-  BaselineData,
   HistoryRecord,
   Machine,
+  TimelinePoint,
   UILanguage,
 } from '../types/factory';
 import { translateMachineReason, type UIStrings } from '../utils/translations';
@@ -11,7 +11,9 @@ import { translateMachineReason, type UIStrings } from '../utils/translations';
 interface MachineDetailPanelProps {
   machine: Machine | null;
   onClose: () => void;
-  baseline: BaselineData;
+  fleetMedians: Record<string, number>;
+  threshold: number;
+  timeline: TimelinePoint[];
   history: HistoryRecord[];
   onAskAi: (machineId: string) => void;
   onCreateWorkOrder: (machine: Machine) => void;
@@ -20,10 +22,83 @@ interface MachineDetailPanelProps {
   t: UIStrings;
 }
 
+type SensorKey = 'volt' | 'rotate' | 'pressure' | 'vibration';
+
+function pickSensorFromTopReason(reasons: string[]): SensorKey {
+  const top = (reasons[0] ?? '').toLowerCase();
+  if (top.includes('volt')) return 'volt';
+  if (top.includes('rotat') || top.includes('speed')) return 'rotate';
+  if (top.includes('press')) return 'pressure';
+  return 'vibration';
+}
+
+const Sparkline: React.FC<{
+  values: number[];
+  stroke: string;
+  referenceValue?: number;
+}> = ({ values, stroke, referenceValue }) => {
+  if (values.length < 2) {
+    return (
+      <div className="h-14 flex items-center justify-center text-xs text-[#7A6652]">
+        —
+      </div>
+    );
+  }
+  const width = 220;
+  const height = 52;
+  const padY = 5;
+  let min = Math.min(...values);
+  let max = Math.max(...values);
+  if (referenceValue !== undefined) {
+    min = Math.min(min, referenceValue);
+    max = Math.max(max, referenceValue);
+  }
+  const span = max - min || 1;
+  const toY = (v: number) =>
+    height - padY - ((v - min) / span) * (height - padY * 2);
+
+  const pts = values
+    .map((v, i) => {
+      const x = (i / (values.length - 1)) * width;
+      return `${x.toFixed(1)},${toY(v).toFixed(1)}`;
+    })
+    .join(' ');
+
+  return (
+    <svg
+      viewBox={`0 0 ${width} ${height}`}
+      className="w-full h-14 overflow-visible"
+      aria-hidden="true"
+    >
+      {referenceValue !== undefined && (
+        <line
+          x1={0}
+          x2={width}
+          y1={toY(referenceValue)}
+          y2={toY(referenceValue)}
+          stroke="#D98E86"
+          strokeWidth={1}
+          strokeDasharray="3 3"
+        />
+      )}
+      <polyline
+        fill="none"
+        stroke={stroke}
+        strokeWidth={1.75}
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        points={pts}
+      />
+    </svg>
+  );
+};
+
 export const MachineDetailPanel: React.FC<MachineDetailPanelProps> = ({
   machine,
   onClose,
-  baseline,
+  fleetMedians,
+  threshold,
+  timeline,
   history,
   onAskAi,
   onCreateWorkOrder,
@@ -98,31 +173,47 @@ export const MachineDetailPanel: React.FC<MachineDetailPanelProps> = ({
 
   const sensorRows = [
     {
-      label: t.dashboard.sensorAirTemp,
-      value: `${machine.readings.air_temp.toFixed(1)} K`,
-      baseline: `${baseline.means_healthy.air_temp.toFixed(1)} K`,
+      label: t.dashboard.azureSensorVolt,
+      value: `${machine.readings.volt.toFixed(1)} V`,
+      median: `${(fleetMedians.volt ?? 170).toFixed(1)} V`,
     },
     {
-      label: t.dashboard.sensorProcessTemp,
-      value: `${machine.readings.process_temp.toFixed(1)} K`,
-      baseline: `${baseline.means_healthy.process_temp.toFixed(1)} K`,
+      label: t.dashboard.azureSensorRotate,
+      value: `${Math.round(machine.readings.rotate)} rpm`,
+      median: `${Math.round(fleetMedians.rotate ?? 450)} rpm`,
     },
     {
-      label: t.dashboard.sensorRpm,
-      value: `${Math.round(machine.readings.rpm)} rpm`,
-      baseline: `${Math.round(baseline.means_healthy.rpm)} rpm`,
+      label: t.dashboard.azureSensorPressure,
+      value: `${machine.readings.pressure.toFixed(1)} bar`,
+      median: `${(fleetMedians.pressure ?? 100).toFixed(1)} bar`,
     },
     {
-      label: t.dashboard.sensorTorque,
-      value: `${machine.readings.torque.toFixed(1)} Nm`,
-      baseline: `${baseline.means_healthy.torque.toFixed(1)} Nm`,
-    },
-    {
-      label: t.dashboard.sensorToolWear,
-      value: `${Math.round(machine.readings.tool_wear)} min`,
-      baseline: `${Math.round(baseline.means_healthy.tool_wear)} min`,
+      label: t.dashboard.azureSensorVibration,
+      value: `${machine.readings.vibration.toFixed(1)} mm/s`,
+      median: `${(fleetMedians.vibration ?? 40).toFixed(1)} mm/s`,
     },
   ];
+
+  const topSensor = pickSensorFromTopReason(machine.reasons);
+  const topSensorLabel =
+    topSensor === 'volt'
+      ? t.dashboard.azureSensorVolt
+      : topSensor === 'rotate'
+        ? t.dashboard.azureSensorRotate
+        : topSensor === 'pressure'
+          ? t.dashboard.azureSensorPressure
+          : t.dashboard.azureSensorVibration;
+  const topSensorUnit =
+    topSensor === 'volt'
+      ? 'V'
+      : topSensor === 'rotate'
+        ? 'rpm'
+        : topSensor === 'pressure'
+          ? 'bar'
+          : 'mm/s';
+
+  const riskSeries = timeline.map((pt) => pt.risk);
+  const sensorSeries = timeline.map((pt) => pt[topSensor]);
 
   return (
     <div
@@ -141,7 +232,7 @@ export const MachineDetailPanel: React.FC<MachineDetailPanelProps> = ({
       >
         <div className="sticky top-0 z-10 flex items-center justify-between gap-4 border-b border-[#E8DFD0] bg-[#FFFDF8] px-6 py-4">
           <div>
-            <div className="flex items-center gap-2.5">
+            <div className="flex flex-wrap items-center gap-2.5">
               <h2
                 id="machine-detail-heading"
                 className="font-mono-tabular text-lg font-semibold text-[#3E2F23]"
@@ -149,7 +240,7 @@ export const MachineDetailPanel: React.FC<MachineDetailPanelProps> = ({
                 {machine.id}
               </h2>
               <span className="text-xs text-[#7A6652]">
-                Type {machine.type}
+                {machine.model} · {machine.age} {t.dashboard.yearsUnit}
               </span>
               <span className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-xs font-semibold ${statusBadge}`}>
                 <span className={`h-2 w-2 rounded-full ${dotColor}`} />
@@ -157,7 +248,8 @@ export const MachineDetailPanel: React.FC<MachineDetailPanelProps> = ({
               </span>
             </div>
             <p className={`text-xs text-[#7A6652] mt-0.5 ${uiLang === 'ur' ? 'font-urdu' : ''}`}>
-              {t.dashboard.detailTitle}
+              {t.dashboard.backtestSnapshotLabel}:{' '}
+              <span className="font-mono-tabular">{machine.snapshot_timestamp}</span>
             </p>
           </div>
           <button
@@ -172,21 +264,80 @@ export const MachineDetailPanel: React.FC<MachineDetailPanelProps> = ({
         </div>
 
         <div className="flex-1 p-6 space-y-6">
-          {/* Risk Score Block */}
-          <div className="rounded-[12px] border border-[#E8DFD0] bg-[#FFFDF8] p-5 shadow-[0_1px_3px_rgba(90,60,30,0.06)] flex items-baseline justify-between gap-4">
-            <div>
-              <p className={`text-xs font-medium text-[#7A6652] ${uiLang === 'ur' ? 'font-urdu' : ''}`}>
-                {t.dashboard.riskLabel}
-              </p>
-              <p className="font-mono-tabular text-3xl font-semibold mt-1 text-[#3E2F23]">
-                {machine.risk.toFixed(1)}%
-              </p>
+          {/* Risk Score & Backtest Ground Truth */}
+          <div className="rounded-[12px] border border-[#E8DFD0] bg-[#FFFDF8] p-5 shadow-[0_1px_3px_rgba(90,60,30,0.06)] space-y-3">
+            <div className="flex items-baseline justify-between gap-4">
+              <div>
+                <p className={`text-xs font-medium text-[#7A6652] ${uiLang === 'ur' ? 'font-urdu' : ''}`}>
+                  {t.dashboard.riskLabel}
+                </p>
+                <p className="font-mono-tabular text-3xl font-semibold mt-1 text-[#3E2F23]">
+                  {machine.risk.toFixed(1)}%
+                </p>
+              </div>
+              <div className={`text-right text-xs text-[#7A6652] ${uiLang === 'ur' ? 'font-urdu' : ''}`}>
+                <div>
+                  {t.dashboard.alertThresholdLabel}: {(threshold * 100).toFixed(0)}%
+                </div>
+                <div className="mt-1">
+                  {t.dashboard.modelLabel}: {machine.model}
+                </div>
+              </div>
             </div>
-            <div className={`text-right text-xs text-[#7A6652] ${uiLang === 'ur' ? 'font-urdu' : ''}`}>
-              <div>{t.dashboard.alertThresholdLabel}: {(baseline.threshold * 100).toFixed(0)}%</div>
-              <div className="mt-1">{t.dashboard.tempGapLabel}: {(machine.readings.process_temp - machine.readings.air_temp).toFixed(1)} K</div>
+
+            <div className="pt-2 border-t border-[#F0E8DA] flex flex-wrap items-center justify-between gap-2">
+              <span className={`text-xs font-medium text-[#7A6652] ${uiLang === 'ur' ? 'font-urdu' : ''}`}>
+                {t.dashboard.backtestOutcomeLabel}
+              </span>
+              <span
+                className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold ${
+                  machine.actual_failure_next_24h
+                    ? 'bg-[#F8E3E0] text-[#8F3A33]'
+                    : 'bg-[#E6F1E8] text-[#3F6B4A]'
+                } ${uiLang === 'ur' ? 'font-urdu' : ''}`}
+              >
+                {machine.actual_failure_next_24h
+                  ? `${t.dashboard.failedWithin24h}${machine.failed_component ? `: ${machine.failed_component}` : ''}`
+                  : t.dashboard.noFailureWithin24h}
+              </span>
             </div>
+            <p className={`text-[11px] text-[#7A6652] ${uiLang === 'ur' ? 'font-urdu' : ''}`}>
+              {t.dashboard.backtestTruthNote}
+            </p>
           </div>
+
+          {/* 72-Hour Sparklines */}
+          {timeline.length >= 2 && (
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div className="rounded-[12px] border border-[#E8DFD0] bg-[#FFFDF8] p-4 shadow-[0_1px_3px_rgba(90,60,30,0.06)] space-y-2">
+                <div className="flex items-center justify-between text-xs">
+                  <span className={`font-medium text-[#7A6652] ${uiLang === 'ur' ? 'font-urdu' : ''}`}>
+                    {t.dashboard.risk72hTitle}
+                  </span>
+                  <span className="font-mono-tabular font-semibold text-[#3E2F23]">
+                    {riskSeries[riskSeries.length - 1].toFixed(1)}%
+                  </span>
+                </div>
+                <Sparkline
+                  values={riskSeries}
+                  stroke="#8B6B4A"
+                  referenceValue={threshold * 100}
+                />
+              </div>
+
+              <div className="rounded-[12px] border border-[#E8DFD0] bg-[#FFFDF8] p-4 shadow-[0_1px_3px_rgba(90,60,30,0.06)] space-y-2">
+                <div className="flex items-center justify-between text-xs">
+                  <span className={`font-medium text-[#7A6652] truncate ${uiLang === 'ur' ? 'font-urdu' : ''}`}>
+                    {t.dashboard.sensor72hTitle}: {topSensorLabel}
+                  </span>
+                  <span className="font-mono-tabular font-semibold text-[#3E2F23] shrink-0">
+                    {sensorSeries[sensorSeries.length - 1].toFixed(1)} {topSensorUnit}
+                  </span>
+                </div>
+                <Sparkline values={sensorSeries} stroke="#B08968" />
+              </div>
+            </div>
+          )}
 
           {/* Action Buttons */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -231,7 +382,7 @@ export const MachineDetailPanel: React.FC<MachineDetailPanelProps> = ({
             </ul>
           </section>
 
-          {/* 5 Sensor Readings */}
+          {/* 4 Sensor Readings */}
           <section className="space-y-3">
             <h3 className={`text-sm font-semibold text-[#3E2F23] ${uiLang === 'ur' ? 'font-urdu' : ''}`}>
               {t.dashboard.sensorReadings}
@@ -242,7 +393,7 @@ export const MachineDetailPanel: React.FC<MachineDetailPanelProps> = ({
                   <tr>
                     <th className="py-3 px-4 text-left font-medium">{t.dashboard.sensorCol}</th>
                     <th className="py-3 px-4 text-right font-medium">{t.dashboard.currentCol}</th>
-                    <th className="py-3 px-4 text-right font-medium">{t.dashboard.healthyAvgCol}</th>
+                    <th className="py-3 px-4 text-right font-medium">{t.dashboard.fleetMedianCol}</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-[#F0E8DA]">
@@ -253,7 +404,7 @@ export const MachineDetailPanel: React.FC<MachineDetailPanelProps> = ({
                         {row.value}
                       </td>
                       <td className="py-3 px-4 text-right font-mono-tabular text-[#7A6652]">
-                        {row.baseline}
+                        {row.median}
                       </td>
                     </tr>
                   ))}
@@ -277,24 +428,36 @@ export const MachineDetailPanel: React.FC<MachineDetailPanelProps> = ({
                 {t.dashboard.noPastRepairs}
               </p>
             ) : (
-              <div className="space-y-4">
-                {machineHistory.map((rec, i) => (
+              <div className="space-y-3">
+                {machineHistory.slice(0, 12).map((rec, i) => (
                   <div
-                    key={`${rec.machine_id}-${rec.date}-${i}`}
-                    className="rounded-[12px] border border-[#E8DFD0] bg-[#FFFDF8] p-5 shadow-[0_1px_3px_rgba(90,60,30,0.06)] space-y-1.5"
+                    key={`${rec.machine_id}-${rec.date}-${rec.error_code}-${i}`}
+                    className="rounded-[12px] border border-[#E8DFD0] bg-[#FFFDF8] p-4 shadow-[0_1px_3px_rgba(90,60,30,0.06)] space-y-1.5"
                   >
-                    <div className="flex items-center justify-between text-xs text-[#7A6652]">
+                    <div className="flex items-center justify-between gap-2 text-xs text-[#7A6652]">
                       <span className="font-mono-tabular font-semibold text-[#3E2F23]">
                         {rec.error_code} · {rec.date}
                       </span>
-                      <span className="font-mono-tabular">
-                        {rec.downtime_hours} {t.dashboard.downtimeUnit} · {rec.technician}
-                      </span>
+                      {(rec.downtime_hours !== undefined || rec.technician) && (
+                        <span className="font-mono-tabular">
+                          {rec.downtime_hours !== undefined ? `${rec.downtime_hours} ${t.dashboard.downtimeUnit}` : ''}
+                          {rec.downtime_hours !== undefined && rec.technician ? ' · ' : ''}
+                          {rec.technician ?? ''}
+                        </span>
+                      )}
                     </div>
-                    <p className="text-sm font-medium text-[#3E2F23]">{rec.symptom}</p>
-                    <p className="text-xs text-[#7A6652]">
-                      {t.dashboard.replacedLabel}: <span className="font-medium text-[#3E2F23]">{rec.component_replaced}</span>
+                    <p className="text-sm font-medium text-[#3E2F23]">
+                      {rec.symptom}
+                      {rec.symptom_roman_urdu ? (
+                        <span className="text-xs font-normal text-[#7A6652]"> · {rec.symptom_roman_urdu}</span>
+                      ) : null}
                     </p>
+                    {rec.component_replaced && (
+                      <p className="text-xs text-[#7A6652]">
+                        {t.dashboard.replacedLabel}:{' '}
+                        <span className="font-medium text-[#3E2F23]">{rec.component_replaced}</span>
+                      </p>
+                    )}
                     <p className="text-xs text-[#7A6652] leading-relaxed">{rec.fix_notes}</p>
                   </div>
                 ))}

@@ -13,6 +13,55 @@ const __dirname = path.dirname(__filename);
 
 const PORT = Number(process.env.PORT) || 3000;
 const MODEL_NAME = process.env.GEMINI_MODEL?.trim() || 'gemini-4-hydrogen';
+const GROQ_MODEL_NAME = process.env.GROQ_MODEL?.trim() || 'llama-3.3-70b-versatile';
+
+function getGroqApiKey(): string | null {
+  const key = process.env.GROQ_API_KEY?.trim();
+  if (!key || key === 'MY_GROQ_API_KEY') {
+    return null;
+  }
+  return key;
+}
+
+async function callGroqChat(params: {
+  apiKey: string;
+  systemInstruction: string;
+  prompt: string;
+  jsonMode?: boolean;
+}): Promise<string> {
+  const res = await withTimeout(
+    () =>
+      fetch('https://api.groq.com/openai/v1/chat/completions', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${params.apiKey}`,
+        },
+        body: JSON.stringify({
+          model: GROQ_MODEL_NAME,
+          messages: [
+            { role: 'system', content: params.systemInstruction },
+            { role: 'user', content: params.prompt },
+          ],
+          temperature: 0.2,
+          ...(params.jsonMode ? { response_format: { type: 'json_object' } } : {}),
+        }),
+      }),
+    9500
+  );
+
+  if (!res.ok) {
+    throw new Error(`GROQ_HTTP_${res.status}`);
+  }
+  const data = (await res.json()) as {
+    choices?: Array<{ message?: { content?: string } }>;
+  };
+  const text = data.choices?.[0]?.message?.content?.trim() ?? '';
+  if (!text) {
+    throw new Error('EMPTY_GROQ_RESPONSE');
+  }
+  return text;
+}
 
 function getGeminiClient(): GoogleGenAI | null {
   const apiKey = process.env.GEMINI_API_KEY;
@@ -48,6 +97,9 @@ async function withTimeout<T>(fn: () => Promise<T>, timeoutMs = 9500): Promise<T
 
 interface RetrievedPagePayload {
   page: number;
+  manual?: string;
+  manualLabel?: string;
+  citation?: string;
   text: string;
 }
 
@@ -56,7 +108,7 @@ interface HistoryPayload {
   date: string;
   error_code: string;
   symptom: string;
-  component_replaced: string;
+  component_replaced: string | null;
   fix_notes: string;
 }
 
@@ -157,7 +209,8 @@ async function startServer() {
     }
 
     const ai = getGeminiClient();
-    if (!ai) {
+    const groqKey = getGroqApiKey();
+    if (!ai && !groqKey) {
       res.status(503).json({
         error: 'Gemini API key is not configured on the server.',
         code: 'API_KEY_MISSING',
@@ -177,7 +230,14 @@ async function startServer() {
 
     const manualContext =
       pages.length > 0
-        ? pages.map((p) => `--- Manual, page ${p.page} ---\n${p.text}`).join('\n\n')
+        ? pages
+            .map((p) => {
+              const cite =
+                p.citation ||
+                (p.manualLabel ? `${p.manualLabel}, p.${p.page}` : `Manual, page ${p.page}`);
+              return `--- ${cite} ---\n${p.text}`;
+            })
+            .join('\n\n')
         : 'NO MATCHING MANUAL PAGES WERE FOUND FOR THIS QUESTION.';
 
     const historyContext =
@@ -185,25 +245,40 @@ async function startServer() {
         ? history
             .map(
               (h) =>
-                `Machine ${h.machine_id} (${h.date}, ${h.error_code}): Symptom="${h.symptom}"; Component replaced="${h.component_replaced}"; Fix="${h.fix_notes}"`
+                `Machine ${h.machine_id} (${h.date}, ${h.error_code}): Symptom="${h.symptom}"; Component replaced="${h.component_replaced ?? 'none (inspection/reset only)'}"; Fix="${h.fix_notes}"`
             )
             .join('\n')
         : 'No matching past repair records found.';
 
-    const machineSummary = body.machineContext
-      ? `Selected Machine: ${body.machineContext.id} (Type ${body.machineContext.type}, Status: ${body.machineContext.status.toUpperCase()}, Risk: ${body.machineContext.risk}%). Flagged reasons: ${body.machineContext.reasons.join('; ')}. Readings: air_temp=${body.machineContext.readings.air_temp}K, process_temp=${body.machineContext.readings.process_temp}K, rpm=${body.machineContext.readings.rpm}, torque=${body.machineContext.readings.torque}Nm, tool_wear=${body.machineContext.readings.tool_wear}min.`
+    const mc = body.machineContext as
+      | (typeof body.machineContext & {
+          model?: string;
+          age?: number;
+          readings?: Record<string, number | undefined>;
+        })
+      | undefined;
+
+    const readingsText = mc?.readings
+      ? Object.entries(mc.readings)
+          .filter(([, val]) => typeof val === 'number')
+          .map(([k, val]) => `${k}=${val}`)
+          .join(', ')
+      : '';
+
+    const machineSummary = mc
+      ? `Selected Machine: ${mc.id} (${mc.model || `Type ${mc.type}`}, Status: ${mc.status.toUpperCase()}, Risk: ${mc.risk}%). Flagged reasons: ${mc.reasons.join('; ')}. Readings: ${readingsText}.`
       : 'No specific machine selected.';
 
     const systemInstruction = `You are a senior maintenance engineer helping factory floor technicians in Pakistan (textile, cement, pharma, food).
 STRICT GROUNDING RULES:
 1. Answer ONLY from the provided Manual Pages and Past Repair History below. Do NOT guess or invent procedures, specifications, or facts not present in the provided manual pages.
-2. If the provided Manual Pages do not cover the technician's question (or if no manual pages were retrieved), state clearly in the technician's language that the loaded ABB Low Voltage Motors manual does not cover this question and suggest asking a supervisor instead of guessing.
-3. ALWAYS cite the manual inline as "Manual, page N" for each technical fact or repair step taken from a page.
+2. If the provided Manual Pages do not cover the technician's question (or if no manual pages were retrieved), state clearly in the technician's language that the loaded motor and pump manuals do not cover this question and suggest asking a supervisor instead of guessing.
+3. ALWAYS cite the manual inline using the exact citation label above each snippet (for example "ABB motor manual, p.20" or "Pump manual, p.12") for each technical fact or repair step taken from a page.
 4. Structure practical floor responses with:
    - Likely Cause
    - Numbered Repair Steps (1, 2, 3...)
    - Safety Warning
-   - If a matching past repair is provided, mention it briefly (e.g., "Machine M-014 had the same issue before; ... was replaced").
+   - If a matching past repair is provided, mention it factually (e.g., "M-014 logged error3 on 2015-08-12; comp2 was replaced").
 5. Keep answers concise, direct, and practical for a technician standing next to the machine.
 6. ${languageRule}`;
 
@@ -219,6 +294,9 @@ TECHNICIAN QUESTION:
 ${message}`;
 
     try {
+      if (!ai) {
+        throw new Error('GEMINI_UNAVAILABLE');
+      }
       const response = await withTimeout(
         () =>
           ai.models.generateContent({
@@ -234,15 +312,25 @@ ${message}`;
 
       const reply = response.text?.trim();
       if (!reply) {
-        res.status(502).json({
-          error: 'Empty response received from Gemini.',
-          code: 'EMPTY_RESPONSE',
-        });
-        return;
+        throw new Error('EMPTY_RESPONSE');
       }
 
-      res.json({ reply, model: MODEL_NAME });
+      res.json({ reply, model: MODEL_NAME, provider: 'gemini' });
     } catch (err: unknown) {
+      if (groqKey) {
+        try {
+          const groqReply = await callGroqChat({
+            apiKey: groqKey,
+            systemInstruction,
+            prompt,
+          });
+          res.json({ reply: groqReply, model: GROQ_MODEL_NAME, provider: 'groq' });
+          return;
+        } catch {
+          // Fall through to structured error response so client uses offline fallback
+        }
+      }
+
       const msg = err instanceof Error ? err.message : 'Gemini request failed';
       const status =
         msg === 'UPSTREAM_TIMEOUT'
@@ -277,7 +365,8 @@ ${message}`;
     const diagnosis = typeof body.diagnosis === 'string' ? body.diagnosis : '';
 
     const ai = getGeminiClient();
-    if (!ai) {
+    const groqKey = getGroqApiKey();
+    if (!ai && !groqKey) {
       res.status(503).json({
         error: 'Gemini API key is not configured on the server.',
         code: 'API_KEY_MISSING',
@@ -286,6 +375,8 @@ ${message}`;
     }
 
     const today = new Date().toISOString().slice(0, 10);
+    const woSystemInstruction =
+      'You are a maintenance planner generating strict JSON work orders for factory technicians. Return a single JSON object matching keys: work_order_id, machine_id, problem, priority, steps (array of strings), assigned_technician, estimated_downtime_hours (number), date.';
     const prompt = `Create a structured maintenance work order in JSON for:
 - work_order_id: "${nextWorkOrderId}"
 - machine_id: "${machineId}"
@@ -302,6 +393,9 @@ Rules:
 - Set estimated_downtime_hours as a realistic number between 0.5 and 8.`;
 
     try {
+      if (!ai) {
+        throw new Error('GEMINI_UNAVAILABLE');
+      }
       const response = await withTimeout(
         () =>
           ai.models.generateContent({
@@ -345,8 +439,24 @@ Rules:
 
       const raw = (response.text ?? '').trim();
       const parsed = JSON.parse(raw);
-      res.json({ workOrder: parsed });
+      res.json({ workOrder: parsed, provider: 'gemini' });
     } catch (err: unknown) {
+      if (groqKey) {
+        try {
+          const groqRaw = await callGroqChat({
+            apiKey: groqKey,
+            systemInstruction: woSystemInstruction,
+            prompt,
+            jsonMode: true,
+          });
+          const groqParsed = JSON.parse(groqRaw);
+          res.json({ workOrder: groqParsed, provider: 'groq' });
+          return;
+        } catch {
+          // Fall through so client keeps offline fallback work order
+        }
+      }
+
       const msg = err instanceof Error ? err.message : 'Failed to generate work order';
       const codeStatus =
         msg === 'UPSTREAM_TIMEOUT'

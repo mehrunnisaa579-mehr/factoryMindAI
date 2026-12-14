@@ -4,18 +4,25 @@ import type { MetricsData, ModelCardData, UILanguage } from '../types/factory';
 import type { UIStrings } from '../utils/translations';
 
 interface AccuracyViewProps {
-  metrics: MetricsData;
-  modelCard: ModelCardData;
+  azureMetrics: MetricsData;
+  azureModelCard: ModelCardData;
+  ai4iMetrics: MetricsData;
+  ai4iModelCard: ModelCardData;
   uiLang: UILanguage;
   t: UIStrings;
 }
 
+type AccuracyTab = 'azure' | 'ai4i';
+
 export const AccuracyView: React.FC<AccuracyViewProps> = ({
-  metrics,
-  modelCard,
+  azureMetrics,
+  azureModelCard,
+  ai4iMetrics,
+  ai4iModelCard,
   uiLang,
   t,
 }) => {
+  const [activeTab, setActiveTab] = useState<AccuracyTab>('azure');
   const [estimatorOpen, setEstimatorOpen] = useState(false);
   const [costPerHour, setCostPerHour] = useState('100000');
   const [stopsPerMonth, setStopsPerMonth] = useState('2');
@@ -27,6 +34,9 @@ export const AccuracyView: React.FC<AccuracyViewProps> = ({
   };
   const estimatedMonthlySaving =
     safeNum(costPerHour) * safeNum(stopsPerMonth) * safeNum(hoursPerStop);
+
+  const metrics = activeTab === 'azure' ? azureMetrics : ai4iMetrics;
+  const modelCard = activeTab === 'azure' ? azureModelCard : ai4iModelCard;
 
   const precisionPct = (metrics.precision * 100).toFixed(1);
   const recallPct = (metrics.recall * 100).toFixed(1);
@@ -49,6 +59,15 @@ export const AccuracyView: React.FC<AccuracyViewProps> = ({
       value: `${f1Pct}%`,
       desc: t.accuracy.f1Desc,
     },
+    ...(metrics.pr_auc !== undefined
+      ? [
+          {
+            label: t.accuracy.prAuc,
+            value: `${(metrics.pr_auc * 100).toFixed(2)}%`,
+            desc: t.accuracy.prAucDesc,
+          },
+        ]
+      : []),
     {
       label: t.accuracy.threshold,
       value: `${thresholdPct}%`,
@@ -61,15 +80,52 @@ export const AccuracyView: React.FC<AccuracyViewProps> = ({
     },
   ];
 
+  const topFeatures = modelCard.feature_importance.slice(0, 10);
+
   return (
     <div className="space-y-6">
-      <div>
-        <h1 className={`font-display text-xl font-semibold text-[#3E2F23] tracking-tight ${uiLang === 'ur' ? 'font-urdu' : ''}`}>
-          {t.accuracy.title}
-        </h1>
-        <p className={`mt-1 text-sm text-[#7A6652] ${uiLang === 'ur' ? 'font-urdu' : ''}`}>
-          {t.accuracy.subtitle}
-        </p>
+      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div>
+          <h1 className={`font-display text-xl font-semibold text-[#3E2F23] tracking-tight ${uiLang === 'ur' ? 'font-urdu' : ''}`}>
+            {t.accuracy.title}
+          </h1>
+          <p className={`mt-1 text-sm text-[#7A6652] ${uiLang === 'ur' ? 'font-urdu' : ''}`}>
+            {t.accuracy.subtitle}
+          </p>
+        </div>
+
+        <div
+          className="inline-flex flex-wrap items-center gap-1 rounded-[8px] bg-[#F0E8DA] p-1 shrink-0"
+          role="tablist"
+          aria-label="Accuracy model tabs"
+        >
+          <button
+            type="button"
+            role="tab"
+            aria-selected={activeTab === 'azure'}
+            onClick={() => setActiveTab('azure')}
+            className={`min-h-[36px] rounded-[6px] px-4 py-1.5 text-xs font-medium transition-colors ${
+              activeTab === 'azure'
+                ? 'bg-[#FFFDF8] text-[#3E2F23] font-semibold shadow-[0_1px_2px_rgba(90,60,30,0.06)]'
+                : 'text-[#7A6652] hover:text-[#3E2F23]'
+            } ${uiLang === 'ur' ? 'font-urdu' : ''}`}
+          >
+            {t.accuracy.tabFleetAzure}
+          </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected={activeTab === 'ai4i'}
+            onClick={() => setActiveTab('ai4i')}
+            className={`min-h-[36px] rounded-[6px] px-4 py-1.5 text-xs font-medium transition-colors ${
+              activeTab === 'ai4i'
+                ? 'bg-[#FFFDF8] text-[#3E2F23] font-semibold shadow-[0_1px_2px_rgba(90,60,30,0.06)]'
+                : 'text-[#7A6652] hover:text-[#3E2F23]'
+            } ${uiLang === 'ur' ? 'font-urdu' : ''}`}
+          >
+            {t.accuracy.tabToolAi4i}
+          </button>
+        </div>
       </div>
 
       {/* Model Summary Card */}
@@ -118,7 +174,6 @@ export const AccuracyView: React.FC<AccuracyViewProps> = ({
 
       {/* Confusion Matrix & Feature Importances */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
-        {/* 2x2 Confusion Matrix */}
         <section className="rounded-[12px] border border-[#E8DFD0] bg-[#FFFDF8] p-6 shadow-[0_1px_3px_rgba(90,60,30,0.06)] space-y-4">
           <div className="flex flex-wrap items-baseline justify-between gap-2">
             <h2 className={`text-sm font-semibold text-[#3E2F23] ${uiLang === 'ur' ? 'font-urdu' : ''}`}>
@@ -170,7 +225,6 @@ export const AccuracyView: React.FC<AccuracyViewProps> = ({
           </div>
         </section>
 
-        {/* Feature Importances Horizontal Bar Chart */}
         <section className="rounded-[12px] border border-[#E8DFD0] bg-[#FFFDF8] p-6 shadow-[0_1px_3px_rgba(90,60,30,0.06)] space-y-4">
           <div>
             <h2 className={`text-sm font-semibold text-[#3E2F23] ${uiLang === 'ur' ? 'font-urdu' : ''}`}>
@@ -182,9 +236,9 @@ export const AccuracyView: React.FC<AccuracyViewProps> = ({
           </div>
 
           <div className="space-y-2.5">
-            {modelCard.feature_importance.map((item) => {
+            {topFeatures.map((item) => {
               const label = t.accuracy.featureNames[item.feature] ?? item.feature;
-              const widthPct = Math.max(2, Math.min(100, item.importance_pct));
+              const widthPct = Math.max(2, Math.min(100, item.importance_pct * 3));
               return (
                 <div key={item.feature} className="space-y-1">
                   <div className="flex items-center justify-between gap-2 text-xs">
@@ -208,6 +262,46 @@ export const AccuracyView: React.FC<AccuracyViewProps> = ({
         </section>
       </div>
 
+      {/* Baseline Comparison (when present on Azure tab) */}
+      {modelCard.baseline_comparison && (
+        <section className="rounded-[12px] border border-[#E8DFD0] bg-[#FFFDF8] p-6 shadow-[0_1px_3px_rgba(90,60,30,0.06)] space-y-4">
+          <div>
+            <h2 className={`text-sm font-semibold text-[#3E2F23] ${uiLang === 'ur' ? 'font-urdu' : ''}`}>
+              {t.accuracy.baselineTitle}
+            </h2>
+            <p className={`mt-0.5 text-xs text-[#7A6652] ${uiLang === 'ur' ? 'font-urdu' : ''}`}>
+              {t.accuracy.baselineModelLabel} (cutoff {modelCard.baseline_comparison.cutoff.toFixed(2)})
+            </p>
+          </div>
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 text-xs">
+            <div>
+              <span className="text-[#7A6652]">{t.accuracy.precision}</span>
+              <p className="mt-1 font-mono-tabular text-base font-semibold text-[#3E2F23]">
+                {(modelCard.baseline_comparison.precision * 100).toFixed(1)}%
+              </p>
+            </div>
+            <div>
+              <span className="text-[#7A6652]">{t.accuracy.recall}</span>
+              <p className="mt-1 font-mono-tabular text-base font-semibold text-[#3E2F23]">
+                {(modelCard.baseline_comparison.recall * 100).toFixed(1)}%
+              </p>
+            </div>
+            <div>
+              <span className="text-[#7A6652]">{t.accuracy.f1}</span>
+              <p className="mt-1 font-mono-tabular text-base font-semibold text-[#3E2F23]">
+                {(modelCard.baseline_comparison.f1 * 100).toFixed(1)}%
+              </p>
+            </div>
+            <div>
+              <span className="text-[#7A6652]">{t.accuracy.prAuc}</span>
+              <p className="mt-1 font-mono-tabular text-base font-semibold text-[#3E2F23]">
+                {(modelCard.baseline_comparison.pr_auc * 100).toFixed(2)}%
+              </p>
+            </div>
+          </div>
+        </section>
+      )}
+
       {/* Compact Model Card Panel */}
       <section className="rounded-[12px] border border-[#E8DFD0] bg-[#FFFDF8] p-6 shadow-[0_1px_3px_rgba(90,60,30,0.06)] space-y-4">
         <h2 className={`text-sm font-semibold text-[#3E2F23] ${uiLang === 'ur' ? 'font-urdu' : ''}`}>
@@ -216,7 +310,11 @@ export const AccuracyView: React.FC<AccuracyViewProps> = ({
         <dl className={`grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 text-xs ${uiLang === 'ur' ? 'font-urdu' : ''}`}>
           <div>
             <dt className="font-medium text-[#7A6652]">{t.accuracy.modelCardDatasetLabel}</dt>
-            <dd className="mt-1 text-sm text-[#3E2F23]">{t.accuracy.modelCardDatasetValue}</dd>
+            <dd className="mt-1 text-sm text-[#3E2F23]">
+              {activeTab === 'azure'
+                ? 'Microsoft Azure PdM (876,100 hourly rows; 284,900 3h rows)'
+                : t.accuracy.modelCardDatasetValue}
+            </dd>
           </div>
           <div>
             <dt className="font-medium text-[#7A6652]">{t.accuracy.modelCardModelLabel}</dt>
@@ -238,13 +336,21 @@ export const AccuracyView: React.FC<AccuracyViewProps> = ({
               {metrics.test_rows.toLocaleString()}
             </dd>
           </div>
-          <div className="sm:col-span-2 lg:col-span-3">
-            <dt className="font-medium text-[#7A6652]">{t.accuracy.modelCardFeaturesLabel}</dt>
-            <dd className="mt-1 text-sm text-[#3E2F23]">{t.accuracy.modelCardFeaturesValue}</dd>
-          </div>
+          {metrics.split_dates && (
+            <div className="sm:col-span-2 lg:col-span-3">
+              <dt className="font-medium text-[#7A6652]">{t.accuracy.splitDatesLabel}</dt>
+              <dd className="mt-1 font-mono-tabular text-xs text-[#3E2F23] space-y-0.5">
+                <div>Train: {metrics.split_dates.train_start} → {metrics.split_dates.train_end} ({metrics.train_rows?.toLocaleString()} rows, {metrics.train_positives} pos)</div>
+                <div>Val: {metrics.split_dates.val_start} → {metrics.split_dates.val_end} ({metrics.val_rows?.toLocaleString()} rows, {metrics.val_positives} pos)</div>
+                <div>Test: {metrics.split_dates.test_start} → {metrics.split_dates.test_end} ({metrics.test_rows.toLocaleString()} rows, {metrics.test_positives} pos)</div>
+              </dd>
+            </div>
+          )}
           <div className="sm:col-span-2 lg:col-span-3 pt-1">
             <dt className="font-medium text-[#7A6652]">{t.accuracy.modelCardLimitationLabel}</dt>
-            <dd className="mt-1 text-sm text-[#7A6652]">{t.accuracy.modelCardLimitationValue}</dd>
+            <dd className="mt-1 text-sm text-[#7A6652]">
+              {activeTab === 'azure' ? t.accuracy.timeSplitNote : t.accuracy.modelCardLimitationValue}
+            </dd>
           </div>
         </dl>
       </section>

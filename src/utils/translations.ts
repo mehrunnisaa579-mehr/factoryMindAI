@@ -46,9 +46,23 @@ export interface UIStrings {
     askAiButton: string;
     createWoButton: string;
     closePanel: string;
+    backtestSnapshotLabel: string;
+    replayButton: string;
+    stopReplayButton: string;
+    replayingLabel: string;
+    backtestOutcomeLabel: string;
+    failedWithin24h: string;
+    noFailureWithin24h: string;
+    backtestTruthNote: string;
+    risk72hTitle: string;
+    sensor72hTitle: string;
+    ageLabel: string;
+    modelLabel: string;
+    yearsUnit: string;
     sensorCol: string;
     currentCol: string;
     healthyAvgCol: string;
+    fleetMedianCol: string;
     alertThresholdLabel: string;
     tempGapLabel: string;
     sensorAirTemp: string;
@@ -56,6 +70,10 @@ export interface UIStrings {
     sensorRpm: string;
     sensorTorque: string;
     sensorToolWear: string;
+    azureSensorVolt: string;
+    azureSensorRotate: string;
+    azureSensorPressure: string;
+    azureSensorVibration: string;
     replacedLabel: string;
     downtimeUnit: string;
   };
@@ -83,6 +101,9 @@ export interface UIStrings {
     groundedInPages: string;
     groundedInSinglePage: string;
     noManualMatchNotice: string;
+    listeningState: string;
+    interimLabel: string;
+    answeredByGroq: string;
   };
   workOrders: {
     title: string;
@@ -160,6 +181,14 @@ export interface UIStrings {
     featureImportanceSubtitle: string;
     reproductionMismatchNote: string;
     featureNames: Record<string, string>;
+    tabFleetAzure: string;
+    tabToolAi4i: string;
+    prAuc: string;
+    prAucDesc: string;
+    baselineTitle: string;
+    baselineModelLabel: string;
+    timeSplitNote: string;
+    splitDatesLabel: string;
   };
   testReading: {
     title: string;
@@ -193,6 +222,29 @@ export interface UIStrings {
     typeLOption: string;
     typeMOption: string;
     typeHOption: string;
+    tabFleetAzure: string;
+    tabToolAi4i: string;
+    azureSubtitle: string;
+    azureHonestCaption: string;
+    azureAdvancedToggle: string;
+    azureResetMedians: string;
+    azureModelLabel: string;
+    azureAgeLabel: string;
+    azureVoltLabel: string;
+    azureRotateLabel: string;
+    azurePressureLabel: string;
+    azureVibrationLabel: string;
+    azure24hMeansLabel: string;
+    azure24hStdsLabel: string;
+    azurePctChgLabel: string;
+    azureErrors24hLabel: string;
+    azureDaysSinceLabel: string;
+    azureInvalidError: string;
+    azureVoltError: string;
+    azureRotateError: string;
+    azurePressureError: string;
+    azureVibrationError: string;
+    azureRangeError: string;
   };
 }
 
@@ -201,7 +253,7 @@ export const UI_TRANSLATIONS: Record<UILanguage, UIStrings> = {
     appName: 'FactoryMind AI',
     tagline: 'Predict. Guide. Automate.',
     footerNote: 'Demo uses public datasets and sample maintenance records',
-    sampleRecordsLabel: 'Sample maintenance records',
+    sampleRecordsLabel: 'Azure PdM dataset repair records',
     nav: {
       dashboard: 'Health Dashboard',
       chat: 'AI Technician Chat',
@@ -243,9 +295,23 @@ export const UI_TRANSLATIONS: Record<UILanguage, UIStrings> = {
       askAiButton: 'Ask AI about this machine',
       createWoButton: 'Create work order',
       closePanel: 'Close panel',
+      backtestSnapshotLabel: 'Backtest snapshot',
+      replayButton: 'Replay last 72 hours',
+      stopReplayButton: 'Stop replay',
+      replayingLabel: 'Replaying',
+      backtestOutcomeLabel: 'Backtest outcome',
+      failedWithin24h: 'Failed within 24h',
+      noFailureWithin24h: 'No failure within 24h',
+      backtestTruthNote: 'Ground truth from the Azure dataset used only for evaluation.',
+      risk72hTitle: '72-hour Risk Trend',
+      sensor72hTitle: '72-hour Sensor Trend',
+      ageLabel: 'Age',
+      modelLabel: 'Model',
+      yearsUnit: 'yrs',
       sensorCol: 'Sensor',
       currentCol: 'Current',
       healthyAvgCol: 'Healthy Avg',
+      fleetMedianCol: 'Fleet Median',
       alertThresholdLabel: 'Alert Threshold',
       tempGapLabel: 'Temp Gap',
       sensorAirTemp: 'Air Temperature',
@@ -253,12 +319,16 @@ export const UI_TRANSLATIONS: Record<UILanguage, UIStrings> = {
       sensorRpm: 'Rotation Speed',
       sensorTorque: 'Torque',
       sensorToolWear: 'Tool Wear',
+      azureSensorVolt: 'Voltage',
+      azureSensorRotate: 'Rotation Speed',
+      azureSensorPressure: 'Pressure',
+      azureSensorVibration: 'Vibration',
       replacedLabel: 'Replaced',
       downtimeUnit: 'h downtime',
     },
     chat: {
       title: 'AI Technician Chat',
-      subtitle: 'Ask in English, Roman Urdu, or Urdu script — grounded strictly in the machine manual & repair history',
+      subtitle: 'Ask in English, Roman Urdu, or Urdu script — grounded strictly in the ABB motor & Pump manuals and Azure repair history',
       selectedMachine: 'Machine Context',
       allMachines: 'General / No specific machine',
       voiceLangLabel: 'Voice Input',
@@ -279,7 +349,10 @@ export const UI_TRANSLATIONS: Record<UILanguage, UIStrings> = {
       fallbackBanner: 'Live AI was unavailable — this answer comes from the ABB manual and past repair history only. You can retry anytime.',
       groundedInPages: 'Answer grounded in {count} manual pages',
       groundedInSinglePage: 'Answer grounded in 1 manual page',
-      noManualMatchNotice: 'The loaded ABB manual does not cover this question — please ask a supervisor.',
+      noManualMatchNotice: 'The loaded manuals do not cover this question — please ask a supervisor.',
+      listeningState: 'Listening...',
+      interimLabel: 'Live transcript',
+      answeredByGroq: 'Primary AI timed out — answered by fallback LLM provider.',
     },
     workOrders: {
       title: 'Maintenance Work Orders',
@@ -316,7 +389,7 @@ export const UI_TRANSLATIONS: Record<UILanguage, UIStrings> = {
     accuracy: {
       title: 'Model Accuracy & Validation',
       subtitle: 'Evaluated on held-out test records before deployment',
-      datasetNote: 'Trained with XGBoost on the public AI4I 2020 dataset',
+      datasetNote: 'Evaluated on held-out temporal test data without tuning on the test split',
       precision: 'Precision',
       precisionDesc: 'Of all machines flagged red, {value}% were true failures — keeping false alarms low.',
       recall: 'Recall',
@@ -365,7 +438,42 @@ export const UI_TRANSLATIONS: Record<UILanguage, UIStrings> = {
         process_temp: 'Process temperature (K)',
         air_temp: 'Air temperature (K)',
         type: 'Machine type (L/M/H)',
+        volt: 'Current voltage (V)',
+        rotate: 'Current rotation (rpm)',
+        pressure: 'Current pressure (bar)',
+        vibration: 'Current vibration (mm/s)',
+        volt_mean_24h: 'Voltage 24h mean',
+        volt_std_24h: 'Voltage 24h std',
+        rotate_mean_24h: 'Rotation 24h mean',
+        rotate_std_24h: 'Rotation 24h std',
+        pressure_mean_24h: 'Pressure 24h mean',
+        pressure_std_24h: 'Pressure 24h std',
+        vibration_mean_24h: 'Vibration 24h mean',
+        vibration_std_24h: 'Vibration 24h std',
+        volt_pct_chg: 'Voltage 24h vs 7d (%)',
+        rotate_pct_chg: 'Rotation 24h vs 7d (%)',
+        pressure_pct_chg: 'Pressure 24h vs 7d (%)',
+        vibration_pct_chg: 'Vibration 24h vs 7d (%)',
+        error1_24h: 'Error 1 count (24h)',
+        error2_24h: 'Error 2 count (24h)',
+        error3_24h: 'Error 3 count (24h)',
+        error4_24h: 'Error 4 count (24h)',
+        error5_24h: 'Error 5 count (24h)',
+        days_since_comp1: 'Days since comp1 replaced',
+        days_since_comp2: 'Days since comp2 replaced',
+        days_since_comp3: 'Days since comp3 replaced',
+        days_since_comp4: 'Days since comp4 replaced',
+        age: 'Machine age (years)',
+        model_code: 'Machine model',
       },
+      tabFleetAzure: 'Fleet model (Azure)',
+      tabToolAi4i: 'Machine-tool model (AI4I)',
+      prAuc: 'PR-AUC',
+      prAucDesc: 'Precision-Recall area under curve on the imbalanced test split.',
+      baselineTitle: 'Simple Baseline Comparison',
+      baselineModelLabel: 'Alert when 24h vibration mean is in Train top 10%',
+      timeSplitNote: 'Time-based split (Jan–Jun train, Jul–Aug validation threshold selection, Sep–Dec held-out test) prevents future leakage. In Microsoft Azure PdM, error events frequently precede failures by 24h, making 24h-horizon accuracy higher than noisy live industrial streams.',
+      splitDatesLabel: 'Temporal Split',
     },
     testReading: {
       title: 'Test a New Reading',
@@ -399,13 +507,36 @@ export const UI_TRANSLATIONS: Record<UILanguage, UIStrings> = {
       typeLOption: 'Type L (Low duty)',
       typeMOption: 'Type M (Medium duty)',
       typeHOption: 'Type H (Heavy duty)',
+      tabFleetAzure: 'Fleet model (Azure)',
+      tabToolAi4i: 'Machine-tool sensors (AI4I)',
+      azureSubtitle: 'Score live fleet sensor values in-browser using the exported 250-tree XGBoost model',
+      azureHonestCaption: 'Scored client-side by the exact exported XGBoost trees trained on Azure PdM (27 features); advanced rolling and maintenance fields default to fleet medians.',
+      azureAdvancedToggle: 'Advanced (24h stats, error counts, maintenance & age)',
+      azureResetMedians: 'Reset to Fleet Medians',
+      azureModelLabel: 'Machine Model',
+      azureAgeLabel: 'Machine Age (years)',
+      azureVoltLabel: 'Voltage (V)',
+      azureRotateLabel: 'Rotation Speed (rpm)',
+      azurePressureLabel: 'Pressure (bar)',
+      azureVibrationLabel: 'Vibration (mm/s)',
+      azure24hMeansLabel: '24h Mean Values',
+      azure24hStdsLabel: '24h Std Dev Values',
+      azurePctChgLabel: '24h vs 7-Day % Change',
+      azureErrors24hLabel: 'Error Counts (Last 24h)',
+      azureDaysSinceLabel: 'Days Since Last Component Replacement',
+      azureInvalidError: 'Please enter valid finite numbers for all fields.',
+      azureVoltError: 'Voltage (current and 24h mean) must be between 50 and 350 V.',
+      azureRotateError: 'Rotation speed (current and 24h mean) must be between 50 and 1,000 rpm.',
+      azurePressureError: 'Pressure (current and 24h mean) must be between 20 and 300 bar.',
+      azureVibrationError: 'Vibration (current and 24h mean) must be between 5 and 150 mm/s.',
+      azureRangeError: 'One or more advanced values are outside plausible bounds (std 0–200, %chg -95..500, errors 0–24, days 0–1000, age 0–60).',
     },
   },
   ur: {
     appName: 'فیکٹری مائنڈ AI',
     tagline: 'پیش گوئی۔ رہنمائی۔ خودکاری۔',
     footerNote: 'یہ ڈیمو عوامی ڈیٹا سیٹ اور نمونہ مینٹیننس ریکارڈ استعمال کرتا ہے',
-    sampleRecordsLabel: 'نمونہ مینٹیننس ریکارڈز',
+    sampleRecordsLabel: 'Azure PdM ڈیٹا سیٹ کے مرمت ریکارڈز',
     nav: {
       dashboard: 'ہیلتھ ڈیش بورڈ',
       chat: 'AI ٹیکنیشن چیٹ',
@@ -447,9 +578,23 @@ export const UI_TRANSLATIONS: Record<UILanguage, UIStrings> = {
       askAiButton: 'اس مشین کے بارے میں AI سے پوچھیں',
       createWoButton: 'ورک آرڈر بنائیں',
       closePanel: 'پینل بند کریں',
+      backtestSnapshotLabel: 'بیک ٹیسٹ اسنیپ شاٹ',
+      replayButton: 'آخری 72 گھنٹے چلائیں',
+      stopReplayButton: 'ری پلے روکیں',
+      replayingLabel: 'ری پلے جاری ہے',
+      backtestOutcomeLabel: 'بیک ٹیسٹ نتیجہ',
+      failedWithin24h: '24 گھنٹوں میں خرابی ہوئی',
+      noFailureWithin24h: '24 گھنٹوں میں کوئی خرابی نہیں ہوئی',
+      backtestTruthNote: 'ڈیٹا سیٹ کا حقیقی نتیجہ — صرف جانچ کے لیے دکھایا گیا ہے۔',
+      risk72hTitle: '72 گھنٹوں کا خطرے کا رجحان',
+      sensor72hTitle: '72 گھنٹوں کا سینسر رجحان',
+      ageLabel: 'عمر',
+      modelLabel: 'ماڈل',
+      yearsUnit: 'سال',
       sensorCol: 'سینسر',
       currentCol: 'موجودہ ریڈنگ',
       healthyAvgCol: 'درست اوسط',
+      fleetMedianCol: 'فلیٹ اوسط',
       alertThresholdLabel: 'الرٹ حد',
       tempGapLabel: 'درجہ حرارت فرق',
       sensorAirTemp: 'ہوا کا درجہ حرارت',
@@ -457,12 +602,16 @@ export const UI_TRANSLATIONS: Record<UILanguage, UIStrings> = {
       sensorRpm: 'گردش کی رفتار',
       sensorTorque: 'ٹارک',
       sensorToolWear: 'ٹول کی گھسائی',
+      azureSensorVolt: 'وولٹیج',
+      azureSensorRotate: 'گردش کی رفتار',
+      azureSensorPressure: 'پریشر',
+      azureSensorVibration: 'وائبریشن',
       replacedLabel: 'تبدیل شدہ پرزہ',
       downtimeUnit: 'گھنٹے بندش',
     },
     chat: {
       title: 'AI ٹیکنیشن چیٹ',
-      subtitle: 'اردو، رومن اردو یا انگریزی میں سوال پوچھیں — جواب صرف مینوئل اور ماضی کے ریکارڈ سے دیا جائے گا',
+      subtitle: 'اردو، رومن اردو یا انگریزی میں سوال پوچھیں — جواب ABB موٹر اور پمپ مینوئلز اور Azure ریکارڈ سے دیا جائے گا',
       selectedMachine: 'منتخب مشین',
       allMachines: 'عمومی / کوئی خاص مشین نہیں',
       voiceLangLabel: 'آواز کی زبان',
@@ -483,7 +632,10 @@ export const UI_TRANSLATIONS: Record<UILanguage, UIStrings> = {
       fallbackBanner: 'لائیو AI دستیاب نہیں تھا — یہ جواب صرف ABB مینوئل اور ماضی کے مرمت ریکارڈ سے دیا گیا ہے۔ آپ کسی بھی وقت دوبارہ کوشش کر سکتے ہیں۔',
       groundedInPages: 'جواب مینوئل کے {count} صفحات پر مبنی ہے',
       groundedInSinglePage: 'جواب مینوئل کے 1 صفحے پر مبنی ہے',
-      noManualMatchNotice: 'لوڈ کیے گئے ABB مینوئل میں اس سوال کا جواب موجود نہیں ہے — براہ کرم سپروائزر سے رجوع کریں۔',
+      noManualMatchNotice: 'لوڈ کیے گئے مینوئلز میں اس سوال کا جواب موجود نہیں ہے — براہ کرم سپروائزر سے رجوع کریں۔',
+      listeningState: 'سن رہا ہے...',
+      interimLabel: 'لائیو آواز',
+      answeredByGroq: 'بنیادی AI دستیاب نہیں تھا — متبادل LLM فراہم کنندہ نے جواب دیا۔',
     },
     workOrders: {
       title: 'مینٹیننس ورک آرڈرز',
@@ -569,7 +721,42 @@ export const UI_TRANSLATIONS: Record<UILanguage, UIStrings> = {
         process_temp: 'پروسیس درجہ حرارت (K)',
         air_temp: 'ہوا کا درجہ حرارت (K)',
         type: 'مشین کی قسم (L/M/H)',
+        volt: 'موجودہ وولٹیج (V)',
+        rotate: 'موجودہ رفتار (rpm)',
+        pressure: 'موجودہ پریشر (bar)',
+        vibration: 'موجودہ وائبریشن (mm/s)',
+        volt_mean_24h: 'وولٹیج 24 گھنٹے اوسط',
+        volt_std_24h: 'وولٹیج 24 گھنٹے اتار چڑھاؤ',
+        rotate_mean_24h: 'رفتار 24 گھنٹے اوسط',
+        rotate_std_24h: 'رفتار 24 گھنٹے اتار چڑھاؤ',
+        pressure_mean_24h: 'پریشر 24 گھنٹے اوسط',
+        pressure_std_24h: 'پریشر 24 گھنٹے اتار چڑھاؤ',
+        vibration_mean_24h: 'وائبریشن 24 گھنٹے اوسط',
+        vibration_std_24h: 'وائبریشن 24 گھنٹے اتار چڑھاؤ',
+        volt_pct_chg: 'وولٹیج 24 گھنٹے بمقابلہ 7 دن (%)',
+        rotate_pct_chg: 'رفتار 24 گھنٹے بمقابلہ 7 دن (%)',
+        pressure_pct_chg: 'پریشر 24 گھنٹے بمقابلہ 7 دن (%)',
+        vibration_pct_chg: 'وائبریشن 24 گھنٹے بمقابلہ 7 دن (%)',
+        error1_24h: 'ایرر 1 تعداد (24 گھنٹے)',
+        error2_24h: 'ایرر 2 تعداد (24 گھنٹے)',
+        error3_24h: 'ایرر 3 تعداد (24 گھنٹے)',
+        error4_24h: 'ایرر 4 تعداد (24 گھنٹے)',
+        error5_24h: 'ایرر 5 تعداد (24 گھنٹے)',
+        days_since_comp1: 'پرزہ 1 تبدیلی کے دن',
+        days_since_comp2: 'پرزہ 2 تبدیلی کے دن',
+        days_since_comp3: 'پرزہ 3 تبدیلی کے دن',
+        days_since_comp4: 'پرزہ 4 تبدیلی کے دن',
+        age: 'مشین کی عمر (سال)',
+        model_code: 'مشین ماڈل',
       },
+      tabFleetAzure: 'فلیٹ ماڈل (Azure)',
+      tabToolAi4i: 'مشین ٹول ماڈل (AI4I)',
+      prAuc: 'PR-AUC',
+      prAucDesc: 'غیر متوازن ٹیسٹ ڈیٹا پر پریسیژن-ریکال اسکور۔',
+      baselineTitle: 'سادہ بیس لائن موازنہ',
+      baselineModelLabel: 'جب 24 گھنٹے وائبریشن اوسط ٹاپ 10% میں ہو تو الرٹ',
+      timeSplitNote: 'وقت کی بنیاد پر تقسیم (جنوری-جون تربیت، جولائی-اگست توثیق، ستمبر-دسمبر ٹیسٹ) مستقبل کے ڈیٹا لیکیج کو روکتی ہے۔ Azure PdM ڈیٹا سیٹ میں ایرر اکثر خرابی سے 24 گھنٹے پہلے آتے ہیں، اس لیے 24 گھنٹے کی درستگی حقیقی فیکٹری سے زیادہ ہے۔',
+      splitDatesLabel: 'وقتی تقسیم',
     },
     testReading: {
       title: 'نئی ریڈنگ ٹیسٹ کریں',
@@ -603,6 +790,29 @@ export const UI_TRANSLATIONS: Record<UILanguage, UIStrings> = {
       typeLOption: 'قسم L (ہلکا لوڈ)',
       typeMOption: 'قسم M (درمیانہ لوڈ)',
       typeHOption: 'قسم H (بھاری لوڈ)',
+      tabFleetAzure: 'فلیٹ ماڈل (Azure)',
+      tabToolAi4i: 'مشین ٹول سینسرز (AI4I)',
+      azureSubtitle: 'ایکسپورٹ شدہ 250-ٹری XGBoost ماڈل کے ذریعے براؤزر میں فلیٹ سینسرز کی فوری جانچ کریں',
+      azureHonestCaption: 'یہ اسکورنگ براہ راست براؤزر میں Azure PdM پر تربیت یافتہ 27-فیچر XGBoost درختوں سے ہوتی ہے؛ جدید خانے فلیٹ اوسط سے پہلے سے پُر ہیں۔',
+      azureAdvancedToggle: 'تفصیلی خانے (24 گھنٹے اوسط، ایررز، مرمت کے دن، عمر)',
+      azureResetMedians: 'فلیٹ اوسط پر ری سیٹ کریں',
+      azureModelLabel: 'مشین ماڈل',
+      azureAgeLabel: 'مشین کی عمر (سال)',
+      azureVoltLabel: 'وولٹیج (V)',
+      azureRotateLabel: 'گردش کی رفتار (rpm)',
+      azurePressureLabel: 'پریشر (bar)',
+      azureVibrationLabel: 'وائبریشن (mm/s)',
+      azure24hMeansLabel: '24 گھنٹے کی اوسط اقدار',
+      azure24hStdsLabel: '24 گھنٹے کا اتار چڑھاؤ (Std)',
+      azurePctChgLabel: '24 گھنٹے بمقابلہ 7 دن فیصد تبدیلی',
+      azureErrors24hLabel: 'آخری 24 گھنٹوں کے ایررز',
+      azureDaysSinceLabel: 'آخری پرزہ تبدیلی کے دن',
+      azureInvalidError: 'براہ کرم تمام خانوں میں درست اعداد درج کریں۔',
+      azureVoltError: 'وولٹیج 50 سے 350 V کے درمیان ہونا چاہیے۔',
+      azureRotateError: 'گردش کی رفتار 50 سے 1,000 rpm کے درمیان ہونی چاہیے۔',
+      azurePressureError: 'پریشر 20 سے 300 bar کے درمیان ہونا چاہیے۔',
+      azureVibrationError: 'وائبریشن 5 سے 150 mm/s کے درمیان ہونی چاہیے۔',
+      azureRangeError: 'ایک یا زیادہ تفصیلی اقدار مقررہ حدود سے باہر ہیں۔',
     },
   },
 };
@@ -615,10 +825,79 @@ const SENSOR_NAME_URDU_MAP: Record<string, string> = {
   'tool wear': 'ٹول کی گھسائی',
   'temperature gap': 'درجہ حرارت کا فرق',
   'power draw': 'پاور لوڈ',
+  voltage: 'وولٹیج',
+  pressure: 'پریشر',
+  vibration: 'وائبریشن',
 };
 
 export function translateMachineReason(reason: string, lang: UILanguage): string {
   if (lang !== 'ur') return reason;
+
+  // Azure pattern: "<Sensor> up/down N% over the last 24 hours vs the previous week"
+  const trendMatch = reason.match(
+    /^(Voltage|Rotation speed|Pressure|Vibration) (up|down) (\d+(?:\.\d+)?)% over the last 24 hours vs the previous week$/i
+  );
+  if (trendMatch) {
+    const sensorUr = SENSOR_NAME_URDU_MAP[trendMatch[1].toLowerCase()];
+    const dirUr = trendMatch[2].toLowerCase() === 'up' ? 'زیادہ' : 'کم';
+    if (sensorUr) {
+      return `پچھلے ہفتے کے مقابلے میں آخری 24 گھنٹوں میں ${sensorUr} ${trendMatch[3]}% ${dirUr}`;
+    }
+  }
+
+  // Azure pattern: "N errorK event(s) in the last 24 hours"
+  const errMatch = reason.match(/^(\d+) (error\d+) events? in the last 24 hours$/i);
+  if (errMatch) {
+    return `آخری 24 گھنٹوں میں ${errMatch[2]} کے ${errMatch[1]} واقعات درج ہوئے`;
+  }
+
+  // Azure pattern: "Component K last replaced N day(s) ago"
+  const compMatch = reason.match(/^Component (\d+) last replaced (\d+) days? ago$/i);
+  if (compMatch) {
+    return `پرزہ ${compMatch[1]} آخری بار ${compMatch[2]} دن پہلے تبدیل ہوا`;
+  }
+
+  // Azure pattern: "<Sensor> 24h average is X (24h std Y)"
+  const avgMatch = reason.match(
+    /^(Voltage|Rotation speed|Pressure|Vibration) 24h average is ([\d.]+) \(24h std ([\d.]+)\)$/i
+  );
+  if (avgMatch) {
+    const sensorUr = SENSOR_NAME_URDU_MAP[avgMatch[1].toLowerCase()];
+    if (sensorUr) {
+      return `${sensorUr} کی 24 گھنٹے اوسط ${avgMatch[2]} ہے (اتار چڑھاؤ ${avgMatch[3]})`;
+    }
+  }
+
+  // Azure pattern: "<Sensor> N% above/below fleet median (X)"
+  const medMatch = reason.match(
+    /^(Voltage|Rotation speed|Pressure|Vibration) (\d+(?:\.\d+)?)% (above|below) fleet median \(([\d.]+)\)$/i
+  );
+  if (medMatch) {
+    const sensorUr = SENSOR_NAME_URDU_MAP[medMatch[1].toLowerCase()];
+    const dirUr = medMatch[3].toLowerCase() === 'above' ? 'زیادہ' : 'کم';
+    if (sensorUr) {
+      return `${sensorUr} فلیٹ اوسط (${medMatch[4]}) سے ${medMatch[2]}% ${dirUr} ہے`;
+    }
+  }
+
+  if (reason === '0 errors in last 24h; operating near 7-day baseline') {
+    return 'آخری 24 گھنٹوں میں کوئی ایرر نہیں؛ مشین 7 دن کے معمول کے مطابق چل رہی ہے';
+  }
+  if (reason === 'All 4 sensors within normal 7-day baseline; 0 errors in last 24 hours') {
+    return 'تمام 4 سینسرز 7 دن کے معمول کے اندر ہیں؛ آخری 24 گھنٹوں میں کوئی ایرر نہیں';
+  }
+  if (reason === 'All 4 sensors are near fleet medians with 0 errors in the last 24 hours') {
+    return 'تمام 4 سینسرز فلیٹ اوسط کے قریب ہیں اور آخری 24 گھنٹوں میں کوئی ایرر نہیں';
+  }
+
+  const ageMatch = reason.match(/^Machine age is (\d+) years$/i);
+  if (ageMatch) {
+    return `مشین کی عمر ${ageMatch[1]} سال ہے`;
+  }
+  const gradeMatch = reason.match(/^Machine grade (model\d+)$/i);
+  if (gradeMatch) {
+    return `مشین کی قسم ${gradeMatch[1]} ہے`;
+  }
 
   // Pattern 1: "<Sensor name> N% above/below normal"
   const pctMatch = reason.match(

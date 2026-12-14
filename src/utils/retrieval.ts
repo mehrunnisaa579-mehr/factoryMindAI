@@ -1,9 +1,28 @@
 import type {
   HistoryRecord,
+  ManualKind,
   ManualPage,
   QueryLanguage,
   RetrievedPage,
 } from '../types/factory';
+
+export function mergeManuals(
+  abbPages: ManualPage[],
+  pumpPages: ManualPage[]
+): ManualPage[] {
+  return [
+    ...abbPages.map((p) => ({
+      ...p,
+      manual: 'abb' as ManualKind,
+      manualLabel: 'ABB motor manual',
+    })),
+    ...pumpPages.map((p) => ({
+      ...p,
+      manual: 'pump' as ManualKind,
+      manualLabel: 'Pump manual',
+    })),
+  ];
+}
 
 const STOP_WORDS = new Set([
   'the', 'a', 'an', 'and', 'or', 'is', 'are', 'was', 'were', 'be', 'been',
@@ -88,19 +107,34 @@ export const KEYWORD_SYNONYMS: Record<string, string[]> = {
   airflow: ['airflow', 'air flow', 'ventilation', 'fan', 'openings'],
   cooling: ['cooling', 'airflow', 'air flow', 'ventilation', 'fan'],
   ventilation: ['ventilation', 'airflow', 'openings', 'dirt', 'vent'],
+  // Pump / pressure / fluid terms (for merged Series e-82 pump manual)
+  pump: ['pump', 'centrifugal', 'impeller', 'volute', 'suction', 'discharge'],
+  pani: ['liquid', 'fluid', 'water', 'flow', 'delivers', 'priming', 'suction'],
+  paani: ['liquid', 'fluid', 'water', 'flow', 'delivers', 'priming', 'suction'],
+  cavitation: ['cavitation', 'npsh', 'suction', 'noise', 'vibrations', 'vaporization'],
+  priming: ['priming', 'prime', 'air bubbles', 'suction', 'liquid', 'vent'],
+  suction: ['suction', 'npsh', 'priming', 'cavitation', 'discharge'],
+  seal: ['mechanical seal', 'seal', 'leaking', 'leak', 'insert'],
+  mechanical: ['mechanical seal', 'mechanical', 'seal'],
+  leaking: ['leaking', 'leak', 'mechanical seal', 'delivery pipe'],
   // Urdu script keywords
   'گرم': ['overheat', 'overheats', 'overheating', 'hot', 'temperature', 'thermal', 'heat'],
   'آواز': ['noise', 'noisy', 'scraping', 'humming', 'sound'],
   'شور': ['noise', 'noisy', 'scraping'],
   'ٹھنڈی': ['cool', 'cooling', 'airflow', 'fan', 'ventilation'],
   'بیرنگ': ['bearing', 'bearings', 'roller', 'ball'],
-  'دباؤ': ['pressure', 'hydraulic', 'pneumatic', 'pump'],
-  'کمپن': ['vibrate', 'vibrates', 'vibration', 'misaligned'],
+  'دباؤ': ['pressure', 'minimum pressure', 'pressure switch', 'discharge', 'suction'],
+  'کمپن': ['vibrate', 'vibrates', 'vibration', 'vibrations', 'misaligned'],
   'تیل': ['oil', 'grease', 'lubricant', 'lubrication'],
   'گریس': ['grease', 'lubricant', 'lubricants', 'lubrication', 'regreasing'],
-  'لیک': ['leak', 'seal', 'seals'],
-  'بند': ['stop', 'stall', 'dies', 'blocked', 'openings'],
+  'لیک': ['leaking', 'leak', 'mechanical seal', 'seal', 'seals'],
+  'بند': ['stop', 'stall', 'dies', 'blocked', 'openings', 'clogged'],
   'موٹر': ['motor', 'stator', 'rotor', 'winding', 'shaft'],
+  'پمپ': ['pump', 'centrifugal', 'impeller', 'suction', 'discharge'],
+  'پانی': ['liquid', 'fluid', 'flow', 'delivers', 'priming', 'suction'],
+  'مائع': ['liquid', 'flow', 'delivers', 'priming', 'suction'],
+  'سیل': ['mechanical seal', 'seal', 'leaking', 'leak'],
+  'مکینیکل': ['mechanical seal', 'mechanical'],
   'پنکھا': ['fan', 'airflow', 'cooling', 'ventilation'],
   'بجلی': ['disconnect', 'voltage', 'power', 'supply', 'fuse'],
   'ہوا': ['air', 'airflow', 'ventilation', 'cooling', 'fan'],
@@ -132,6 +166,13 @@ const MULTI_WORD_PHRASES: Array<{ phrase: string; bonus: number; triggers?: stri
   { phrase: 'overload trips', bonus: 5.0, triggers: ['overload', 'trips', 'trip'] },
   { phrase: 'blown fuses', bonus: 5.0, triggers: ['fuse', 'fuses', 'blown'] },
   { phrase: 'outer casing', bonus: 4.0, triggers: ['casing', 'outer', 'hot'] },
+  { phrase: 'mechanical seal is leaking', bonus: 7.0, triggers: ['mechanical seal', 'seal', 'leaking', 'leak'] },
+  { phrase: 'mechanical seal', bonus: 5.5, triggers: ['mechanical seal', 'seal', 'leaking', 'leak'] },
+  { phrase: 'too little or no liquid', bonus: 6.5, triggers: ['liquid', 'flow', 'delivers', 'cavitation', 'priming'] },
+  { phrase: 'minimum pressure', bonus: 6.0, triggers: ['pressure', 'minimum pressure', 'liquid'] },
+  { phrase: 'pressure switch', bonus: 5.5, triggers: ['pressure', 'pressure switch'] },
+  { phrase: 'prime the pump', bonus: 5.5, triggers: ['priming', 'prime', 'air bubbles'] },
+  { phrase: 'excessive noise and/or vibrations', bonus: 5.5, triggers: ['cavitation', 'noise', 'vibrations'] },
 ];
 
 const ROMAN_URDU_MARKERS = new Set([
@@ -141,6 +182,7 @@ const ROMAN_URDU_MARKERS = new Set([
   'kharab', 'chal', 'chalta', 'chalti', 'ruk', 'pankha', 'bijli', 'kampan',
   'dabao', 'zyada', 'kam', 'mein', 'se', 'ki', 'ka', 'ke', 'hawa', 'rasta',
   'nami', 'hidayat', 'lockout', 'konsi', 'kitni', 'dair', 'pehle', 'shuru',
+  'pani', 'paani', 'pump', 'leak',
 ]);
 
 export function detectQueryLanguage(query: string): QueryLanguage {
@@ -234,6 +276,7 @@ function buildSnippet(text: string, matchedKeywords: string[]): string {
 
 const GENERIC_SINGLE_TERMS = new Set([
   'motor', 'stator', 'rotor', 'winding', 'shaft', 'power', 'voltage', 'current',
+  'pump', 'liquid', 'mechanical',
 ]);
 
 export function searchManual(
@@ -292,11 +335,13 @@ export function searchManual(
     const matchedKeywords = new Set<string>();
     let bm25Score = 0;
     let matchedConcepts = 0;
+    let specificMatchedConcepts = 0;
     let hasSpecificMatch = false;
 
     for (const group of groups) {
       let bestTermScore = 0;
       let groupMatched = false;
+      let groupSpecificMatched = false;
 
       for (const term of group.terms) {
         const escaped = term.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
@@ -309,6 +354,7 @@ export function searchManual(
         matchedKeywords.add(term);
         if (!GENERIC_SINGLE_TERMS.has(term)) {
           hasSpecificMatch = true;
+          groupSpecificMatched = true;
         }
 
         const tf = matches.length;
@@ -323,6 +369,9 @@ export function searchManual(
 
       if (groupMatched) {
         matchedConcepts += 1;
+        if (groupSpecificMatched && !GENERIC_SINGLE_TERMS.has(group.sourceToken)) {
+          specificMatchedConcepts += 1;
+        }
         bm25Score += bestTermScore;
       }
     }
@@ -351,16 +400,24 @@ export function searchManual(
     // Minimum-confidence cutoff to reject weak/accidental out-of-scope hits:
     // - Must have at least one non-generic term or phrase hit
     // - For multi-concept queries (>= 3 concepts), require >= 2 matched concepts or a strong phrase hit
+    // - For longer queries (>= 4 concepts), require at least ~45% non-generic concept coverage
     // - Score must clear MIN_SCORE
     const MIN_SCORE = 3.2;
     const minConceptsNeeded = groups.length >= 3 ? 2 : 1;
+    const minSpecificCoverage = groups.length >= 4 ? Math.ceil(groups.length * 0.45) : 1;
     if (
       !hasSpecificMatch ||
       (matchedConcepts < minConceptsNeeded && phraseScore === 0) ||
+      (specificMatchedConcepts < minSpecificCoverage && phraseScore === 0) ||
       totalScore < MIN_SCORE
     ) {
       continue;
     }
+
+    const manualKind: ManualKind = page.manual ?? 'abb';
+    const manualLabel =
+      page.manualLabel ??
+      (manualKind === 'pump' ? 'Pump manual' : 'ABB motor manual');
 
     const matchedArr = Array.from(matchedKeywords);
     scored.push({
@@ -369,6 +426,9 @@ export function searchManual(
       score: Number(totalScore.toFixed(2)),
       matchedKeywords: matchedArr,
       snippet: buildSnippet(page.text, matchedArr),
+      manual: manualKind,
+      manualLabel,
+      citation: `${manualLabel}, p.${page.page}`,
     });
   }
 
@@ -398,7 +458,7 @@ export function searchHistory(
       if (mentionedIds.has(record.machine_id.toUpperCase())) {
         score += 10;
       }
-      const haystack = `${record.error_code} ${record.symptom} ${record.component_replaced} ${record.fix_notes}`.toLowerCase();
+      const haystack = `${record.error_code} ${record.symptom} ${record.symptom_roman_urdu ?? ''} ${record.component_replaced ?? ''} ${record.fix_notes}`.toLowerCase();
       for (const kw of keywords) {
         if (kw === 'motor') continue; // too generic across all history records
         const escaped = kw.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
@@ -416,7 +476,7 @@ export function searchHistory(
 }
 
 export function extractCitedPages(text: string): number[] {
-  const matches = text.matchAll(/(?:Manual,?\s*page|Manual\s*p\.?|page|صفحہ)\s*(\d+)/gi);
+  const matches = text.matchAll(/(?:ABB\s+motor\s+manual,?\s*p\.?|Pump\s+manual,?\s*p\.?|Manual,?\s*page|Manual\s*p\.?|page|صفحہ)\s*(\d+)/gi);
   const pages = new Set<number>();
   for (const m of matches) {
     const num = Number(m[1]);

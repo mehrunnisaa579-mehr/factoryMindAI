@@ -158,6 +158,60 @@
     "question": "What amperage and shielding gas should I use for TIG welding stainless steel?",
     "expected_pages": [],
     "out_of_scope": true
+  },
+  {
+    "id": "PUMP-EN-1",
+    "language": "english",
+    "topic": "pump cavitation & low flow",
+    "question": "Pump runs but delivers too little liquid or has cavitation",
+    "expected_pages": [32, 22],
+    "expected_manual": "pump",
+    "out_of_scope": false
+  },
+  {
+    "id": "PUMP-EN-2",
+    "language": "english",
+    "topic": "pump mechanical seal leak",
+    "question": "Mechanical seal is leaking on the centrifugal pump",
+    "expected_pages": [33, 34, 25],
+    "expected_manual": "pump",
+    "out_of_scope": false
+  },
+  {
+    "id": "PUMP-RU-1",
+    "language": "roman_urdu",
+    "topic": "pump cavitation & low flow",
+    "question": "pump chal raha hai par pani kam aa raha hai aur cavitation ki awaaz hai",
+    "expected_pages": [32, 22],
+    "expected_manual": "pump",
+    "out_of_scope": false
+  },
+  {
+    "id": "PUMP-RU-2",
+    "language": "roman_urdu",
+    "topic": "pump seal leak & priming",
+    "question": "pump ki mechanical seal leak ho rahi hai aur priming ka masla hai",
+    "expected_pages": [33, 32, 21],
+    "expected_manual": "pump",
+    "out_of_scope": false
+  },
+  {
+    "id": "PUMP-UR-1",
+    "language": "urdu_script",
+    "topic": "pump low pressure & flow",
+    "question": "پمپ میں پانی کا دباؤ کم ہے اور مائع کم آ رہا ہے",
+    "expected_pages": [31, 32, 33],
+    "expected_manual": "pump",
+    "out_of_scope": false
+  },
+  {
+    "id": "PUMP-UR-2",
+    "language": "urdu_script",
+    "topic": "pump mechanical seal leak",
+    "question": "پمپ کی مکینیکل سیل لیک ہو رہی ہے",
+    "expected_pages": [33, 34],
+    "expected_manual": "pump",
+    "out_of_scope": false
   }
 ]
 
