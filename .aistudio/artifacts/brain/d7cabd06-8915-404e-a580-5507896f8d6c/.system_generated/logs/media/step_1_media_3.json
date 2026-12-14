@@ -1,0 +1,1645 @@
+[
+ {
+  "risk": 0.1,
+  "status": "green",
+  "reasons": [
+   "Temperature gap 9% above normal"
+  ],
+  "readings": {
+   "air_temp": 298.2,
+   "process_temp": 309.1,
+   "rpm": 1569.0,
+   "torque": 35.2,
+   "tool_wear": 199.0
+  },
+  "type": "L",
+  "id": "M-001"
+ },
+ {
+  "risk": 2.4,
+  "status": "green",
+  "reasons": [
+   "Rotation speed 13% below normal"
+  ],
+  "readings": {
+   "air_temp": 300.3,
+   "process_temp": 309.3,
+   "rpm": 1345.0,
+   "torque": 53.5,
+   "tool_wear": 192.0
+  },
+  "type": "L",
+  "id": "M-002"
+ },
+ {
+  "risk": 0.1,
+  "status": "green",
+  "reasons": [
+   "Air temperature 0% below normal",
+   "Temperature gap 1% above normal"
+  ],
+  "readings": {
+   "air_temp": 298.8,
+   "process_temp": 308.9,
+   "rpm": 1466.0,
+   "torque": 44.1,
+   "tool_wear": 184.0
+  },
+  "type": "H",
+  "id": "M-003"
+ },
+ {
+  "risk": 0.0,
+  "status": "green",
+  "reasons": [
+   "Process temperature 1% below normal",
+   "Air temperature 1% below normal"
+  ],
+  "readings": {
+   "air_temp": 297.0,
+   "process_temp": 307.7,
+   "rpm": 1498.0,
+   "torque": 47.1,
+   "tool_wear": 199.0
+  },
+  "type": "M",
+  "id": "M-004"
+ },
+ {
+  "risk": 0.1,
+  "status": "green",
+  "reasons": [
+   "Air temperature 0% below normal"
+  ],
+  "readings": {
+   "air_temp": 299.7,
+   "process_temp": 310.3,
+   "rpm": 1495.0,
+   "torque": 43.1,
+   "tool_wear": 101.0
+  },
+  "type": "L",
+  "id": "M-005"
+ },
+ {
+  "risk": 50.0,
+  "status": "yellow",
+  "reasons": [
+   "Tool wear 92% above normal",
+   "Torque 47% above normal"
+  ],
+  "readings": {
+   "air_temp": 300.7,
+   "process_temp": 310.8,
+   "rpm": 1296.0,
+   "torque": 58.2,
+   "tool_wear": 204.0
+  },
+  "type": "H",
+  "id": "M-006"
+ },
+ {
+  "risk": 0.0,
+  "status": "green",
+  "reasons": [
+   "Rotation speed 11% below normal"
+  ],
+  "readings": {
+   "air_temp": 296.3,
+   "process_temp": 307.3,
+   "rpm": 1368.0,
+   "torque": 49.5,
+   "tool_wear": 10.0
+  },
+  "type": "M",
+  "id": "M-007"
+ },
+ {
+  "risk": 0.1,
+  "status": "green",
+  "reasons": [
+   "Process temperature 1% below normal"
+  ],
+  "readings": {
+   "air_temp": 297.1,
+   "process_temp": 307.9,
+   "rpm": 1662.0,
+   "torque": 26.9,
+   "tool_wear": 183.0
+  },
+  "type": "M",
+  "id": "M-008"
+ },
+ {
+  "risk": 0.0,
+  "status": "green",
+  "reasons": [
+   "Air temperature 1% above normal"
+  ],
+  "readings": {
+   "air_temp": 302.1,
+   "process_temp": 311.3,
+   "rpm": 1477.0,
+   "torque": 43.6,
+   "tool_wear": 196.0
+  },
+  "type": "L",
+  "id": "M-009"
+ },
+ {
+  "risk": 0.1,
+  "status": "green",
+  "reasons": [
+   "Air temperature 0% below normal"
+  ],
+  "readings": {
+   "air_temp": 299.3,
+   "process_temp": 309.1,
+   "rpm": 1388.0,
+   "torque": 45.5,
+   "tool_wear": 123.0
+  },
+  "type": "L",
+  "id": "M-010"
+ },
+ {
+  "risk": 0.4,
+  "status": "green",
+  "reasons": [
+   "Torque 35% above normal"
+  ],
+  "readings": {
+   "air_temp": 300.6,
+   "process_temp": 309.6,
+   "rpm": 1426.0,
+   "torque": 53.6,
+   "tool_wear": 66.0
+  },
+  "type": "L",
+  "id": "M-011"
+ },
+ {
+  "risk": 0.0,
+  "status": "green",
+  "reasons": [
+   "Process temperature 0% below normal"
+  ],
+  "readings": {
+   "air_temp": 297.4,
+   "process_temp": 308.6,
+   "rpm": 1657.0,
+   "torque": 33.1,
+   "tool_wear": 156.0
+  },
+  "type": "M",
+  "id": "M-012"
+ },
+ {
+  "risk": 0.1,
+  "status": "green",
+  "reasons": [
+   "Air temperature 0% below normal"
+  ],
+  "readings": {
+   "air_temp": 299.1,
+   "process_temp": 308.9,
+   "rpm": 1445.0,
+   "torque": 43.4,
+   "tool_wear": 197.0
+  },
+  "type": "L",
+  "id": "M-013"
+ },
+ {
+  "risk": 0.0,
+  "status": "green",
+  "reasons": [
+   "Temperature gap 4% above normal"
+  ],
+  "readings": {
+   "air_temp": 298.4,
+   "process_temp": 308.8,
+   "rpm": 1458.0,
+   "torque": 40.1,
+   "tool_wear": 111.0
+  },
+  "type": "L",
+  "id": "M-014"
+ },
+ {
+  "risk": 0.0,
+  "status": "green",
+  "reasons": [
+   "Torque 23% below normal"
+  ],
+  "readings": {
+   "air_temp": 300.7,
+   "process_temp": 309.5,
+   "rpm": 1667.0,
+   "torque": 30.5,
+   "tool_wear": 29.0
+  },
+  "type": "H",
+  "id": "M-015"
+ },
+ {
+  "risk": 0.0,
+  "status": "green",
+  "reasons": [
+   "Process temperature 1% below normal",
+   "Air temperature 1% below normal"
+  ],
+  "readings": {
+   "air_temp": 296.9,
+   "process_temp": 307.6,
+   "rpm": 1685.0,
+   "torque": 32.0,
+   "tool_wear": 10.0
+  },
+  "type": "M",
+  "id": "M-016"
+ },
+ {
+  "risk": 0.0,
+  "status": "green",
+  "reasons": [
+   "Temperature gap 6% below normal"
+  ],
+  "readings": {
+   "air_temp": 300.1,
+   "process_temp": 309.5,
+   "rpm": 1557.0,
+   "torque": 40.6,
+   "tool_wear": 59.0
+  },
+  "type": "L",
+  "id": "M-017"
+ },
+ {
+  "risk": 0.0,
+  "status": "green",
+  "reasons": [
+   "Process temperature 0% above normal"
+  ],
+  "readings": {
+   "air_temp": 300.9,
+   "process_temp": 310.7,
+   "rpm": 1740.0,
+   "torque": 25.3,
+   "tool_wear": 164.0
+  },
+  "type": "L",
+  "id": "M-018"
+ },
+ {
+  "risk": 0.0,
+  "status": "green",
+  "reasons": [
+   "Temperature gap 6% above normal"
+  ],
+  "readings": {
+   "air_temp": 295.6,
+   "process_temp": 306.2,
+   "rpm": 1428.0,
+   "torque": 44.5,
+   "tool_wear": 51.0
+  },
+  "type": "L",
+  "id": "M-019"
+ },
+ {
+  "risk": 64.2,
+  "status": "yellow",
+  "reasons": [
+   "Tool wear 95% above normal"
+  ],
+  "readings": {
+   "air_temp": 299.3,
+   "process_temp": 309.2,
+   "rpm": 2280.0,
+   "torque": 15.4,
+   "tool_wear": 207.0
+  },
+  "type": "L",
+  "id": "M-020"
+ },
+ {
+  "risk": 99.1,
+  "status": "red",
+  "reasons": [
+   "Tool wear 91% above normal",
+   "Rotation speed 11% below normal"
+  ],
+  "readings": {
+   "air_temp": 297.7,
+   "process_temp": 308.5,
+   "rpm": 1373.0,
+   "torque": 56.7,
+   "tool_wear": 203.0
+  },
+  "type": "L",
+  "id": "M-021"
+ },
+ {
+  "risk": 1.3,
+  "status": "green",
+  "reasons": [
+   "Tool wear 108% above normal"
+  ],
+  "readings": {
+   "air_temp": 300.5,
+   "process_temp": 309.3,
+   "rpm": 1528.0,
+   "torque": 37.0,
+   "tool_wear": 221.0
+  },
+  "type": "L",
+  "id": "M-022"
+ },
+ {
+  "risk": 0.1,
+  "status": "green",
+  "reasons": [
+   "Rotation speed 13% below normal",
+   "Air temperature 1% above normal"
+  ],
+  "readings": {
+   "air_temp": 303.7,
+   "process_temp": 312.7,
+   "rpm": 1335.0,
+   "torque": 51.1,
+   "tool_wear": 161.0
+  },
+  "type": "L",
+  "id": "M-023"
+ },
+ {
+  "risk": 0.0,
+  "status": "green",
+  "reasons": [
+   "Temperature gap 5% below normal"
+  ],
+  "readings": {
+   "air_temp": 298.2,
+   "process_temp": 307.7,
+   "rpm": 1459.0,
+   "torque": 44.5,
+   "tool_wear": 89.0
+  },
+  "type": "L",
+  "id": "M-024"
+ },
+ {
+  "risk": 76.8,
+  "status": "yellow",
+  "reasons": [
+   "Tool wear 96% above normal",
+   "Process temperature 0% above normal"
+  ],
+  "readings": {
+   "air_temp": 301.9,
+   "process_temp": 310.9,
+   "rpm": 1573.0,
+   "torque": 38.9,
+   "tool_wear": 209.0
+  },
+  "type": "M",
+  "id": "M-025"
+ },
+ {
+  "risk": 0.0,
+  "status": "green",
+  "reasons": [
+   "Air temperature 0% below normal"
+  ],
+  "readings": {
+   "air_temp": 298.8,
+   "process_temp": 308.6,
+   "rpm": 1631.0,
+   "torque": 32.4,
+   "tool_wear": 38.0
+  },
+  "type": "L",
+  "id": "M-026"
+ },
+ {
+  "risk": 0.0,
+  "status": "green",
+  "reasons": [
+   "Air temperature 1% above normal"
+  ],
+  "readings": {
+   "air_temp": 302.4,
+   "process_temp": 311.4,
+   "rpm": 1508.0,
+   "torque": 41.2,
+   "tool_wear": 60.0
+  },
+  "type": "M",
+  "id": "M-027"
+ },
+ {
+  "risk": 0.0,
+  "status": "green",
+  "reasons": [
+   "Rotation speed 12% below normal"
+  ],
+  "readings": {
+   "air_temp": 298.9,
+   "process_temp": 308.7,
+   "rpm": 1356.0,
+   "torque": 50.7,
+   "tool_wear": 185.0
+  },
+  "type": "L",
+  "id": "M-028"
+ },
+ {
+  "risk": 0.0,
+  "status": "green",
+  "reasons": [
+   "Temperature gap 5% above normal"
+  ],
+  "readings": {
+   "air_temp": 295.7,
+   "process_temp": 306.2,
+   "rpm": 1458.0,
+   "torque": 49.8,
+   "tool_wear": 151.0
+  },
+  "type": "H",
+  "id": "M-029"
+ },
+ {
+  "risk": 0.0,
+  "status": "green",
+  "reasons": [
+   "Process temperature 1% below normal"
+  ],
+  "readings": {
+   "air_temp": 297.3,
+   "process_temp": 308.2,
+   "rpm": 1754.0,
+   "torque": 29.4,
+   "tool_wear": 123.0
+  },
+  "type": "L",
+  "id": "M-030"
+ },
+ {
+  "risk": 0.1,
+  "status": "green",
+  "reasons": [
+   "Torque 39% above normal"
+  ],
+  "readings": {
+   "air_temp": 299.0,
+   "process_temp": 308.8,
+   "rpm": 1405.0,
+   "torque": 55.2,
+   "tool_wear": 103.0
+  },
+  "type": "L",
+  "id": "M-031"
+ },
+ {
+  "risk": 0.4,
+  "status": "green",
+  "reasons": [
+   "Torque 21% above normal",
+   "Air temperature 0% below normal"
+  ],
+  "readings": {
+   "air_temp": 298.6,
+   "process_temp": 310.1,
+   "rpm": 1444.0,
+   "torque": 48.1,
+   "tool_wear": 39.0
+  },
+  "type": "M",
+  "id": "M-032"
+ },
+ {
+  "risk": 0.5,
+  "status": "green",
+  "reasons": [
+   "Temperature gap 21% below normal",
+   "Process temperature 0% below normal"
+  ],
+  "readings": {
+   "air_temp": 302.0,
+   "process_temp": 309.9,
+   "rpm": 1388.0,
+   "torque": 51.4,
+   "tool_wear": 183.0
+  },
+  "type": "L",
+  "id": "M-033"
+ },
+ {
+  "risk": 0.1,
+  "status": "green",
+  "reasons": [
+   "Air temperature 0% below normal"
+  ],
+  "readings": {
+   "air_temp": 299.1,
+   "process_temp": 308.5,
+   "rpm": 1689.0,
+   "torque": 32.1,
+   "tool_wear": 192.0
+  },
+  "type": "L",
+  "id": "M-034"
+ },
+ {
+  "risk": 0.2,
+  "status": "green",
+  "reasons": [
+   "Torque 23% below normal",
+   "Power draw 19% below normal"
+  ],
+  "readings": {
+   "air_temp": 299.2,
+   "process_temp": 309.0,
+   "rpm": 1597.0,
+   "torque": 30.3,
+   "tool_wear": 115.0
+  },
+  "type": "M",
+  "id": "M-035"
+ },
+ {
+  "risk": 0.0,
+  "status": "green",
+  "reasons": [
+   "Torque 23% below normal"
+  ],
+  "readings": {
+   "air_temp": 298.1,
+   "process_temp": 308.7,
+   "rpm": 1691.0,
+   "torque": 30.3,
+   "tool_wear": 49.0
+  },
+  "type": "L",
+  "id": "M-036"
+ },
+ {
+  "risk": 0.1,
+  "status": "green",
+  "reasons": [
+   "Air temperature 0% above normal"
+  ],
+  "readings": {
+   "air_temp": 300.6,
+   "process_temp": 310.4,
+   "rpm": 1494.0,
+   "torque": 47.3,
+   "tool_wear": 118.0
+  },
+  "type": "L",
+  "id": "M-037"
+ },
+ {
+  "risk": 0.1,
+  "status": "green",
+  "reasons": [
+   "Air temperature 0% below normal",
+   "Temperature gap 6% below normal"
+  ],
+  "readings": {
+   "air_temp": 299.1,
+   "process_temp": 308.5,
+   "rpm": 1592.0,
+   "torque": 34.2,
+   "tool_wear": 153.0
+  },
+  "type": "M",
+  "id": "M-038"
+ },
+ {
+  "risk": 32.9,
+  "status": "yellow",
+  "reasons": [
+   "Tool wear 107% above normal",
+   "Process temperature 0% above normal"
+  ],
+  "readings": {
+   "air_temp": 302.0,
+   "process_temp": 310.9,
+   "rpm": 1455.0,
+   "torque": 43.2,
+   "tool_wear": 220.0
+  },
+  "type": "L",
+  "id": "M-039"
+ },
+ {
+  "risk": 0.0,
+  "status": "green",
+  "reasons": [
+   "Rotation speed 8% below normal"
+  ],
+  "readings": {
+   "air_temp": 298.1,
+   "process_temp": 308.6,
+   "rpm": 1425.0,
+   "torque": 41.9,
+   "tool_wear": 11.0
+  },
+  "type": "M",
+  "id": "M-040"
+ },
+ {
+  "risk": 0.0,
+  "status": "green",
+  "reasons": [
+   "Process temperature 1% below normal"
+  ],
+  "readings": {
+   "air_temp": 296.8,
+   "process_temp": 307.7,
+   "rpm": 1565.0,
+   "torque": 40.1,
+   "tool_wear": 89.0
+  },
+  "type": "L",
+  "id": "M-041"
+ },
+ {
+  "risk": 0.1,
+  "status": "green",
+  "reasons": [
+   "Air temperature 1% above normal",
+   "Rotation speed 8% below normal"
+  ],
+  "readings": {
+   "air_temp": 303.4,
+   "process_temp": 312.9,
+   "rpm": 1422.0,
+   "torque": 39.9,
+   "tool_wear": 63.0
+  },
+  "type": "M",
+  "id": "M-042"
+ },
+ {
+  "risk": 0.0,
+  "status": "green",
+  "reasons": [
+   "Air temperature 1% below normal"
+  ],
+  "readings": {
+   "air_temp": 298.4,
+   "process_temp": 309.5,
+   "rpm": 1519.0,
+   "torque": 35.4,
+   "tool_wear": 133.0
+  },
+  "type": "M",
+  "id": "M-043"
+ },
+ {
+  "risk": 44.6,
+  "status": "yellow",
+  "reasons": [
+   "Tool wear 96% above normal",
+   "Process temperature 1% below normal"
+  ],
+  "readings": {
+   "air_temp": 297.1,
+   "process_temp": 308.1,
+   "rpm": 1487.0,
+   "torque": 34.6,
+   "tool_wear": 208.0
+  },
+  "type": "L",
+  "id": "M-044"
+ },
+ {
+  "risk": 1.7,
+  "status": "green",
+  "reasons": [
+   "Tool wear 97% above normal"
+  ],
+  "readings": {
+   "air_temp": 302.4,
+   "process_temp": 311.1,
+   "rpm": 1721.0,
+   "torque": 30.1,
+   "tool_wear": 210.0
+  },
+  "type": "M",
+  "id": "M-045"
+ },
+ {
+  "risk": 0.2,
+  "status": "green",
+  "reasons": [
+   "Temperature gap 10% below normal"
+  ],
+  "readings": {
+   "air_temp": 300.5,
+   "process_temp": 309.5,
+   "rpm": 1691.0,
+   "torque": 27.6,
+   "tool_wear": 67.0
+  },
+  "type": "M",
+  "id": "M-046"
+ },
+ {
+  "risk": 0.4,
+  "status": "green",
+  "reasons": [
+   "Air temperature 0% below normal"
+  ],
+  "readings": {
+   "air_temp": 299.3,
+   "process_temp": 308.6,
+   "rpm": 1403.0,
+   "torque": 50.6,
+   "tool_wear": 189.0
+  },
+  "type": "L",
+  "id": "M-047"
+ },
+ {
+  "risk": 0.0,
+  "status": "green",
+  "reasons": [
+   "Process temperature 0% above normal"
+  ],
+  "readings": {
+   "air_temp": 300.7,
+   "process_temp": 310.8,
+   "rpm": 1619.0,
+   "torque": 34.9,
+   "tool_wear": 57.0
+  },
+  "type": "L",
+  "id": "M-048"
+ },
+ {
+  "risk": 0.1,
+  "status": "green",
+  "reasons": [
+   "Rotation speed 10% below normal"
+  ],
+  "readings": {
+   "air_temp": 300.7,
+   "process_temp": 309.6,
+   "rpm": 1388.0,
+   "torque": 51.1,
+   "tool_wear": 160.0
+  },
+  "type": "M",
+  "id": "M-049"
+ },
+ {
+  "risk": 0.4,
+  "status": "green",
+  "reasons": [
+   "Rotation speed 10% below normal",
+   "Torque 21% above normal"
+  ],
+  "readings": {
+   "air_temp": 300.3,
+   "process_temp": 311.4,
+   "rpm": 1386.0,
+   "torque": 48.1,
+   "tool_wear": 119.0
+  },
+  "type": "M",
+  "id": "M-050"
+ },
+ {
+  "risk": 0.6,
+  "status": "green",
+  "reasons": [
+   "Temperature gap 21% below normal",
+   "Process temperature 0% below normal"
+  ],
+  "readings": {
+   "air_temp": 302.0,
+   "process_temp": 309.9,
+   "rpm": 1447.0,
+   "torque": 42.8,
+   "tool_wear": 185.0
+  },
+  "type": "H",
+  "id": "M-051"
+ },
+ {
+  "risk": 0.6,
+  "status": "green",
+  "reasons": [
+   "Rotation speed 12% below normal",
+   "Process temperature 0% below normal"
+  ],
+  "readings": {
+   "air_temp": 298.8,
+   "process_temp": 309.8,
+   "rpm": 1363.0,
+   "torque": 44.0,
+   "tool_wear": 25.0
+  },
+  "type": "L",
+  "id": "M-052"
+ },
+ {
+  "risk": 36.9,
+  "status": "yellow",
+  "reasons": [
+   "Tool wear 106% above normal",
+   "Process temperature 1% above normal"
+  ],
+  "readings": {
+   "air_temp": 300.8,
+   "process_temp": 312.0,
+   "rpm": 1422.0,
+   "torque": 50.7,
+   "tool_wear": 219.0
+  },
+  "type": "M",
+  "id": "M-053"
+ },
+ {
+  "risk": 99.9,
+  "status": "red",
+  "reasons": [
+   "Rotation speed 13% below normal",
+   "Temperature gap 19% below normal"
+  ],
+  "readings": {
+   "air_temp": 301.8,
+   "process_temp": 309.9,
+   "rpm": 1334.0,
+   "torque": 61.0,
+   "tool_wear": 182.0
+  },
+  "type": "M",
+  "id": "M-054"
+ },
+ {
+  "risk": 0.0,
+  "status": "green",
+  "reasons": [
+   "Process temperature 0% above normal"
+  ],
+  "readings": {
+   "air_temp": 300.7,
+   "process_temp": 310.8,
+   "rpm": 1925.0,
+   "torque": 22.0,
+   "tool_wear": 74.0
+  },
+  "type": "L",
+  "id": "M-055"
+ },
+ {
+  "risk": 1.3,
+  "status": "green",
+  "reasons": [
+   "Process temperature 0% below normal",
+   "Temperature gap 4% below normal"
+  ],
+  "readings": {
+   "air_temp": 300.3,
+   "process_temp": 309.9,
+   "rpm": 1447.0,
+   "torque": 46.5,
+   "tool_wear": 28.0
+  },
+  "type": "M",
+  "id": "M-056"
+ },
+ {
+  "risk": 41.0,
+  "status": "yellow",
+  "reasons": [
+   "Tool wear 96% above normal"
+  ],
+  "readings": {
+   "air_temp": 301.5,
+   "process_temp": 310.6,
+   "rpm": 1453.0,
+   "torque": 44.0,
+   "tool_wear": 208.0
+  },
+  "type": "L",
+  "id": "M-057"
+ },
+ {
+  "risk": 0.0,
+  "status": "green",
+  "reasons": [
+   "Air temperature 0% above normal"
+  ],
+  "readings": {
+   "air_temp": 300.0,
+   "process_temp": 311.5,
+   "rpm": 1601.0,
+   "torque": 36.9,
+   "tool_wear": 35.0
+  },
+  "type": "L",
+  "id": "M-058"
+ },
+ {
+  "risk": 99.9,
+  "status": "red",
+  "reasons": [
+   "Temperature gap 15% below normal",
+   "Rotation speed 14% below normal"
+  ],
+  "readings": {
+   "air_temp": 302.1,
+   "process_temp": 310.6,
+   "rpm": 1326.0,
+   "torque": 59.1,
+   "tool_wear": 88.0
+  },
+  "type": "M",
+  "id": "M-059"
+ },
+ {
+  "risk": 0.1,
+  "status": "green",
+  "reasons": [
+   "Temperature gap 15% below normal",
+   "Process temperature 0% above normal"
+  ],
+  "readings": {
+   "air_temp": 302.0,
+   "process_temp": 310.5,
+   "rpm": 1823.0,
+   "torque": 25.1,
+   "tool_wear": 87.0
+  },
+  "type": "M",
+  "id": "M-060"
+ },
+ {
+  "risk": 0.0,
+  "status": "green",
+  "reasons": [
+   "Temperature gap 16% below normal",
+   "Air temperature 1% above normal"
+  ],
+  "readings": {
+   "air_temp": 301.9,
+   "process_temp": 310.3,
+   "rpm": 1653.0,
+   "torque": 32.4,
+   "tool_wear": 100.0
+  },
+  "type": "H",
+  "id": "M-061"
+ },
+ {
+  "risk": 0.1,
+  "status": "green",
+  "reasons": [
+   "Process temperature 0% above normal",
+   "Air temperature 0% above normal"
+  ],
+  "readings": {
+   "air_temp": 300.6,
+   "process_temp": 310.7,
+   "rpm": 1654.0,
+   "torque": 32.0,
+   "tool_wear": 180.0
+  },
+  "type": "M",
+  "id": "M-062"
+ },
+ {
+  "risk": 0.0,
+  "status": "green",
+  "reasons": [
+   "Air temperature 1% above normal"
+  ],
+  "readings": {
+   "air_temp": 302.3,
+   "process_temp": 311.7,
+   "rpm": 1482.0,
+   "torque": 39.0,
+   "tool_wear": 127.0
+  },
+  "type": "H",
+  "id": "M-063"
+ },
+ {
+  "risk": 0.0,
+  "status": "green",
+  "reasons": [
+   "Air temperature 0% below normal"
+  ],
+  "readings": {
+   "air_temp": 298.5,
+   "process_temp": 309.7,
+   "rpm": 1613.0,
+   "torque": 36.7,
+   "tool_wear": 0.0
+  },
+  "type": "L",
+  "id": "M-064"
+ },
+ {
+  "risk": 0.1,
+  "status": "green",
+  "reasons": [
+   "Process temperature 1% below normal"
+  ],
+  "readings": {
+   "air_temp": 297.0,
+   "process_temp": 307.6,
+   "rpm": 1680.0,
+   "torque": 35.8,
+   "tool_wear": 20.0
+  },
+  "type": "L",
+  "id": "M-065"
+ },
+ {
+  "risk": 0.1,
+  "status": "green",
+  "reasons": [
+   "Process temperature 0% below normal"
+  ],
+  "readings": {
+   "air_temp": 299.8,
+   "process_temp": 309.9,
+   "rpm": 1553.0,
+   "torque": 36.6,
+   "tool_wear": 157.0
+  },
+  "type": "L",
+  "id": "M-066"
+ },
+ {
+  "risk": 93.9,
+  "status": "red",
+  "reasons": [
+   "Torque 58% above normal",
+   "Tool wear 92% above normal"
+  ],
+  "readings": {
+   "air_temp": 297.4,
+   "process_temp": 308.8,
+   "rpm": 1325.0,
+   "torque": 62.4,
+   "tool_wear": 204.0
+  },
+  "type": "M",
+  "id": "M-067"
+ },
+ {
+  "risk": 0.0,
+  "status": "green",
+  "reasons": [
+   "Process temperature 0% below normal"
+  ],
+  "readings": {
+   "air_temp": 297.6,
+   "process_temp": 309.5,
+   "rpm": 1924.0,
+   "torque": 20.6,
+   "tool_wear": 37.0
+  },
+  "type": "L",
+  "id": "M-068"
+ },
+ {
+  "risk": 99.9,
+  "status": "red",
+  "reasons": [
+   "Torque 76% above normal",
+   "Power draw 64% above normal"
+  ],
+  "readings": {
+   "air_temp": 298.7,
+   "process_temp": 310.1,
+   "rpm": 1402.0,
+   "torque": 69.7,
+   "tool_wear": 64.0
+  },
+  "type": "M",
+  "id": "M-069"
+ },
+ {
+  "risk": 0.0,
+  "status": "green",
+  "reasons": [
+   "Air temperature 1% above normal"
+  ],
+  "readings": {
+   "air_temp": 302.3,
+   "process_temp": 311.5,
+   "rpm": 1530.0,
+   "torque": 42.3,
+   "tool_wear": 21.0
+  },
+  "type": "M",
+  "id": "M-070"
+ },
+ {
+  "risk": 0.1,
+  "status": "green",
+  "reasons": [
+   "Air temperature 1% above normal"
+  ],
+  "readings": {
+   "air_temp": 303.8,
+   "process_temp": 312.8,
+   "rpm": 1443.0,
+   "torque": 40.7,
+   "tool_wear": 145.0
+  },
+  "type": "L",
+  "id": "M-071"
+ },
+ {
+  "risk": 53.5,
+  "status": "yellow",
+  "reasons": [
+   "Tool wear 111% above normal",
+   "Process temperature 1% above normal"
+  ],
+  "readings": {
+   "air_temp": 300.6,
+   "process_temp": 311.9,
+   "rpm": 1425.0,
+   "torque": 44.9,
+   "tool_wear": 224.0
+  },
+  "type": "L",
+  "id": "M-072"
+ },
+ {
+  "risk": 0.0,
+  "status": "green",
+  "reasons": [
+   "Process temperature 1% below normal"
+  ],
+  "readings": {
+   "air_temp": 298.2,
+   "process_temp": 307.8,
+   "rpm": 1578.0,
+   "torque": 34.5,
+   "tool_wear": 127.0
+  },
+  "type": "M",
+  "id": "M-073"
+ },
+ {
+  "risk": 0.0,
+  "status": "green",
+  "reasons": [
+   "Process temperature 0% above normal",
+   "Temperature gap 5% below normal"
+  ],
+  "readings": {
+   "air_temp": 300.9,
+   "process_temp": 310.4,
+   "rpm": 1457.0,
+   "torque": 43.8,
+   "tool_wear": 69.0
+  },
+  "type": "H",
+  "id": "M-074"
+ },
+ {
+  "risk": 98.5,
+  "status": "red",
+  "reasons": [
+   "Power draw 43% below normal",
+   "Tool wear 102% above normal"
+  ],
+  "readings": {
+   "air_temp": 300.6,
+   "process_temp": 310.4,
+   "rpm": 2514.0,
+   "torque": 13.4,
+   "tool_wear": 215.0
+  },
+  "type": "L",
+  "id": "M-075"
+ },
+ {
+  "risk": 0.0,
+  "status": "green",
+  "reasons": [
+   "Air temperature 1% above normal"
+  ],
+  "readings": {
+   "air_temp": 302.9,
+   "process_temp": 312.2,
+   "rpm": 1571.0,
+   "torque": 40.6,
+   "tool_wear": 139.0
+  },
+  "type": "L",
+  "id": "M-076"
+ },
+ {
+  "risk": 34.0,
+  "status": "yellow",
+  "reasons": [
+   "Tool wear 109% above normal",
+   "Process temperature 1% below normal"
+  ],
+  "readings": {
+   "air_temp": 297.8,
+   "process_temp": 307.3,
+   "rpm": 1804.0,
+   "torque": 26.0,
+   "tool_wear": 222.0
+  },
+  "type": "M",
+  "id": "M-077"
+ },
+ {
+  "risk": 0.0,
+  "status": "green",
+  "reasons": [
+   "Process temperature 0% above normal",
+   "Air temperature 0% below normal"
+  ],
+  "readings": {
+   "air_temp": 298.9,
+   "process_temp": 310.6,
+   "rpm": 1679.0,
+   "torque": 35.8,
+   "tool_wear": 14.0
+  },
+  "type": "M",
+  "id": "M-078"
+ },
+ {
+  "risk": 0.1,
+  "status": "green",
+  "reasons": [
+   "Torque 60% below normal"
+  ],
+  "readings": {
+   "air_temp": 301.4,
+   "process_temp": 311.3,
+   "rpm": 2323.0,
+   "torque": 15.9,
+   "tool_wear": 50.0
+  },
+  "type": "L",
+  "id": "M-079"
+ },
+ {
+  "risk": 78.2,
+  "status": "yellow",
+  "reasons": [
+   "Torque 54% above normal",
+   "Rotation speed 14% below normal"
+  ],
+  "readings": {
+   "air_temp": 297.8,
+   "process_temp": 307.3,
+   "rpm": 1327.0,
+   "torque": 61.0,
+   "tool_wear": 186.0
+  },
+  "type": "L",
+  "id": "M-080"
+ },
+ {
+  "risk": 0.0,
+  "status": "green",
+  "reasons": [
+   "Torque 35% above normal"
+  ],
+  "readings": {
+   "air_temp": 301.2,
+   "process_temp": 312.4,
+   "rpm": 1480.0,
+   "torque": 53.5,
+   "tool_wear": 97.0
+  },
+  "type": "L",
+  "id": "M-081"
+ },
+ {
+  "risk": 0.0,
+  "status": "green",
+  "reasons": [
+   "Temperature gap 3% below normal"
+  ],
+  "readings": {
+   "air_temp": 301.4,
+   "process_temp": 311.1,
+   "rpm": 1462.0,
+   "torque": 37.1,
+   "tool_wear": 41.0
+  },
+  "type": "L",
+  "id": "M-082"
+ },
+ {
+  "risk": 40.1,
+  "status": "yellow",
+  "reasons": [
+   "Tool wear 94% above normal",
+   "Process temperature 1% below normal"
+  ],
+  "readings": {
+   "air_temp": 296.5,
+   "process_temp": 307.5,
+   "rpm": 1566.0,
+   "torque": 35.1,
+   "tool_wear": 206.0
+  },
+  "type": "L",
+  "id": "M-083"
+ },
+ {
+  "risk": 34.4,
+  "status": "yellow",
+  "reasons": [
+   "Tool wear 96% above normal"
+  ],
+  "readings": {
+   "air_temp": 300.5,
+   "process_temp": 310.0,
+   "rpm": 1451.0,
+   "torque": 48.6,
+   "tool_wear": 208.0
+  },
+  "type": "L",
+  "id": "M-084"
+ },
+ {
+  "risk": 71.5,
+  "status": "yellow",
+  "reasons": [
+   "Tool wear 114% above normal",
+   "Air temperature 1% above normal"
+  ],
+  "readings": {
+   "air_temp": 302.7,
+   "process_temp": 312.2,
+   "rpm": 1572.0,
+   "torque": 34.4,
+   "tool_wear": 228.0
+  },
+  "type": "L",
+  "id": "M-085"
+ },
+ {
+  "risk": 0.2,
+  "status": "green",
+  "reasons": [
+   "Process temperature 0% above normal"
+  ],
+  "readings": {
+   "air_temp": 301.8,
+   "process_temp": 310.9,
+   "rpm": 1521.0,
+   "torque": 39.3,
+   "tool_wear": 197.0
+  },
+  "type": "L",
+  "id": "M-086"
+ },
+ {
+  "risk": 0.2,
+  "status": "green",
+  "reasons": [
+   "Torque 38% above normal"
+  ],
+  "readings": {
+   "air_temp": 298.9,
+   "process_temp": 310.2,
+   "rpm": 1409.0,
+   "torque": 54.8,
+   "tool_wear": 140.0
+  },
+  "type": "L",
+  "id": "M-087"
+ },
+ {
+  "risk": 97.1,
+  "status": "red",
+  "reasons": [
+   "Tool wear 102% above normal",
+   "Rotation speed 11% below normal"
+  ],
+  "readings": {
+   "air_temp": 295.6,
+   "process_temp": 306.1,
+   "rpm": 1372.0,
+   "torque": 55.6,
+   "tool_wear": 215.0
+  },
+  "type": "L",
+  "id": "M-088"
+ },
+ {
+  "risk": 0.1,
+  "status": "green",
+  "reasons": [
+   "Process temperature 0% below normal",
+   "Temperature gap 6% below normal"
+  ],
+  "readings": {
+   "air_temp": 300.4,
+   "process_temp": 309.8,
+   "rpm": 1517.0,
+   "torque": 40.3,
+   "tool_wear": 149.0
+  },
+  "type": "M",
+  "id": "M-089"
+ },
+ {
+  "risk": 2.4,
+  "status": "green",
+  "reasons": [
+   "Tool wear 94% above normal",
+   "Air temperature 0% below normal"
+  ],
+  "readings": {
+   "air_temp": 298.8,
+   "process_temp": 308.9,
+   "rpm": 1461.0,
+   "torque": 47.9,
+   "tool_wear": 206.0
+  },
+  "type": "L",
+  "id": "M-090"
+ },
+ {
+  "risk": 99.9,
+  "status": "red",
+  "reasons": [
+   "Temperature gap 20% below normal",
+   "Rotation speed 12% below normal"
+  ],
+  "readings": {
+   "air_temp": 303.3,
+   "process_temp": 311.3,
+   "rpm": 1350.0,
+   "torque": 48.1,
+   "tool_wear": 32.0
+  },
+  "type": "L",
+  "id": "M-091"
+ },
+ {
+  "risk": 68.7,
+  "status": "yellow",
+  "reasons": [
+   "Tool wear 109% above normal",
+   "Process temperature 0% above normal"
+  ],
+  "readings": {
+   "air_temp": 302.0,
+   "process_temp": 310.9,
+   "rpm": 1679.0,
+   "torque": 29.0,
+   "tool_wear": 222.0
+  },
+  "type": "H",
+  "id": "M-092"
+ },
+ {
+  "risk": 0.0,
+  "status": "green",
+  "reasons": [
+   "Temperature gap 5% above normal"
+  ],
+  "readings": {
+   "air_temp": 298.4,
+   "process_temp": 308.9,
+   "rpm": 1628.0,
+   "torque": 34.9,
+   "tool_wear": 93.0
+  },
+  "type": "L",
+  "id": "M-093"
+ },
+ {
+  "risk": 0.0,
+  "status": "green",
+  "reasons": [
+   "Rotation speed 14% below normal",
+   "Process temperature 0% above normal"
+  ],
+  "readings": {
+   "air_temp": 298.6,
+   "process_temp": 310.2,
+   "rpm": 1328.0,
+   "torque": 50.5,
+   "tool_wear": 12.0
+  },
+  "type": "M",
+  "id": "M-094"
+ },
+ {
+  "risk": 99.6,
+  "status": "red",
+  "reasons": [
+   "Power draw 43% below normal",
+   "Torque 65% below normal"
+  ],
+  "readings": {
+   "air_temp": 301.7,
+   "process_temp": 310.5,
+   "rpm": 2465.0,
+   "torque": 13.7,
+   "tool_wear": 149.0
+  },
+  "type": "L",
+  "id": "M-095"
+ },
+ {
+  "risk": 0.1,
+  "status": "green",
+  "reasons": [
+   "Process temperature 0% below normal"
+  ],
+  "readings": {
+   "air_temp": 298.6,
+   "process_temp": 309.9,
+   "rpm": 1615.0,
+   "torque": 28.8,
+   "tool_wear": 199.0
+  },
+  "type": "L",
+  "id": "M-096"
+ },
+ {
+  "risk": 99.9,
+  "status": "red",
+  "reasons": [
+   "Power draw 60% below normal",
+   "Rotation speed 78% above normal"
+  ],
+  "readings": {
+   "air_temp": 298.9,
+   "process_temp": 310.2,
+   "rpm": 2737.0,
+   "torque": 8.8,
+   "tool_wear": 142.0
+  },
+  "type": "L",
+  "id": "M-097"
+ },
+ {
+  "risk": 0.0,
+  "status": "green",
+  "reasons": [
+   "Process temperature 1% below normal"
+  ],
+  "readings": {
+   "air_temp": 297.5,
+   "process_temp": 308.4,
+   "rpm": 1596.0,
+   "torque": 36.6,
+   "tool_wear": 80.0
+  },
+  "type": "M",
+  "id": "M-098"
+ },
+ {
+  "risk": 62.0,
+  "status": "yellow",
+  "reasons": [
+   "Tool wear 112% above normal",
+   "Torque 22% above normal"
+  ],
+  "readings": {
+   "air_temp": 300.5,
+   "process_temp": 310.2,
+   "rpm": 1386.0,
+   "torque": 48.2,
+   "tool_wear": 225.0
+  },
+  "type": "M",
+  "id": "M-099"
+ },
+ {
+  "risk": 0.0,
+  "status": "green",
+  "reasons": [
+   "Air temperature 1% above normal"
+  ],
+  "readings": {
+   "air_temp": 302.1,
+   "process_temp": 311.2,
+   "rpm": 1550.0,
+   "torque": 34.8,
+   "tool_wear": 177.0
+  },
+  "type": "L",
+  "id": "M-100"
+ }
+]

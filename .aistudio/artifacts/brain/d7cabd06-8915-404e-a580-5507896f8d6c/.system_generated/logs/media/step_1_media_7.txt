@@ -1,0 +1,7 @@
+Title: Low Voltage Motors — Manual for Low Voltage Motors (Installation, operation, maintenance and safety manual, 01-2009, 3GZF500730-85)
+Manufacturer: ABB
+Machine Type: Electric motor (Low Voltage Motors)
+Page Count: 28 pages in PDF (25 non-empty text pages extracted to manual.json)
+Troubleshooting Pages: Pages 19–20 (Section 9: Motor troubleshooting chart, listed on TOC page 4)
+Source URL: https://library.e.abb.com/public/70a30c0d0999feacc1257dd90035cf07/LVStdMotorsManual_EN_01_2009.pdf
+
